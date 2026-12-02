@@ -54,14 +54,15 @@ O artefato congelado usa Bash. Para uma verificação em PowerShell nativo,
 use a revisão atual com o mesmo perfil científico `security-20`:
 
 ```powershell
-git clone --depth 1 --branch main https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.2 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20
 ```
 
 O script congelado verifica o SHA-256 do corpus, executa os testes, compara
-a busca ranqueada com a linha de base e exporta uma amostra BibTeX. A revisão
-atual também confere as seis reivindicações numéricas e reproduz a Tabela 2.
+a busca ranqueada com a linha de base e exporta uma amostra BibTeX. A seção
+[Experimentos](#experimentos) documenta oito reivindicações do artigo. A revisão
+atual verifica as seis reivindicações numéricas e reproduz a Tabela 2.
 
 Depois disso, o [Teste mínimo](#teste-mínimo) mostra a ferramenta em uso e os
 [Experimentos](#experimentos) detalham cada reivindicação isoladamente.
@@ -79,7 +80,7 @@ cada um.
 | --- | --- |
 | Reproduzir o artigo do Salão de Ferramentas | Tag `sbseg2026-sf-submission-r1` no repositório arquivado, conforme o comando acima |
 | Reproduzir o artigo da trilha principal | [Tag `sbseg2026-camera-ready`](docs/PAPERS.md#paper-a--main-track-sbseg-2026) |
-| Usar a ferramenta atual | [Instalação do `main`](README.md#quick-start), perfil `security-20-v6` e [licença de uso pessoal e científico](LICENSE) |
+| Usar a ferramenta atual | [Instalação da versão atual](README.md#quick-start), perfil `security-20-v6` e [licença de uso pessoal e científico](LICENSE) |
 | Baixar os dados | [Hugging Face `sidneibarbieri/topvenues`](https://huggingface.co/datasets/sidneibarbieri/topvenues) |
 
 Até a v1.10.0 o TopVenues foi desenvolvido em

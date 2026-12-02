@@ -44,7 +44,7 @@
 
 ## Quick start
 
-These commands install the current `main` branch under its
+These commands install the current tagged release under its
 [personal and scientific use license](LICENSE). For a paper, use the
 corresponding frozen artifact above.
 
@@ -53,7 +53,7 @@ corresponding frozen artifact above.
 Requires Python 3.11–3.14, Git, and Bash.
 
 ```bash
-git clone --depth 1 --branch main https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.2 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 bash reproduce.sh --profile security-20-v6
 ```
@@ -71,7 +71,7 @@ Use the native PowerShell workflow rather than editing the Unix script or mixing
 Git Bash and PowerShell environments:
 
 ```powershell
-git clone --depth 1 --branch main https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.2 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20-v6
 ```
@@ -105,8 +105,7 @@ System, Light and Dark.
 
 | Property | Value |
 | --- | --- |
-| Current code | `main` ([license](LICENSE)) |
-| Latest tagged release | `v1.16.1` (historical MIT release) |
+| Tool release | `v1.16.2` |
 | Profile | `security-20-v6` |
 | DBLP release | [10.4230/dblp.xml.2026-09-01](https://doi.org/10.4230/dblp.xml.2026-09-01) |
 | Scope | 20 declared security and security-relevant venues |
