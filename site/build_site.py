@@ -577,8 +577,8 @@ def structured_data(release: Release) -> str:
 # ------------------------------------------------------------------ assembly
 
 
-def quick_start_blocks(version: str) -> dict[str, str]:
-    clone = f"git clone --depth 1 --branch v{version} {REPOSITORY_URL}.git\ncd topVenues\n"
+def quick_start_blocks() -> dict[str, str]:
+    clone = f"git clone --depth 1 --branch main {REPOSITORY_URL}.git\ncd topVenues\n"
     return {
         "{{QUICK_UNIX}}": code_block(clone + f"bash reproduce.sh --profile {PROFILE}"),
         "{{QUICK_WIN}}": code_block(
@@ -679,7 +679,7 @@ def page_values(release: Release, repository: Path, built_on: str) -> dict[str, 
         "{{SITE}}": SITE_URL,
         "{{STAMP}}": f"{PROFILE} · v{release.version} · {release.commit} · {built_on}",
         **release_values(release),
-        **quick_start_blocks(release.version),
+        **quick_start_blocks(),
     }
 
 

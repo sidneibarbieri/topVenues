@@ -37,19 +37,23 @@
 | --- | --- |
 | Use TopVenues today | [Quick start](#quick-start), profile `security-20-v6` |
 | Get only the data | `load_dataset("sidneibarbieri/topvenues")` from [Hugging Face](https://huggingface.co/datasets/sidneibarbieri/topvenues) |
-| Reproduce the SBSeg 2026 main-track paper | `git checkout sbseg2026-camera-ready && bash reproduce.sh` ([details](docs/PAPERS.md#paper-a--main-track-sbseg-2026)) |
-| Reproduce the SBSeg 2026 tools-track paper | `bash reproduce.sh --profile security-20` ([details](docs/PAPERS.md#paper-b--tools-track-sbseg-2026)) |
+| Reproduce the SBSeg 2026 main-track paper | [Frozen paper artifact](docs/PAPERS.md#paper-a--main-track-sbseg-2026), tag `sbseg2026-camera-ready` |
+| Reproduce the SBSeg 2026 tools-track paper | [Frozen paper artifact](docs/PAPERS.md#paper-b--tools-track-sbseg-2026), tag `sbseg2026-sf-submission-r1` in the archived repository |
 | Work with Claude, Codex or ChatGPT | [With AI assistants](#with-ai-assistants) |
 | Cite TopVenues | [Citation](#citation) |
 
 ## Quick start
+
+These commands install the current `main` branch under its
+[personal and scientific use license](LICENSE). For a paper, use the
+corresponding frozen artifact above.
 
 ### Linux and macOS
 
 Requires Python 3.11–3.14, Git, and Bash.
 
 ```bash
-git clone --depth 1 --branch v1.16.1 https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch main https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 bash reproduce.sh --profile security-20-v6
 ```
@@ -67,7 +71,7 @@ Use the native PowerShell workflow rather than editing the Unix script or mixing
 Git Bash and PowerShell environments:
 
 ```powershell
-git clone --depth 1 --branch v1.16.1 https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch main https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20-v6
 ```
@@ -101,7 +105,8 @@ System, Light and Dark.
 
 | Property | Value |
 | --- | --- |
-| Tool release | `v1.16.1` |
+| Current code | `main` ([license](LICENSE)) |
+| Latest tagged release | `v1.16.1` (historical MIT release) |
 | Profile | `security-20-v6` |
 | DBLP release | [10.4230/dblp.xml.2026-09-01](https://doi.org/10.4230/dblp.xml.2026-09-01) |
 | Scope | 20 declared security and security-relevant venues |
