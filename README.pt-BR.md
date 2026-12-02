@@ -8,7 +8,7 @@
 </p>
 
 [![tests](https://github.com/sidneibarbieri/topVenues/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/sidneibarbieri/topVenues/actions/workflows/tests.yml)
-[![license: MIT](https://img.shields.io/badge/license-MIT-667085.svg)](LICENSE)
+[![Licença de uso pessoal e científico](https://img.shields.io/badge/licen%C3%A7a-uso%20pessoal%20e%20cient%C3%ADfico-667085)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%E2%80%933.14-10233F.svg)](#dependências)
 
 **Documentação em português, no modelo mínimo do CTA do SBSeg.** Ela reproduz as
@@ -667,8 +667,11 @@ cada um ao seu SHA-256. As duas entradas BibTeX estão na seção
 
 # LICENSE
 
-O código do TopVenues é distribuído sob a **licença MIT**, reproduzida em
-[LICENSE](LICENSE).
+O código oferecido no `main` é gratuito para uso pessoal e pesquisa
+científica sem finalidade comercial, conforme a [licença](LICENSE).
+O uso comercial sob esses termos exige licença separada por escrito e
+pagamento prévio. As versões já distribuídas, incluindo as tags de
+reprodução científica, mantêm as permissões originais da MIT.
 
 Os metadados bibliográficos e as entradas BibTeX provêm do DBLP e seguem os
 termos **CC0** do DBLP. O texto original dos resumos permanece sob os direitos de

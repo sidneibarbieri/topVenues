@@ -19,7 +19,7 @@
   <a href="https://github.com/sidneibarbieri/topVenues/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/sidneibarbieri/topVenues?color=2867B2"></a>
   <a href="https://huggingface.co/datasets/sidneibarbieri/topvenues"><img alt="Hugging Face dataset" src="https://img.shields.io/badge/dataset-Hugging%20Face-4DA3FF"></a>
   <img alt="Python 3.11 to 3.14" src="https://img.shields.io/badge/python-3.11%E2%80%933.14-10233F">
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-667085"></a>
+  <a href="LICENSE"><img alt="Personal and scientific use license" src="https://img.shields.io/badge/license-personal%20and%20scientific%20use-667085"></a>
 </p>
 
 <p align="center">
@@ -406,8 +406,14 @@ for the tools-track evaluation are kept, unchanged, in
 
 ## License and provenance
 
-TopVenues code is released under the MIT license. DBLP bibliographic metadata
-and BibTeX follow DBLP's CC0 terms. Original abstract text remains subject to its
+The code offered on `main` is free for personal and scientific
+noncommercial use under [LICENSE](LICENSE). Commercial use under those
+terms requires a separate written license and payment before use.
+Previously released versions, including the tagged releases used for
+scientific reproduction, retain their original MIT permissions.
+
+DBLP bibliographic metadata and BibTeX follow DBLP's CC0 terms.
+Original abstract text remains subject to its
 source terms; the tool records provenance and does not claim ownership of
 third-party abstracts. The TopVenues name and mark are described in
 [docs/brand/BRAND.md](docs/brand/BRAND.md).

@@ -552,7 +552,7 @@ def structured_data(release: Release) -> str:
         {
             "@type": "SoftwareSourceCode",
             "name": "TopVenues",
-            "codeRepository": REPOSITORY_URL,
+            "codeRepository": f"{REPOSITORY_URL}/tree/v{release.version}",
             "programmingLanguage": "Python",
             "license": "https://opensource.org/licenses/MIT",
             "softwareVersion": release.version,

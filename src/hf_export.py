@@ -161,8 +161,8 @@ Bibliographic metadata and BibTeX come from [DBLP](https://dblp.org)
 (released CC0). Abstracts were collected from open scholarly sources
 (Semantic Scholar, OpenAlex, Crossref) and publisher pages; they remain the
 copyright of their respective publishers and are included for research and
-indexing purposes. The repository's MIT license applies to the tool code; this
-dataset card does not grant rights in third-party abstract text.
+indexing purposes. The tool's code license is separate from this dataset.
+This dataset card does not grant rights in third-party abstract text.
 
 ## Citation
 

@@ -1,21 +1,33 @@
-MIT License
+TopVenues Personal and Scientific Use License, version 1.0
 
 Copyright (c) 2026 TopVenues authors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Scope. These terms apply to TopVenues code offered under this notice by
+the holder of the applicable rights. Components and materials supplied
+under their own terms retain those terms. This notice does not change
+permissions already granted for code distributed under the MIT License.
+The previous MIT notice is preserved in LICENSE-MIT.txt.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Free permission. You may install, run, copy for your own use, and modify
+the covered code for personal noncommercial use or for noncommercial
+scientific research, including reproduction of published results. You
+may share the covered code with collaborators in the same noncommercial
+research project for those purposes if you provide these terms and
+preserve all notices. You may publish scientific results, subject to any
+rights applicable to the data or content used. Funding alone does not
+make scientific research commercial.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Commercial use. Commercial use of the covered code requires a separate
+written license from the rights holder and payment of the agreed initial
+fee before use begins. Commercial use includes use in business operations,
+development or evaluation for a commercial product or service, delivery of
+services to customers, paid pilots, resale, and providing access as a
+commercial service. A proposal, a negotiation, or access for a permitted
+noncommercial purpose does not authorize commercial use.
+
+Rights reserved. Other uses of the covered code require separate permission
+except where applicable law grants the right independently of this license.
+
+To request commercial terms, contact the maintainers through:
+https://github.com/sidneibarbieri/topVenues/issues
+Do not post confidential information in a public issue.
