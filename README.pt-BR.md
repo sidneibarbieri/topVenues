@@ -54,7 +54,7 @@ O artefato congelado usa Bash. Para uma verificação em PowerShell nativo,
 use a revisão atual com o mesmo perfil científico `security-20`:
 
 ```powershell
-git clone --depth 1 --branch v1.16.2 https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.3 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20
 ```
@@ -169,7 +169,7 @@ topVenues/
 ├── src/                       biblioteca e interface de linha de comando
 ├── web/                       aplicação Streamlit
 ├── scripts/                   automação de verificação e de experimentos
-├── tests/                     441 testes automatizados
+├── tests/                     444 testes automatizados
 └── docs/                      guia do revisor, protocolo de auditoria, demonstração
 ```
 
@@ -567,7 +567,7 @@ python -m pytest -q
 ```
 
 - **Tempo esperado:** ~10 s
-- **Resultado esperado:** `441 passed`, sem acesso à rede.
+- **Resultado esperado:** `444 passed`, sem acesso à rede.
 - **Contagem de testes:** o número cresce a cada versão; o
   [histórico de versões](#histórico-de-versões) registra a evolução. O valor
   corrente é verificado automaticamente contra este README.
@@ -617,6 +617,7 @@ relevante para quem reproduz ou audita o corpus.
 
 | Versão | Mudanças relevantes para reprodução |
 | --- | --- |
+| `v1.16.3` | O código atual passa a ser oferecido somente sob a licença de uso pessoal e científico (desde a v1.16.2): uso pessoal e pesquisa sem finalidade comercial são gratuitos; uso comercial exige licença por escrito. Sai o aviso de licença anterior que tinha ficado ao lado (arquivo de licença extra na raiz, `CITATION.cff`, página e README). O snapshot `security-20-v6` não muda. |
 | `v1.16.1` | Os prêmios de artigo passam a incluir ACM CCS e NDSS de 2019 a 2024, cada título conferido na página oficial; 317 dos 371 prêmios ligam-se a artigos do corpus (antes 215). Quando a página escreve o título diferente dos anais, o registro guarda também o título publicado. A página do projeto ganha a seção *Por quê* (para quem é o TopVenues e o que cada público ganha) e capítulos no vídeo. O snapshot `security-20-v6` não muda. |
 | `v1.16.0` | O corpus atual passa a ser o `security-20-v6`: o `security-20-v5` com 49 artigos do USENIX WOOT (2019, 2020 e 2024) devolvidos ao WOOT. O DBLP grava o local como `WOOT @ USENIX Security Symposium` e o normalizador casava primeiro o evento anfitrião; agora vale o evento antes do `@`. Nenhum outro campo muda, e cada registro está em `data/adjudication/security-20-v6-events.json`. O perfil `security-20` do artigo da trilha de ferramentas continua como publicado; `docs/PAPERS.md` registra a correção da Tabela 2 (USENIX Security 2.493 e WOOT 68, em vez de 2.542 e 19). Os prêmios da USENIX Security 2019–2026 e do WOOT entram na cobertura: 215 prêmios resolvidos no corpus, antes 139. |
 | `v1.15.1` | Importar notas volta a funcionar: a nota importada aparece no editor, um arquivo é aplicado uma única vez e a importação se soma às notas atuais em vez de substituí-las. O artigo da trilha principal passa a apontar para o arXiv 2606.18320 no README, no `CITATION.cff`, na página do projeto e no card do Hugging Face. A lista antecipada do arXiv é atualizada toda semana por um workflow que valida o arquivo antes de publicá-lo e que falha, em vez de encurtar a janela em silêncio, se não conseguir lê-la inteira. Nenhuma mudança no snapshot do corpus. |
@@ -673,7 +674,7 @@ O código oferecido no `main` é gratuito para uso pessoal e pesquisa
 científica sem finalidade comercial, conforme a [licença](LICENSE).
 O uso comercial sob esses termos exige licença separada por escrito e
 pagamento prévio. As versões já distribuídas, incluindo as tags de
-reprodução científica, mantêm as permissões originais da MIT.
+reprodução científica, mantêm os termos com que foram publicadas.
 
 Os metadados bibliográficos e as entradas BibTeX provêm do DBLP e seguem os
 termos **CC0** do DBLP. O texto original dos resumos permanece sob os direitos de

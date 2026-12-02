@@ -53,7 +53,7 @@ corresponding frozen artifact above.
 Requires Python 3.11–3.14, Git, and Bash.
 
 ```bash
-git clone --depth 1 --branch v1.16.2 https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.3 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 bash reproduce.sh --profile security-20-v6
 ```
@@ -71,7 +71,7 @@ Use the native PowerShell workflow rather than editing the Unix script or mixing
 Git Bash and PowerShell environments:
 
 ```powershell
-git clone --depth 1 --branch v1.16.2 https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.3 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20-v6
 ```
@@ -105,7 +105,7 @@ System, Light and Dark.
 
 | Property | Value |
 | --- | --- |
-| Tool release | `v1.16.2` |
+| Tool release | `v1.16.3` |
 | Profile | `security-20-v6` |
 | DBLP release | [10.4230/dblp.xml.2026-09-01](https://doi.org/10.4230/dblp.xml.2026-09-01) |
 | Scope | 20 declared security and security-relevant venues |
@@ -414,7 +414,7 @@ The code offered on `main` is free for personal and scientific
 noncommercial use under [LICENSE](LICENSE). Commercial use under those
 terms requires a separate written license and payment before use.
 Previously released versions, including the tagged releases used for
-scientific reproduction, retain their original MIT permissions.
+scientific reproduction, keep the terms they were released with.
 
 DBLP bibliographic metadata and BibTeX follow DBLP's CC0 terms.
 Original abstract text remains subject to its
