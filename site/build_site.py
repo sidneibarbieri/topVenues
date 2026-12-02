@@ -539,6 +539,7 @@ def structured_data(release: Release) -> str:
         {
             "@type": "Dataset",
             "name": f"TopVenues cybersecurity corpus ({PROFILE})",
+            "creator": {"@type": "Person", "name": SOFTWARE_AUTHOR},
             "description": (
                 f"{snapshot.papers:,} bibliographic records from {snapshot.venues} declared security and survey "
                 f"venues, {years}, with abstracts where available and a BibTeX entry for every record."

@@ -164,6 +164,11 @@ copyright of their respective publishers and are included for research and
 indexing purposes. The tool's code license is separate from this dataset.
 This dataset card does not grant rights in third-party abstract text.
 
+## Author
+
+The TopVenues software and this dataset export are by Sidnei Barbieri. The
+papers cited below list their own authors.
+
 ## Citation
 
 If you use this dataset or the tool, cite the tools-track paper and name the

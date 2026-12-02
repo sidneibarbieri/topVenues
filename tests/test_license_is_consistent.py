@@ -40,3 +40,15 @@ def test_the_citation_points_at_the_license_file():
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert "blob/main/LICENSE" in citation
     assert not re.search(r"^license:", citation, flags=re.MULTILINE)
+
+
+def test_the_copyright_line_names_the_software_author_alone():
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    assert re.findall(r"^Copyright.*$", license_text, flags=re.MULTILINE) == [
+        "Copyright (c) 2026 Sidnei Barbieri"
+    ]
+
+
+def test_the_dataset_card_names_the_software_author():
+    card = (ROOT / "src" / "hf_export.py").read_text(encoding="utf-8")
+    assert "The TopVenues software and this dataset export are by Sidnei Barbieri." in card

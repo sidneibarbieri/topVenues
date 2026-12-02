@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.16.5 — 2026-12-02
+
+- **Sidnei Barbieri is the software's only author, in every place that says
+  so.** The `LICENSE` copyright line, which read "TopVenues authors", now names
+  him; the project page names him as the dataset's creator as well as the
+  software's author; the Hugging Face card gains an *Author* section; and the
+  README no longer says that `CITATION.cff` proposes the paper. The two SBSeg
+  papers keep their own author lists, only where a paper is cited. Tests guard
+  the copyright line and the card. The corpus snapshot is unchanged.
+
 ## 1.16.4 — 2026-12-02
 
 - Attribute the software to Sidnei Barbieri in package metadata, repository
