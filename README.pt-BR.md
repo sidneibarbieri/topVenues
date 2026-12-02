@@ -14,7 +14,8 @@
 **Documentação em português, no modelo mínimo do CTA do SBSeg.** Ela reproduz as
 reivindicações do artigo #189 do Salão de Ferramentas, SBSeg 2026:
 *TopVenues: An Executable Corpus and Research Tool for Cybersecurity Literature Reviews*
-Sidnei Barbieri, Ágney Roth Ferraz, Lourenço Alves Pereira Júnior (ITA)
+Autores do artigo: Sidnei Barbieri, Ágney Roth Ferraz e Lourenço Alves
+Pereira Júnior (ITA). Autor da ferramenta: Sidnei Barbieri.
 
 Revisões de literatura em segurança dependem de um denominador estável: o
 conjunto de artigos elegíveis antes de a triagem começar. Na prática, esse
@@ -54,7 +55,7 @@ O artefato congelado usa Bash. Para uma verificação em PowerShell nativo,
 use a revisão atual com o mesmo perfil científico `security-20`:
 
 ```powershell
-git clone --depth 1 --branch v1.16.3 https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.4 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20
 ```
@@ -169,7 +170,7 @@ topVenues/
 ├── src/                       biblioteca e interface de linha de comando
 ├── web/                       aplicação Streamlit
 ├── scripts/                   automação de verificação e de experimentos
-├── tests/                     444 testes automatizados
+├── tests/                     445 testes automatizados
 └── docs/                      guia do revisor, protocolo de auditoria, demonstração
 ```
 
@@ -567,7 +568,7 @@ python -m pytest -q
 ```
 
 - **Tempo esperado:** ~10 s
-- **Resultado esperado:** `444 passed`, sem acesso à rede.
+- **Resultado esperado:** `445 passed`, sem acesso à rede.
 - **Contagem de testes:** o número cresce a cada versão; o
   [histórico de versões](#histórico-de-versões) registra a evolução. O valor
   corrente é verificado automaticamente contra este README.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16.4 — 2026-12-02
+
+- Attribute the software to Sidnei Barbieri in package metadata, repository
+  citation and the project page. Both SBSeg papers retain their author lists.
+
 ## 1.16.3 — 2026-12-02
 
 - **One license for the current code.** From 1.16.2, code on `main` is offered

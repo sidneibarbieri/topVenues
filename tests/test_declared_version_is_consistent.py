@@ -11,6 +11,8 @@ import re
 import tomllib
 from pathlib import Path
 
+import yaml
+
 import src
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -45,3 +47,18 @@ def test_the_citation_file_declares_this_release():
     declared = re.search(r'^version: "([0-9.]+)"$', cff, flags=re.M)
     assert declared, "CITATION.cff no longer declares a version"
     assert declared.group(1) == src.__version__
+
+
+def test_software_and_paper_authorship_are_separate():
+    package = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    citation = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    assert package["project"]["authors"] == [{"name": "Sidnei Barbieri"}]
+    assert citation["authors"] == [{"family-names": "Barbieri", "given-names": "Sidnei"}]
+    assert "preferred-citation" not in citation
+    assert len(citation["references"]) == 2
+    for paper in citation["references"]:
+        assert [author["family-names"] for author in paper["authors"]] == [
+            "Barbieri",
+            "Ferraz",
+            "Pereira Júnior",
+        ]

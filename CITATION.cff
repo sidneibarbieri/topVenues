@@ -1,11 +1,8 @@
 cff-version: 1.2.0
 message: >-
-  If you used TopVenues to search, build a review corpus, export references or
-  rank authors, cite the tools-track paper below and name the release and
-  profile you used, such as "TopVenues v1.16.1, profile security-20-v6". If you
-  use or build on the corpus method or its measurements, also cite the
-  main-track paper listed under references. docs/PAPERS.md binds each paper to
-  its release, snapshot and SHA-256.
+  Cite this software and name the release and profile you used. Both SBSeg
+  publications have separate author lists and are listed under references.
+  docs/PAPERS.md binds each paper to its release, snapshot and SHA-256.
 title: "TopVenues"
 abstract: >-
   An executable corpus and research tool for cybersecurity literature reviews:
@@ -13,7 +10,7 @@ abstract: >-
   SHA-256, ranked search, author analytics and review-ready exports.
 type: software
 license-url: "https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE"
-version: "1.16.3"
+version: "1.16.4"
 date-released: 2026-12-02
 repository-code: "https://github.com/sidneibarbieri/topVenues"
 url: "https://sidneibarbieri.github.io/topVenues/"
@@ -26,29 +23,24 @@ keywords:
 authors:
   - family-names: Barbieri
     given-names: Sidnei
-  - family-names: Ferraz
-    given-names: "Ágney Lopes Roth"
-  - family-names: "Pereira Júnior"
-    given-names: "Lourenço Alves"
-preferred-citation:
-  type: conference-paper
-  title: "TopVenues: An Executable Corpus and Research Tool for Cybersecurity Literature Reviews"
-  authors:
-    - family-names: Barbieri
-      given-names: Sidnei
-    - family-names: Ferraz
-      given-names: "Ágney Lopes Roth"
-    - family-names: "Pereira Júnior"
-      given-names: "Lourenço Alves"
-  collection-title: "Anais Estendidos do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026)"
-  publisher:
-    name: "Sociedade Brasileira de Computação"
-  start: 234
-  end: 241
-  year: 2026
-  doi: "10.5753/sbseg_estendido.2026.33733"
-  url: "https://sol.sbc.org.br/index.php/sbseg_estendido/article/view/44470"
 references:
+  - type: conference-paper
+    title: "TopVenues: An Executable Corpus and Research Tool for Cybersecurity Literature Reviews"
+    authors:
+      - family-names: Barbieri
+        given-names: Sidnei
+      - family-names: Ferraz
+        given-names: "Ágney Lopes Roth"
+      - family-names: "Pereira Júnior"
+        given-names: "Lourenço Alves"
+    collection-title: "Anais Estendidos do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026)"
+    publisher:
+      name: "Sociedade Brasileira de Computação"
+    start: 234
+    end: 241
+    year: 2026
+    doi: "10.5753/sbseg_estendido.2026.33733"
+    url: "https://sol.sbc.org.br/index.php/sbseg_estendido/article/view/44470"
   - type: conference-paper
     title: "TopVenues: A Reproducible Corpus and Tooling Substrate for Cybersecurity Literature Reviews"
     authors:

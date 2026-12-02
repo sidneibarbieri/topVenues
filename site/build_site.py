@@ -31,7 +31,8 @@ GITHUB = "https://github.com/sidneibarbieri"
 REPOSITORY_URL = f"{GITHUB}/topVenues"
 HUGGING_FACE = "https://huggingface.co/datasets/sidneibarbieri"
 DEMO_VIDEO = f"{HUGGING_FACE}/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0"
-AUTHORS = ("Sidnei Barbieri", "Ágney Lopes Roth Ferraz", "Lourenço Alves Pereira Júnior")
+SOFTWARE_AUTHOR = "Sidnei Barbieri"
+PAPER_AUTHORS = ("Sidnei Barbieri", "Ágney Lopes Roth Ferraz", "Lourenço Alves Pereira Júnior")
 BIBTEX_AUTHORS = "Sidnei Barbieri and {\\'A}gney Lopes Roth Ferraz and Louren{\\c{c}}o Alves {Pereira J{\\'u}nior}"
 BRAND_FILES = (
     "topvenues-app-icon.svg",
@@ -546,7 +547,6 @@ def structured_data(release: Release) -> str:
             "sameAs": REPOSITORY_URL,
             "identifier": f"sha256:{snapshot.gzip_sha256}",
             "temporalCoverage": f"{snapshot.observed_year_min}/{snapshot.observed_year_max}",
-            "creator": [{"@type": "Person", "name": author} for author in AUTHORS],
             "isAccessibleForFree": True,
         },
         {
@@ -554,6 +554,7 @@ def structured_data(release: Release) -> str:
             "name": "TopVenues",
             "codeRepository": f"{REPOSITORY_URL}/tree/v{release.version}",
             "programmingLanguage": "Python",
+            "author": {"@type": "Person", "name": SOFTWARE_AUTHOR},
             "license": f"{REPOSITORY_URL}/blob/v{release.version}/LICENSE",
             "softwareVersion": release.version,
         },
@@ -561,6 +562,7 @@ def structured_data(release: Release) -> str:
             {
                 "@type": "ScholarlyArticle",
                 "headline": paper.title,
+                "author": [{"@type": "Person", "name": author} for author in PAPER_AUTHORS],
                 "isPartOf": paper.booktitle,
                 "url": paper.sol_url,
                 "identifier": f"doi:{paper.doi}",
