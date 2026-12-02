@@ -10,7 +10,7 @@ abstract: >-
   SHA-256, ranked search, author analytics and review-ready exports.
 type: software
 license-url: "https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE"
-version: "1.16.4"
+version: "1.16.5"
 date-released: 2026-12-02
 repository-code: "https://github.com/sidneibarbieri/topVenues"
 url: "https://sidneibarbieri.github.io/topVenues/"
