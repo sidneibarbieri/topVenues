@@ -1701,7 +1701,7 @@ wheels = [
 
 [[package]]
 name = "topvenues"
-version = "1.16.1"
+version = "1.16.3"
 source = { editable = "." }
 dependencies = [
     { name = "altair" },

@@ -3,7 +3,7 @@
 A modern, async paper collection system with web interface.
 """
 
-__version__ = "1.16.2"
+__version__ = "1.16.3"
 
 from .collector import Collector
 from .models import (

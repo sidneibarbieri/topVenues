@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.16.3 — 2026-12-02
+
+- **One license for the current code.** From 1.16.2, code on `main` is offered
+  under the TopVenues Personal and Scientific Use License: free for personal
+  and noncommercial scientific use, including reproduction of published
+  results; commercial use needs a separate written license. 1.16.2 left the
+  old license visible next to it: a root `LICENSE-MIT.txt`, `license: MIT` in
+  `CITATION.cff`, and "under MIT" on the project page and in the README. They
+  are removed, and `tests/test_license_is_consistent.py` keeps every current
+  license statement in agreement. Releases published earlier keep the terms
+  they were published with; the records under `docs/history/` and
+  `docs/artifact-appendix/` describe what was evaluated at the time and stay
+  unchanged. The corpus snapshot `security-20-v6` is unchanged.
+
 ## 1.16.1 — 2026-10-05
 
 - **CI no longer queues behind itself.** A newer push to a branch now cancels
