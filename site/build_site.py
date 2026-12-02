@@ -31,6 +31,7 @@ GITHUB = "https://github.com/sidneibarbieri"
 REPOSITORY_URL = f"{GITHUB}/topVenues"
 HUGGING_FACE = "https://huggingface.co/datasets/sidneibarbieri"
 DEMO_VIDEO = f"{HUGGING_FACE}/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0"
+SOFTWARE_AUTHOR = "Sidnei Barbieri"
 AUTHORS = ("Sidnei Barbieri", "Ágney Lopes Roth Ferraz", "Lourenço Alves Pereira Júnior")
 BIBTEX_AUTHORS = "Sidnei Barbieri and {\\'A}gney Lopes Roth Ferraz and Louren{\\c{c}}o Alves {Pereira J{\\'u}nior}"
 BRAND_FILES = (
@@ -554,6 +555,7 @@ def structured_data(release: Release) -> str:
             "name": "TopVenues",
             "codeRepository": f"{REPOSITORY_URL}/tree/v{release.version}",
             "programmingLanguage": "Python",
+            "author": {"@type": "Person", "name": SOFTWARE_AUTHOR},
             "license": f"{REPOSITORY_URL}/blob/v{release.version}/LICENSE",
             "softwareVersion": release.version,
         },

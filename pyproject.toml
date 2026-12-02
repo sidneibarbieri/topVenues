@@ -4,15 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "topvenues"
-version = "1.16.3"
+version = "1.16.4"
 description = "Local, reproducible corpus tool for cybersecurity literature reviews"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
 license = {file = "LICENSE"}
 authors = [
     {name = "Sidnei Barbieri"},
-    {name = "Agney Lopes Roth Ferraz"},
-    {name = "Lourenco Alves Pereira Junior"},
 ]
 keywords = ["security", "bibliography", "research", "dblp", "abstracts"]
 classifiers = [

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.16.4 — 2026-12-02
+
+- **The software names its author.** The TopVenues code is written by Sidnei
+  Barbieri alone; the two papers have three authors. `pyproject.toml`, the
+  software entry of `CITATION.cff` and the `LICENSE` copyright line now name
+  the software's author, while both papers keep all three authors in the
+  preferred citation, the references, the README and the project page. The
+  corpus snapshot is unchanged.
+
 ## 1.16.3 — 2026-12-02
 
 - **One license for the current code.** From 1.16.2, code on `main` is offered

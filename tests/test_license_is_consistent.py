@@ -40,3 +40,14 @@ def test_the_citation_points_at_the_license_file():
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
     assert "blob/main/LICENSE" in citation
     assert not re.search(r"^license:", citation, flags=re.MULTILINE)
+
+
+def test_the_software_names_its_one_author_everywhere_it_is_declared():
+    """The papers have three authors; the code has one, and registration states it."""
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    software_authors = pyproject.split("authors = [", 1)[1].split("]", 1)[0]
+    assert re.findall(r'name = "([^"]+)"', software_authors) == ["Sidnei Barbieri"]
+    assert "Copyright (c) 2026 Sidnei Barbieri" in (ROOT / "LICENSE").read_text(encoding="utf-8")
+    citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    software_block = citation.split("authors:", 1)[1].split("preferred-citation:", 1)[0]
+    assert software_block.count("family-names") == 1
