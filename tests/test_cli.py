@@ -163,6 +163,7 @@ def test_download_cli_can_scope_events(tmp_path, monkeypatch):
     async def fake_download(self):
         called["events"] = list(self.config.events)
         called["years"] = list(self.config.years)
+        return []
 
     monkeypatch.setattr("src.collector.Collector.run_download", fake_download)
 
@@ -238,3 +239,33 @@ def test_profile_flag_selects_isolated_workspace(tmp_path):
     assert result.exit_code == 0
     assert (tmp_path / "data/workspaces/security-20/dataset/papers.db").is_file()
     assert not (tmp_path / "data/dataset/papers.db").exists()
+
+
+def test_download_cli_fails_when_dblp_does_not_deliver(tmp_path, monkeypatch):
+    from datetime import datetime
+
+    from src.models import DownloadLogEntry, DownloadStatus
+
+    _configure(tmp_path)
+
+    async def blocked_download(self):
+        return [
+            DownloadLogEntry(
+                event="woot",
+                year=2025,
+                file_name="data_woot2025.json",
+                url="https://dblp.org/db/conf/woot/woot2025.html",
+                status=DownloadStatus.FAILED,
+                message="All download attempts failed",
+                timestamp=datetime(2026, 12, 3),
+            )
+        ]
+
+    monkeypatch.setattr("src.collector.Collector.run_download", blocked_download)
+
+    result = CliRunner().invoke(cli, ["--base-dir", str(tmp_path), "download"])
+
+    assert result.exit_code != 0
+    assert "Download complete" not in result.output
+    assert "woot 2025" in result.output
+    assert "materialize-from-dump" in result.output

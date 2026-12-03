@@ -55,7 +55,7 @@ O artefato congelado usa Bash. Para uma verificação em PowerShell nativo,
 use a revisão atual com o mesmo perfil científico `security-20`:
 
 ```powershell
-git clone --depth 1 --branch v1.16.5 https://github.com/sidneibarbieri/topVenues.git
+git clone --depth 1 --branch v1.16.6 https://github.com/sidneibarbieri/topVenues.git
 cd topVenues
 powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20
 ```
@@ -170,7 +170,7 @@ topVenues/
 ├── src/                       biblioteca e interface de linha de comando
 ├── web/                       aplicação Streamlit
 ├── scripts/                   automação de verificação e de experimentos
-├── tests/                     447 testes automatizados
+├── tests/                     448 testes automatizados
 └── docs/                      guia do revisor, protocolo de auditoria, demonstração
 ```
 
@@ -568,7 +568,7 @@ python -m pytest -q
 ```
 
 - **Tempo esperado:** ~10 s
-- **Resultado esperado:** `447 passed`, sem acesso à rede.
+- **Resultado esperado:** `448 passed`, sem acesso à rede.
 - **Contagem de testes:** o número cresce a cada versão; o
   [histórico de versões](#histórico-de-versões) registra a evolução. O valor
   corrente é verificado automaticamente contra este README.
@@ -618,6 +618,7 @@ relevante para quem reproduz ou audita o corpus.
 
 | Versão | Mudanças relevantes para reprodução |
 | --- | --- |
+| `v1.16.6` | O comando `download` deixa de anunciar sucesso quando o DBLP não entrega os dados (por exemplo, na página antirrobô de dblp.org): lista os eventos e anos que falharam, termina com erro e indica `materialize-from-dump`. `run-all` para antes de consolidar. Corpus inalterado. |
 | `v1.16.5` | Sidnei Barbieri passa a constar como único autor da ferramenta em todos os lugares que declaram autoria: linha de copyright do `LICENSE`, `pyproject.toml`, `CITATION.cff` (desde a v1.16.4), página do projeto e cartão do Hugging Face. Os coautores aparecem apenas como autores dos artigos. O snapshot `security-20-v6` não muda. |
 | `v1.16.3` | O código atual passa a ser oferecido somente sob a licença de uso pessoal e científico (desde a v1.16.2): uso pessoal e pesquisa sem finalidade comercial são gratuitos; uso comercial exige licença por escrito. Sai o aviso de licença anterior que tinha ficado ao lado (arquivo de licença extra na raiz, `CITATION.cff`, página e README). O snapshot `security-20-v6` não muda. |
 | `v1.16.1` | Os prêmios de artigo passam a incluir ACM CCS e NDSS de 2019 a 2024, cada título conferido na página oficial; 317 dos 371 prêmios ligam-se a artigos do corpus (antes 215). Quando a página escreve o título diferente dos anais, o registro guarda também o título publicado. A página do projeto ganha a seção *Por quê* (para quem é o TopVenues e o que cada público ganha) e capítulos no vídeo. O snapshot `security-20-v6` não muda. |
