@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.16.6 — 2026-12-03
+
+- **`download` no longer reports success when DBLP delivers nothing.** dblp.org
+  now answers automated clients with a bot-check page. The download failed for
+  every event and year, yet the command printed "Download complete!" and exited
+  0. It now prints how many files were downloaded, already valid and failed,
+  names each failed event and year, exits non-zero and points to
+  `materialize-from-dump`, which reads the official XML release. `run-all`
+  stops before consolidating instead of continuing with missing input. Found by
+  running the collection live on 2026-12-03. The corpus snapshot is unchanged.
+
 ## 1.16.5 — 2026-12-02
 
 - **Sidnei Barbieri is the software's only author, in every place that says

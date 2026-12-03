@@ -14,7 +14,7 @@ from .consolidator import DataConsolidator
 from .database import DatabaseManager
 from .downloader import JSONDownloader
 from .extractors import get_extractor_for_event
-from .models import Configuration, Paper, SearchFilters
+from .models import Configuration, DownloadLogEntry, DownloadStatus, Paper, SearchFilters
 
 
 def _extract_doi(ee_url: str | None) -> str | None:
@@ -26,6 +26,29 @@ def _extract_doi(ee_url: str | None) -> str | None:
     if ee_url.startswith("10."):
         return ee_url
     return None
+
+
+UNSUCCESSFUL_DOWNLOAD_STATUSES = frozenset(
+    {DownloadStatus.FAILED, DownloadStatus.BLOCKED, DownloadStatus.CORRUPT}
+)
+
+
+class DownloadIncompleteError(RuntimeError):
+    """Raised when DBLP did not deliver every requested event and year."""
+
+    def __init__(self, failed: list[DownloadLogEntry]):
+        self.failed = failed
+        labels = ", ".join(f"{entry.event} {entry.year}" for entry in failed)
+        super().__init__(
+            f"DBLP download failed for {len(failed)} event-year(s): {labels}. "
+            "If dblp.org answers with a bot check, materialize the same records "
+            "from the official XML dump with `materialize-from-dump`."
+        )
+
+
+def unsuccessful_downloads(entries: list[DownloadLogEntry]) -> list[DownloadLogEntry]:
+    """Return the log entries whose event-year was not delivered."""
+    return [entry for entry in entries if entry.status in UNSUCCESSFUL_DOWNLOAD_STATUSES]
 
 
 class Collector:
@@ -116,9 +139,9 @@ class Collector:
         lo, hi = self.config.default_interval
         return random.uniform(lo, hi)
 
-    async def run_download(self) -> None:
+    async def run_download(self) -> list[DownloadLogEntry]:
         async with JSONDownloader(self.config, self.log_dir) as downloader:
-            await downloader.download_all(self.json_dir)
+            return await downloader.download_all(self.json_dir)
 
     async def run_consolidate(self) -> None:
         consolidator = DataConsolidator(self.json_dir, self.data_dir)
@@ -233,7 +256,9 @@ class Collector:
 
         print("Starting Top Venues Collector…")
         print("\n[1/5] Downloading JSON files…")
-        await self.run_download()
+        failed = unsuccessful_downloads(await self.run_download())
+        if failed:
+            raise DownloadIncompleteError(failed)
         print("\n[2/5] Consolidating data…")
         await self.run_consolidate()
         print("\n[3/5] Extracting abstracts…")

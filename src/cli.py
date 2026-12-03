@@ -21,7 +21,7 @@ from .analytics import (
     topic_trend,
 )
 from .awards import awards_directory, build_corpus_award_map
-from .collector import Collector
+from .collector import Collector, DownloadIncompleteError, unsuccessful_downloads
 from .config import load_configuration, set_configuration_path
 from .models import DownloadStatus, SearchFilters
 from .profiles import PROFILE_IDS, PROJECT_ROOT, profile_config_path
@@ -137,8 +137,16 @@ def download(ctx: click.Context, events: tuple[str, ...], years: tuple[int, ...]
             collector.config.events = list(events)
         if years:
             collector.config.years = list(years)
-        asyncio.run(collector.run_download())
+        entries = asyncio.run(collector.run_download())
 
+    failed = unsuccessful_downloads(entries)
+    downloaded = sum(1 for entry in entries if entry.status == DownloadStatus.DOWNLOADED)
+    valid = sum(1 for entry in entries if entry.status == DownloadStatus.VALID)
+    console.print(f"  Downloaded: {downloaded}")
+    console.print(f"  Already valid: {valid}")
+    console.print(f"  Failed: {len(failed)}")
+    if failed:
+        raise click.ClickException(str(DownloadIncompleteError(failed)))
     console.print("[bold green]✓[/bold green] Download complete!")
 
 
@@ -436,7 +444,10 @@ def run_all(ctx: click.Context) -> None:
     base_dir = ctx.obj["base_dir"]
 
     collector = Collector(base_dir=base_dir)
-    asyncio.run(collector.run_full())
+    try:
+        asyncio.run(collector.run_full())
+    except DownloadIncompleteError as error:
+        raise click.ClickException(str(error)) from error
 
 
 @cli.command()
