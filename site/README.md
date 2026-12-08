@@ -7,8 +7,8 @@ TopVenues: the repository, both papers and the dataset.
 python site/build_site.py --out /tmp/topvenues-site
 ```
 
-The build needs only the standard library and Pydantic, which the pinned
-requirements already install. Every figure about the current release is read
+The build needs the pinned requirements (`requirements-frozen.txt`): it reads
+the snapshot and the tool's own tier and award logic. Every figure about the current release is read
 from `data/profiles/security-20-v6/manifest.json`, the venue
 areas from `src/areas.py`, and the abstract-audit result from
 `evaluation/security-20-v3/manual_abstract_audit_summary.json`. The two papers
@@ -24,6 +24,28 @@ The video records v1.14.0 / security-20-v5, and the page states both that
 identity and the baseline behind its 16.5x measurement. Inter is
 self-hosted as a Latin subset under the SIL Open Font License
 (`assets/fonts/Inter-LICENSE.txt`).
+
+## Try it: the in-browser search
+
+`search_index.py` writes `assets/search/<profile>/records.json` (title,
+authors, venue, year, link, DBLP key, award) and `bibtex.json`. `try.js`
+queries them with the CLI's own rule: a title or author query is SQL `LIKE
+'%query%'`, rows keep the CLI's order, and a BibTeX download is the CLI's export
+for the same query, byte for byte. `tests/test_site_builds.py` checks that
+parity against the command line. Abstracts are never copied to the page.
+
+## How to use: recipe clips
+
+Each task in "How to use" shows a short silent clip of the real interface,
+recorded by `scripts/record_recipe_clips.py` into `assets/clips/`. With the
+interface running, record both languages:
+
+```bash
+python scripts/record_recipe_clips.py --language en
+python scripts/record_recipe_clips.py --language pt
+```
+
+A task without a clip falls back to its screenshot.
 
 ## Publishing
 

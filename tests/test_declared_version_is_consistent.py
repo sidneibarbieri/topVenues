@@ -41,6 +41,16 @@ def test_every_documented_clone_checks_out_this_release():
     assert tags == {src.__version__}, f"the README clones {sorted(tags)}"
 
 
+def test_the_usage_guides_install_this_release():
+    """The guides are where newcomers copy the install commands from."""
+    for name in ("GUIDE.md", "GUIA.md"):
+        guide = (ROOT / "docs" / name).read_text(encoding="utf-8")
+        tags = set(re.findall(r"--branch v([0-9.]+) https://github\.com/", guide))
+        tags |= set(re.findall(r"/archive/refs/tags/v([0-9.]+)\.zip", guide))
+        tags |= set(re.findall(r"TopVenues v([0-9.]+) ", guide))
+        assert tags == {src.__version__}, f"docs/{name} names {sorted(tags)}"
+
+
 def test_the_citation_file_declares_this_release():
     """CITATION.cff stayed at 1.3.0 through six releases; GitHub shows it verbatim."""
     cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")

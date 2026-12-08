@@ -18,6 +18,7 @@ import math
 import re
 import shutil
 import subprocess
+import sys
 import tomllib
 from collections.abc import Callable
 from pathlib import Path
@@ -209,6 +210,17 @@ class Release(Frozen):
 
 
 # ------------------------------------------------------------------ loading
+
+
+def search_index():
+    """The in-browser search payload builder (site/search_index.py)."""
+    name = "topvenues_search_index"
+    if name not in sys.modules:
+        specification = importlib.util.spec_from_file_location(name, SITE_DIR / "search_index.py")
+        module = importlib.util.module_from_spec(specification)
+        sys.modules[name] = module
+        specification.loader.exec_module(module)
+    return sys.modules[name]
 
 
 def load_area_function(repository: Path) -> Callable[[str], str]:
@@ -493,7 +505,7 @@ def paper_card(paper: Paper) -> str:
   <h3>{escape(paper.title)}</h3>
   <p class="venue">{escape(paper.booktitle)}, {bilingual("pp.", "p.")} {paper.pages}</p>
   <p class="links"><a class="arrow" href="{paper.sol_url}">{bilingual("Read on SOL", "Ler no SOL")}</a>{arxiv_link(paper)}
-     <span class="doi">DOI <code>{paper.doi}</code></span></p>
+     <a class="doi" href="https://doi.org/{paper.doi}">DOI <code>{paper.doi}</code></a></p>
   <dl class="facts">{paper_facts(paper)}</dl>
   <div class="commands">{commands}</div>
 </article>"""
@@ -580,22 +592,25 @@ def structured_data(release: Release) -> str:
 # ------------------------------------------------------------------ assembly
 
 
-def quick_start_blocks(version: str) -> dict[str, str]:
-    clone = f"git clone --depth 1 --branch v{version} {REPOSITORY_URL}.git\ncd topVenues\n"
+def install_blocks(version: str) -> dict[str, str]:
+    """The three install steps the page shows, per operating system."""
+    clone = f"git clone --depth 1 --branch v{version} {REPOSITORY_URL}.git\ncd topVenues"
     return {
-        "{{QUICK_UNIX}}": code_block(clone + f"bash reproduce.sh --profile {PROFILE}"),
-        "{{QUICK_WIN}}": code_block(
-            clone + f"powershell -ExecutionPolicy Bypass -File .\\reproduce.ps1 -Profile {PROFILE}"
+        "{{STEP1_UNIX}}": code_block(clone),
+        "{{STEP2_UNIX}}": code_block(
+            "python3 -m venv .venv\nsource .venv/bin/activate\n"
+            "pip install -r requirements-frozen.txt"
         ),
-        "{{UI_UNIX}}": code_block("source .venv/bin/activate\npython -m streamlit run web/app.py"),
-        "{{UI_WIN}}": code_block(
+        "{{STEP3_UNIX}}": code_block(
+            "source .venv/bin/activate\npython -m streamlit run web/app.py"
+        ),
+        "{{STEP1_WIN}}": code_block(clone),
+        "{{STEP2_WIN}}": code_block(
+            "py -3 -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1\n"
+            "pip install -r requirements-frozen.txt"
+        ),
+        "{{STEP3_WIN}}": code_block(
             ".\\.venv\\Scripts\\Activate.ps1\npython -m streamlit run web/app.py"
-        ),
-        "{{CLI}}": code_block(
-            f'python -m src.cli --profile {PROFILE} search --rank "LLM security" \\\n'
-            '  --tier-scope "Security top-4" --limit 20\n'
-            f'python -m src.cli --profile {PROFILE} export --format bibtex --tech "fuzzing" \\\n'
-            '  --tier-scope "Security top-4" -o fuzzing-tier1.bib'
         ),
         "{{HFCODE}}": code_block(
             "from datasets import load_dataset\n\n"
@@ -603,6 +618,108 @@ def quick_start_blocks(version: str) -> dict[str, str]:
             'security = corpus.filter(lambda paper: paper["area"] == "security")'
         ),
     }
+
+
+def cli(arguments: str) -> str:
+    return f"python -m src.cli --profile {PROFILE} {arguments}"
+
+
+RECIPE_COMMANDS = {
+    "{{CMD_RELATED}}": (
+        cli('search --rank "memory safety" --tier-scope "Security top-4" --limit 20')
+        + "\n"
+        + cli(
+            'export --format bibtex -T "memory safety" \\\n  --tier-scope "Security top-4" -o related.bib'
+        )
+    ),
+    "{{CMD_REVIEW}}": cli('export --format csv -T "ransomware" -o candidates.csv'),
+    "{{CMD_PEOPLE}}": cli(
+        'authors --topic "fuzzing" --tier-scope "Security top-4" --position last'
+    ),
+    "{{CMD_AWARDS}}": cli('search --award -T "privacy"'),
+    "{{CMD_PREPRINTS}}": "python -m src.cli radar --limit 20",
+}
+
+
+def recipe_commands() -> dict[str, str]:
+    """Each command was run against the snapshot; the label says where to type it."""
+    return {
+        key: code_block(text, "Command line", "Linha de comando")
+        for key, text in RECIPE_COMMANDS.items()
+    }
+
+
+CLIPS = SITE_DIR / "assets" / "clips"
+RECIPE_SCREENSHOTS = {
+    "related": "search-top4-llm.png",
+    "review": "search-top4-llm.png",
+    "trend": "insights-llm-top4.png",
+    "people": "researcher-radar-llm-top4.png",
+    "awards": "search-top4-llm.png",
+    "preprints": "overview.png",
+}
+RECIPE_CAPTIONS = {
+    "related": (
+        "Search, scope to the top-4, open a paper, export BibTeX.",
+        "Buscar, limitar ao top-4, abrir um artigo, exportar o BibTeX.",
+    ),
+    "review": (
+        "Combine topic, year and abstract filters, then export CSV.",
+        "Combinar tema, ano e filtro de resumo, depois exportar o CSV.",
+    ),
+    "trend": (
+        "Topic trend: papers per year and share of the year's corpus.",
+        "Tendência de um tema: artigos por ano e fração do corpus do ano.",
+    ),
+    "people": (
+        "Researcher Radar: who publishes on a topic, and with whom.",
+        "Radar de pesquisadores: quem publica sobre um tema, e com quem.",
+    ),
+    "awards": (
+        "Award winners only, combined with a topic.",
+        "Só premiados, combinado com um tema.",
+    ),
+    "preprints": (
+        "Early signal: this week's flagged arXiv preprints.",
+        "Sinal precoce: os preprints do arXiv sinalizados na semana.",
+    ),
+}
+
+
+def recipe_clip(name: str) -> str:
+    """A short silent recording of the real interface, one per language."""
+    videos = "".join(
+        f'<video data-l="{lang}" class="clip" muted loop playsinline preload="none" '
+        f'width="1280" height="720" poster="assets/clips/{name}.{suffix}.jpg" '
+        f'data-src="assets/clips/{name}.{suffix}.mp4" aria-label="{escape(caption)}"></video>'
+        for lang, suffix, caption in (
+            ("en", "en", RECIPE_CAPTIONS[name][0]),
+            ("pt", "pt-BR", RECIPE_CAPTIONS[name][1]),
+        )
+    )
+    return f'<div class="frame">{videos}</div>'
+
+
+def recipe_screenshot(name: str) -> str:
+    image = RECIPE_SCREENSHOTS[name]
+    return (
+        f'<div class="frame"><img data-l="en" src="assets/screens/{image}" loading="lazy" '
+        f'alt="{escape(RECIPE_CAPTIONS[name][0])}"><img data-l="pt" '
+        f'src="assets/screens/pt-BR/{image}" loading="lazy" alt="{escape(RECIPE_CAPTIONS[name][1])}"></div>'
+    )
+
+
+def recipe_media(repository: Path) -> dict[str, str]:
+    """A recorded clip where one exists, otherwise the matching screenshot."""
+    values = {}
+    for name, (english, portuguese) in RECIPE_CAPTIONS.items():
+        has_clip = all((CLIPS / f"{name}.{suffix}.mp4").is_file() for suffix in ("en", "pt-BR"))
+        media = recipe_clip(name) if has_clip else recipe_screenshot(name)
+        values[f"{{{{MEDIA_{name.upper()}}}}}"] = (
+            f'<figure class="recipe-media">{media}'
+            f"<figcaption>{bilingual(escape(english), escape(portuguese))}</figcaption></figure>"
+        )
+    return values
 
 
 def release_values(release: Release) -> dict[str, str]:
@@ -639,6 +756,9 @@ def release_values(release: Release) -> dict[str, str]:
         "{{AUD_PT}}": format_percent(audit.usable, audit.labelled, "pt"),
         "{{AUD_CI_EN}}": interval_en,
         "{{AUD_CI_PT}}": interval_pt,
+        "{{OTHER_N}}": str(snapshot.venues - 4),
+        "{{RECORDS_RAW}}": str(snapshot.papers),
+        "{{SHA_SHORT}}": f"{snapshot.gzip_sha256[:8]}…{snapshot.gzip_sha256[-6:]}",
         "{{Y0}}": str(snapshot.observed_year_min),
         "{{Y1}}": str(snapshot.observed_year_max),
         "{{SHA}}": snapshot.gzip_sha256,
@@ -652,7 +772,7 @@ def page_values(release: Release, repository: Path, built_on: str) -> dict[str, 
     brand = repository / "docs" / "brand"
     return {
         "{{CSS}}": (SITE_DIR / "site.css").read_text(),
-        "{{JS}}": (SITE_DIR / "site.js").read_text(),
+        "{{JS}}": (SITE_DIR / "site.js").read_text() + (SITE_DIR / "try.js").read_text(),
         "{{BOOT}}": (SITE_DIR / "boot.js").read_text().strip(),
         "{{JSONLD}}": structured_data(release),
         "{{WORDMARK_LIGHT}}": inline_svg(brand / "topvenues-wordmark.svg", "on-light"),
@@ -682,7 +802,9 @@ def page_values(release: Release, repository: Path, built_on: str) -> dict[str, 
         "{{SITE}}": SITE_URL,
         "{{STAMP}}": f"{PROFILE} · v{release.version} · {release.commit} · {built_on}",
         **release_values(release),
-        **quick_start_blocks(release.version),
+        **install_blocks(release.version),
+        **recipe_commands(),
+        **recipe_media(repository),
     }
 
 
@@ -725,6 +847,7 @@ def build(repository: Path, out: Path) -> Path:
     )
     page = size_screenshots(page, repository / "docs" / "assets" / "screenshots")
     write_site(page, repository, out, built_on)
+    search_index().write_index(repository, PROFILE, release.snapshot.gzip_sha256, out)
     return out / "index.html"
 
 

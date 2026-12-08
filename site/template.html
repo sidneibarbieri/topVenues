@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en" data-lang="en"
-      data-title-en="TopVenues — the denominator for cybersecurity literature reviews"
-      data-title-pt="TopVenues — o denominador das revisões de literatura em cibersegurança"
-      data-desc-en="A declared, frozen and executable corpus of cybersecurity venues. Every count is bound to one snapshot, one SHA-256 and one command."
-      data-desc-pt="Um corpus declarado, congelado e executável de veículos de cibersegurança. Cada contagem fica presa a um snapshot, um SHA-256 e um comando.">
+      data-title-en="TopVenues — search, export and cite the cybersecurity literature"
+      data-title-pt="TopVenues — busque, exporte e cite a literatura de cibersegurança"
+      data-desc-en="Search {{RECORDS_EN}} papers from {{VENUES}} cybersecurity venues ({{Y0}}–{{Y1}}) in your browser, export BibTeX, and cite a frozen, reproducible snapshot. Free for research."
+      data-desc-pt="Busque {{RECORDS_PT}} artigos de {{VENUES}} veículos de cibersegurança ({{Y0}}–{{Y1}}) no navegador, exporte o BibTeX e cite um snapshot congelado e reprodutível. Gratuito para pesquisa.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TopVenues — the denominator for cybersecurity literature reviews</title>
-<meta name="description" content="A declared, frozen and executable corpus of cybersecurity venues. Every count is bound to one snapshot, one SHA-256 and one command.">
+<title>TopVenues — search, export and cite the cybersecurity literature</title>
+<meta name="description" content="Search {{RECORDS_EN}} papers from {{VENUES}} cybersecurity venues ({{Y0}}–{{Y1}}) in your browser, export BibTeX, and cite a frozen, reproducible snapshot. Free for research.">
 <link rel="canonical" href="{{SITE}}">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1627" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TopVenues">
-<meta property="og:title" content="TopVenues — the denominator for cybersecurity literature reviews">
-<meta property="og:description" content="A declared, frozen and executable corpus of cybersecurity venues. Every count is bound to one snapshot, one SHA-256 and one command.">
+<meta property="og:title" content="TopVenues — search, export and cite the cybersecurity literature">
+<meta property="og:description" content="Search {{RECORDS_EN}} papers from {{VENUES}} cybersecurity venues ({{Y0}}–{{Y1}}) in your browser, export BibTeX, and cite a frozen, reproducible snapshot. Free for research.">
 <meta property="og:url" content="{{SITE}}">
 <meta property="og:image" content="{{SITE}}assets/brand/topvenues-social.png">
 <meta property="og:image:width" content="1280">
@@ -40,12 +40,12 @@
   <div class="wrap">
     <a class="brand" href="#" aria-label="TopVenues">{{WORDMARK_LIGHT}}{{WORDMARK_DARK}}</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#try"><span data-l="en">Try it</span><span data-l="pt">Experimente</span></a>
+      <a href="#recipes"><span data-l="en">How to use</span><span data-l="pt">Como usar</span></a>
+      <a href="#start"><span data-l="en">Install</span><span data-l="pt">Instalar</span></a>
+      <a href="#demo"><span data-l="en">Video</span><span data-l="pt">Vídeo</span></a>
       <a href="#why"><span data-l="en">Why</span><span data-l="pt">Por quê</span></a>
-      <a href="#method"><span data-l="en">Method</span><span data-l="pt">Método</span></a>
-      <a href="#tool"><span data-l="en">Tool</span><span data-l="pt">Ferramenta</span></a>
-      <a href="#findings"><span data-l="en">Findings</span><span data-l="pt">Resultados</span></a>
       <a href="#papers"><span data-l="en">Papers</span><span data-l="pt">Artigos</span></a>
-      <a href="#start"><span data-l="en">Start</span><span data-l="pt">Começar</span></a>
       <a href="#cite"><span data-l="en">Cite</span><span data-l="pt">Citar</span></a>
     </nav>
     <div class="controls">
@@ -67,27 +67,95 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-mark" aria-hidden="true">{{MARK_LIGHT}}{{MARK_DARK}}</div>
-    <p class="eyebrow">Reproducible research. Stronger insights.</p>
-    <h1 data-l="en"><span>Every literature review</span><span class="den">has a denominator.</span></h1>
-    <h1 data-l="pt"><span>Toda revisão de literatura</span><span class="den">tem um denominador.</span></h1>
-    <p class="lead" data-l="en">Before screening begins, a review must say which papers could have entered it. TopVenues turns that set into a declared, frozen and executable object: {{VENUES}} cybersecurity venues, one versioned snapshot, one SHA-256, and one command that reproduces every count.</p>
-    <p class="lead" data-l="pt">Antes da triagem, uma revisão precisa dizer quais artigos poderiam ter entrado nela. O TopVenues transforma esse conjunto em um objeto declarado, congelado e executável: {{VENUES}} veículos de cibersegurança, um snapshot versionado, um SHA-256 e um comando que reproduz cada contagem.</p>
+    <p class="eyebrow"><span data-l="en">Free research tool · cybersecurity literature</span><span data-l="pt">Ferramenta gratuita de pesquisa · literatura de cibersegurança</span></p>
+    <h1 data-l="en"><span>Security literature,</span><span class="den">ready to search and cite.</span></h1>
+    <h1 data-l="pt"><span>A literatura de segurança,</span><span class="den">pronta para buscar e citar.</span></h1>
+    <p class="lead" data-l="en">Looking for related work, building the candidate set of a systematic review, or finding who publishes on a topic? TopVenues gathers {{RECORDS_EN}} papers published from {{Y0}} to {{Y1}} at ACM CCS, IEEE S&amp;P, USENIX Security, NDSS and {{OTHER_N}} more venues. Search them, see the trend, export BibTeX for Overleaf or Zotero, and report a list anyone can rebuild.</p>
+    <p class="lead" data-l="pt">Procura trabalhos relacionados, monta o conjunto de candidatos de uma revisão sistemática ou quer saber quem publica sobre um tema? O TopVenues reúne {{RECORDS_PT}} artigos publicados de {{Y0}} a {{Y1}} no ACM CCS, IEEE S&amp;P, USENIX Security, NDSS e mais {{OTHER_N}} veículos. Busque, veja a tendência, exporte o BibTeX para o Overleaf ou o Zotero e relate uma lista que qualquer pessoa consegue refazer.</p>
     <div class="cta">
-      <a class="btn primary" href="#start"><span data-l="en">Use the current release</span><span data-l="pt">Usar a versão atual</span> <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn ghost" href="#papers"><span data-l="en">Reproduce a published paper</span><span data-l="pt">Reproduzir um artigo publicado</span></a>
+      <a class="btn primary" href="#try"><span data-l="en">Try it now, in your browser</span><span data-l="pt">Experimente agora, no navegador</span> <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#recipes"><span data-l="en">See what you can do</span><span data-l="pt">Veja o que dá para fazer</span></a>
     </div>
     <ul class="hero-links">
-      <li><a class="star-link" href="{{REPO}}"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span data-l="en">Star on GitHub</span><span data-l="pt">Estrela no GitHub</span></a></li>
+      <li><a href="#start"><span data-l="en">Install the full tool (3 steps)</span><span data-l="pt">Instalar a ferramenta completa (3 passos)</span></a></li>
+      <li><a href="#demo"><span data-l="en">Watch it in use</span><span data-l="pt">Veja em uso</span></a></li>
+      <li><a class="star-link" href="{{REPO}}"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg>GitHub</a></li>
       <li><a href="{{HF}}/topvenues">Hugging Face</a></li>
-      <li><a href="#demo"><span data-l="en">Demo video</span><span data-l="pt">Vídeo de demonstração</span></a></li>
     </ul>
 
-    <figure class="fig1">
-      {{FIGURE}}
-      {{VLIST}}
-      <figcaption data-l="en"><b>Figure 1.</b> The current release. {{VENUES}} declared venues converge on one snapshot. <span class="only-wide">Line weight follows the number of records per venue; the {{SURVEY_N}} dashed lines are survey venues.</span><span class="only-narrow">Survey venues are tagged.</span> Every value on this page about the current release is read from <code>data/profiles/{{PROFILE}}/manifest.json</code> when the page is built.</figcaption>
-      <figcaption data-l="pt"><b>Figura 1.</b> A versão atual. {{VENUES}} veículos declarados convergem em um único snapshot. <span class="only-wide">A espessura da linha acompanha o número de registros por veículo; as {{SURVEY_N}} linhas tracejadas são periódicos de surveys.</span><span class="only-narrow">Os periódicos de surveys estão marcados.</span> Todo valor desta página sobre a versão atual é lido de <code>data/profiles/{{PROFILE}}/manifest.json</code> quando a página é gerada.</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section class="sec try" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">01</span><span data-l="en">Try it</span><span data-l="pt">Experimente</span></p>
+    <div>
+      <h2 id="try-h"><span data-l="en">Search now. Nothing to install.</span><span data-l="pt">Busque agora. Sem instalar nada.</span></h2>
+      <p class="sec-intro" data-l="en">This box searches the same snapshot the tool ships (<code>{{PROFILE}}</code>), in your browser. It matches titles or authors exactly as the tool's command line does, so the counts are the same. The installed tool also searches abstracts and ranks by relevance.</p>
+      <p class="sec-intro" data-l="pt">Esta caixa busca no mesmo snapshot que a ferramenta distribui (<code>{{PROFILE}}</code>), no seu navegador. Ela procura em títulos ou autores exatamente como a linha de comando da ferramenta, então as contagens são as mesmas. A ferramenta instalada também busca nos resumos e ordena por relevância.</p>
+
+      <form class="tv-try" data-try data-records="assets/search/{{PROFILE}}/records.json" data-bibtex="assets/search/{{PROFILE}}/bibtex.json" data-version="{{VERSION}}" data-profile="{{PROFILE}}" data-sha="{{SHA}}" data-total="{{RECORDS_RAW}}" data-y0="{{Y0}}" data-y1="{{Y1}}" role="search" autocomplete="off" onsubmit="return false">
+        <div class="try-row">
+          <label class="try-q">
+            <span class="vh"><span data-l="en">Search terms</span><span data-l="pt">Termos da busca</span></span>
+            <input type="search" name="q" spellcheck="false" data-ph-en="e.g. fuzzing, phishing, side channel" data-ph-pt="ex.: fuzzing, phishing, side channel" placeholder="e.g. fuzzing, phishing, side channel">
+          </label>
+          <label class="try-field">
+            <span class="vh"><span data-l="en">Search in</span><span data-l="pt">Buscar em</span></span>
+            <select name="field">
+              <option value="title" data-en="in the title" data-pt="no título">in the title</option>
+              <option value="authors" data-en="in the authors" data-pt="nos autores">in the authors</option>
+            </select>
+          </label>
+        </div>
+        <div class="try-row try-filters">
+          <fieldset class="try-scope">
+            <legend class="vh"><span data-l="en">Venues</span><span data-l="pt">Veículos</span></legend>
+            <label><input type="radio" name="scope" value="all" checked><span data-l="en">All {{VENUES}} venues</span><span data-l="pt">Todos os {{VENUES}} veículos</span></label>
+            <label><input type="radio" name="scope" value="top4"><span data-l="en">Security top-4</span><span data-l="pt">Top-4 de segurança</span></label>
+            <label><input type="radio" name="scope" value="one"><span data-l="en">One venue</span><span data-l="pt">Um veículo</span></label>
+            <select name="venue" aria-label="Venue" hidden></select>
+          </fieldset>
+          <label class="try-years"><span data-l="en">Years</span><span data-l="pt">Anos</span>
+            <select name="from" aria-label="From year"></select><span aria-hidden="true">–</span><select name="to" aria-label="To year"></select>
+          </label>
+          <label class="try-award"><input type="checkbox" name="award"><span data-l="en">Award winners only</span><span data-l="pt">Só premiados</span></label>
+        </div>
+        <p class="try-examples"><span data-l="en">Try:</span><span data-l="pt">Experimente:</span>
+          <button type="button" data-example='{"q":"fuzzing","scope":"top4"}'>fuzzing · top-4</button>
+          <button type="button" data-example='{"q":"phishing"}'>phishing</button>
+          <button type="button" data-example='{"q":"LLM"}'>LLM</button>
+          <button type="button" data-example='{"q":"side-channel","from":"2023"}'>side-channel · 2023+</button>
+          <button type="button" data-example='{"q":"","award":true,"scope":"top4"}'><span data-l="en">award winners · top-4</span><span data-l="pt">premiados · top-4</span></button>
+          <button type="button" data-example='{"q":"Carlini","field":"authors"}'><span data-l="en">author: Carlini</span><span data-l="pt">autor: Carlini</span></button>
+        </p>
+      </form>
+
+      <div class="try-out" data-try-out aria-live="polite">
+        <p class="try-status" data-try-status><span data-l="en">Type a term or pick an example. The search loads about 1 MB the first time.</span><span data-l="pt">Digite um termo ou escolha um exemplo. A busca baixa cerca de 1 MB na primeira vez.</span></p>
+        <div class="try-summary" data-try-summary hidden>
+          <p class="try-count" data-try-count></p>
+          <div class="try-charts">
+            <figure class="try-years-chart"><figcaption><span data-l="en">Papers per year</span><span data-l="pt">Artigos por ano</span></figcaption><div data-try-years></div><p class="try-partial" data-l="en">{{Y1}} is partial: DBLP had not yet listed every {{Y1}} proceedings when the snapshot was built.</p><p class="try-partial" data-l="pt">{{Y1}} está incompleto: o DBLP ainda não listava todos os anais de {{Y1}} quando o snapshot foi gerado.</p></figure>
+            <figure class="try-venues-chart"><figcaption><span data-l="en">Where they were published</span><span data-l="pt">Onde foram publicados</span></figcaption><ol data-try-venues></ol></figure>
+          </div>
+          <div class="try-actions">
+            <button type="button" class="btn primary sm" data-try-bib><span data-l="en">Download BibTeX</span><span data-l="pt">Baixar BibTeX</span></button>
+            <button type="button" class="btn ghost sm" data-try-csv><span data-l="en">Download CSV</span><span data-l="pt">Baixar CSV</span></button>
+            <button type="button" class="btn ghost sm" data-try-method><span data-l="en">Copy a methods sentence</span><span data-l="pt">Copiar frase para o método</span></button>
+          </div>
+          <p class="try-note small muted" data-l="en">The BibTeX file is the one the tool exports for the same query, byte for byte (DBLP, CC0). Import it in Zotero or Mendeley, or upload it to Overleaf.</p>
+          <p class="try-note small muted" data-l="pt">O arquivo BibTeX é o mesmo que a ferramenta exporta para a mesma consulta, byte a byte (DBLP, CC0). Importe no Zotero ou no Mendeley, ou envie ao Overleaf.</p>
+          <details class="try-cli">
+            <summary><span data-l="en">The same result in the installed tool</span><span data-l="pt">O mesmo resultado na ferramenta instalada</span></summary>
+            <div class="code"><div class="code-bar"><span class="code-label">CLI</span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code data-try-command></code></pre></div>
+            <p class="small muted" data-try-cli-note></p>
+          </details>
+          <ol class="try-list" data-try-list></ol>
+          <button type="button" class="btn ghost sm" data-try-more hidden><span data-l="en">Show more</span><span data-l="pt">Mostrar mais</span></button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -108,9 +176,278 @@
   </div>
 </section>
 
+<section class="sec" id="recipes" aria-labelledby="recipes-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">02</span><span data-l="en">How to use</span><span data-l="pt">Como usar</span></p>
+    <div>
+      <h2 id="recipes-h"><span data-l="en">Six things researchers do with TopVenues.</span><span data-l="pt">Seis coisas que pesquisadores fazem com o TopVenues.</span></h2>
+      <p class="sec-intro" data-l="en">Each task shows the clicks in the installed interface, the equivalent command, and what you end up with. Where the box above can do it too, a button runs it there.</p>
+      <p class="sec-intro" data-l="pt">Cada tarefa mostra os cliques na interface instalada, o comando equivalente e o que você leva ao final. Quando a caixa acima também faz, um botão roda o exemplo nela.</p>
+      <nav class="recipe-index" aria-label="Tasks">
+        <a href="#r-related"><span data-l="en">Related work</span><span data-l="pt">Trabalhos relacionados</span></a>
+        <a href="#r-review"><span data-l="en">Systematic review</span><span data-l="pt">Revisão sistemática</span></a>
+        <a href="#r-trend"><span data-l="en">Topic trend</span><span data-l="pt">Tendência de um tema</span></a>
+        <a href="#r-people"><span data-l="en">Who works on it</span><span data-l="pt">Quem pesquisa o tema</span></a>
+        <a href="#r-awards"><span data-l="en">Award winners</span><span data-l="pt">Artigos premiados</span></a>
+        <a href="#r-preprints"><span data-l="en">New preprints</span><span data-l="pt">Preprints novos</span></a>
+      </nav>
+
+      <article class="recipe" id="r-related">
+        <div class="recipe-text">
+          <p class="kicker">1</p>
+          <h3><span data-l="en">Find related work for your paper</span><span data-l="pt">Achar trabalhos relacionados para o seu artigo</span></h3>
+          <p class="recipe-why" data-l="en">You are writing about a topic and need the papers the main venues published on it, with BibTeX ready for LaTeX.</p>
+          <p class="recipe-why" data-l="pt">Você está escrevendo sobre um tema e precisa dos artigos que os principais veículos publicaram, com o BibTeX pronto para o LaTeX.</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Search</b>.</li>
+            <li>Type the topic in <b>Ranked search (BM25)</b>. To keep only ACM CCS, IEEE S&amp;P, USENIX Security and NDSS, set <b>Venue tier scope</b> to <b>Security top-4</b>.</li>
+            <li>Click a row: <b>Paper details</b> shows the abstract, the DOI and the BibTeX entry with its <code>\cite{}</code>.</li>
+            <li><b>Export BibTeX</b> downloads every result.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra a <b>Busca</b>.</li>
+            <li>Digite o tema em <b>Busca ranqueada (BM25)</b>. Para ficar só com ACM CCS, IEEE S&amp;P, USENIX Security e NDSS, escolha <b>Security top-4</b> em <b>Nível dos veículos</b>.</li>
+            <li>Clique numa linha: <b>Detalhes do artigo</b> mostra o resumo, o DOI e a entrada BibTeX com o <code>\cite{}</code>.</li>
+            <li><b>Exportar BibTeX</b> baixa todos os resultados.</li>
+          </ol>
+          {{CMD_RELATED}}
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a ranked reading list and a <code>.bib</code> file for Overleaf, Zotero or Mendeley.</span><span data-l="pt">uma lista de leitura ordenada por relevância e um arquivo <code>.bib</code> para o Overleaf, o Zotero ou o Mendeley.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"memory safety","scope":"top4"}' data-go-try><span data-l="en">Try “memory safety” in the top-4</span><span data-l="pt">Experimente “memory safety” no top-4</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        {{MEDIA_RELATED}}
+      </article>
+
+      <article class="recipe" id="r-review">
+        <div class="recipe-text">
+          <p class="kicker">2</p>
+          <h3><span data-l="en">Build the candidate set of a systematic review</span><span data-l="pt">Montar o conjunto de candidatos de uma revisão sistemática</span></h3>
+          <p class="recipe-why" data-l="en">Your protocol needs a declared population before screening. TopVenues gives it a version and a SHA-256, so a reviewer can rebuild the same list.</p>
+          <p class="recipe-why" data-l="pt">O seu protocolo precisa de uma população declarada antes da triagem. O TopVenues dá a ela uma versão e um SHA-256, então um avaliador consegue refazer a mesma lista.</p>
+          <ol class="steps" data-l="en">
+            <li>In <b>Search</b>, keep <b>All declared venues</b> unless your protocol justifies a narrower scope.</li>
+            <li>Combine <b>Topic / tech</b> (title or abstract), <b>Year</b> and, under <b>Abstract &amp; citation</b>, set <b>Abstract availability / length</b> to <b>Has abstract</b> when screening needs one.</li>
+            <li><b>Export CSV</b> and screen in a spreadsheet or in Rayyan. Or mark status, tags and notes in <b>Your notes</b>, then <b>Export notes</b>.</li>
+            <li>In your methods section, name the release, profile and SHA-256. The <b>Copy a methods sentence</b> button above writes it for you.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Na <b>Busca</b>, mantenha <b>Todos os veículos declarados</b>, a menos que o protocolo justifique um escopo menor.</li>
+            <li>Combine <b>Tema / tecnologia</b> (título ou resumo), <b>Ano</b> e, em <b>Resumo e citação</b>, escolha <b>Tem resumo</b> em <b>Disponibilidade / tamanho do resumo</b> quando a triagem precisar do resumo.</li>
+            <li><b>Exportar CSV</b> e faça a triagem numa planilha ou no Rayyan. Ou marque status, etiquetas e notas em <b>Suas notas</b> e use <b>Exportar notas</b>.</li>
+            <li>Na seção de método, informe versão, perfil e SHA-256. O botão <b>Copiar frase para o método</b>, acima, escreve a frase por você.</li>
+          </ol>
+          {{CMD_REVIEW}}
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a candidate table and a population you can declare: “<i>N</i> of {{RECORDS_EN}} records, snapshot <code>{{SHA_SHORT}}</code>”. Inclusion is still your decision; TopVenues fixes the denominator, not relevance.</span><span data-l="pt">uma tabela de candidatos e uma população que você pode declarar: “<i>N</i> de {{RECORDS_PT}} registros, snapshot <code>{{SHA_SHORT}}</code>”. A inclusão continua sendo decisão sua; o TopVenues fixa o denominador, não a relevância.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"ransomware"}' data-go-try><span data-l="en">Try “ransomware”, all venues</span><span data-l="pt">Experimente “ransomware”, todos os veículos</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        {{MEDIA_REVIEW}}
+      </article>
+
+      <article class="recipe" id="r-trend">
+        <div class="recipe-text">
+          <p class="kicker">3</p>
+          <h3><span data-l="en">See whether a topic is growing</span><span data-l="pt">Ver se um tema está crescendo</span></h3>
+          <p class="recipe-why" data-l="en">For the motivation of a proposal, or to choose a thesis topic: how much do the venues publish on it, year by year?</p>
+          <p class="recipe-why" data-l="pt">Para a motivação de um projeto ou para escolher o tema de uma tese: quanto os veículos publicam sobre ele, ano a ano?</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Insights</b> and go to <b>Topic trend</b>.</li>
+            <li>Type the topic and choose the <b>Venue tier scope</b>.</li>
+            <li>Read both charts: papers per year, and the share of that year's corpus. Use the share when you compare years, because the venues publish more every year.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra <b>Análises</b> e vá até <b>Tendência de um tema</b>.</li>
+            <li>Digite o tema e escolha o <b>Nível dos veículos</b>.</li>
+            <li>Leia os dois gráficos: artigos por ano e fração do corpus daquele ano. Use a fração ao comparar anos, porque os veículos publicam mais a cada ano.</li>
+          </ol>
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a trend you can cite with its denominator, and one click from each bar to the papers behind it.</span><span data-l="pt">uma tendência que você pode citar com o denominador, e um clique de cada barra até os artigos que a sustentam.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"LLM"}' data-go-try><span data-l="en">Try “LLM” per year</span><span data-l="pt">Experimente “LLM” por ano</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        {{MEDIA_TREND}}
+      </article>
+
+      <article class="recipe" id="r-people">
+        <div class="recipe-text">
+          <p class="kicker">4</p>
+          <h3><span data-l="en">Find who works on a topic</span><span data-l="pt">Descobrir quem pesquisa um tema</span></h3>
+          <p class="recipe-why" data-l="en">Looking for an advisor, a committee member, a collaborator or a speaker? See who publishes on the topic, and with whom.</p>
+          <p class="recipe-why" data-l="pt">Procura orientador, membro de banca, colaborador ou palestrante? Veja quem publica sobre o tema, e com quem.</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Insights</b> and go to <b>Researcher Radar</b>.</li>
+            <li>Type the topic; choose any, first or last author, and the venue tier.</li>
+            <li>Pick a name to see the yearly trajectory and the direct coauthors. <b>Download author shortlist (CSV)</b> keeps the list.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra <b>Análises</b> e vá até <b>Radar de pesquisadores</b>.</li>
+            <li>Digite o tema; escolha qualquer autor, primeiro ou último, e o nível dos veículos.</li>
+            <li>Escolha um nome para ver a trajetória anual e os coautores diretos. <b>Baixar lista de autores (CSV)</b> guarda a lista.</li>
+          </ol>
+          {{CMD_PEOPLE}}
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a shortlist of names, counted by exact DBLP identity. It counts papers in this corpus; it does not measure quality or impact.</span><span data-l="pt">uma lista curta de nomes, contados pela identidade exata do DBLP. Ela conta artigos neste corpus; não mede qualidade nem impacto.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"fuzzing","scope":"top4"}' data-go-try><span data-l="en">Try “fuzzing”: see the most frequent authors</span><span data-l="pt">Experimente “fuzzing”: veja os autores mais frequentes</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        {{MEDIA_PEOPLE}}
+      </article>
+
+      <article class="recipe" id="r-awards">
+        <div class="recipe-text">
+          <p class="kicker">5</p>
+          <h3><span data-l="en">Start from the award-winning papers</span><span data-l="pt">Começar pelos artigos premiados</span></h3>
+          <p class="recipe-why" data-l="en">New to an area? Best and Distinguished Paper awards, taken from the venues' official award pages, are a good first reading list.</p>
+          <p class="recipe-why" data-l="pt">Chegando numa área? Os prêmios de Best e Distinguished Paper, tirados das páginas oficiais dos veículos, são uma boa primeira lista de leitura.</p>
+          <ol class="steps" data-l="en">
+            <li>In <b>Search</b>, open <b>Awards</b> and tick <b>Award winners only</b>.</li>
+            <li>Add a topic, or leave it empty to list every award in the corpus.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Na <b>Busca</b>, abra <b>Prêmios</b> e marque <b>Só artigos premiados</b>.</li>
+            <li>Acrescente um tema, ou deixe em branco para listar todos os prêmios do corpus.</li>
+          </ol>
+          {{CMD_AWARDS}}
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">the awarded papers with the award name, venue and year. Award coverage is limited to the venues whose official pages list them.</span><span data-l="pt">os artigos premiados com o nome do prêmio, o veículo e o ano. A cobertura vale para os veículos cujas páginas oficiais listam os prêmios.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"","award":true}' data-go-try><span data-l="en">List the award winners</span><span data-l="pt">Listar os premiados</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        {{MEDIA_AWARDS}}
+      </article>
+
+      <article class="recipe" id="r-preprints">
+        <div class="recipe-text">
+          <p class="kicker">6</p>
+          <h3><span data-l="en">Keep up with new preprints</span><span data-l="pt">Acompanhar preprints novos</span></h3>
+          <p class="recipe-why" data-l="en">The venues publish months after arXiv. <b>Early signal</b> lists recent arXiv <code>cs.CR</code> preprints with a coauthor who already published in the top-4, refreshed every week.</p>
+          <p class="recipe-why" data-l="pt">Os veículos publicam meses depois do arXiv. O <b>Sinal precoce</b> lista preprints recentes do arXiv <code>cs.CR</code> com um coautor que já publicou no top-4, atualizados toda semana.</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Early signal</b> and read the flagged preprints, newest first.</li>
+            <li>To follow particular people, download a watchlist in <b>Researcher Radar</b> and check it against a later release.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra o <b>Sinal precoce</b> e leia os preprints sinalizados, dos mais novos para os mais antigos.</li>
+            <li>Para acompanhar pessoas específicas, baixe uma lista de acompanhamento no <b>Radar de pesquisadores</b> e compare com uma versão posterior.</li>
+          </ol>
+          {{CMD_PREPRINTS}}
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a short weekly reading list. It is a triage signal measured in <a href="#paper-a">Paper A</a>, not a quality judgement, and names are matched by spelling: confirm identity before citing.</span><span data-l="pt">uma lista de leitura curta, semanal. É um sinal de triagem medido no <a href="#paper-a">Artigo A</a>, não um juízo de qualidade, e os nomes são casados pela grafia: confirme a identidade antes de citar.</span></p>
+        </div>
+        {{MEDIA_PREPRINTS}}
+      </article>
+
+      <div class="more-ways">
+        <div>
+          <h3><span data-l="en">Only the data</span><span data-l="pt">Só os dados</span></h3>
+          <p data-l="en">The same snapshot as Parquet on Hugging Face, with the same SHA-256 on its card. Good for pandas, R or a notebook.</p>
+          <p data-l="pt">O mesmo snapshot em Parquet no Hugging Face, com o mesmo SHA-256 no cartão. Bom para pandas, R ou um notebook.</p>
+          {{HFCODE}}
+        </div>
+        <div>
+          <h3><span data-l="en">With an AI assistant</span><span data-l="pt">Com um assistente de IA</span></h3>
+          <p data-l="en">Claude Code or Codex can drive the command line and answer from the snapshot, citing with the exported BibTeX and stating every denominator. Ask, for example: <i>“Using TopVenues, list the top-4 papers on prompt injection since 2023 and export their BibTeX.”</i> <a href="{{REPO}}/blob/main/docs/AI_ASSISTANTS.md">Guide and prompts</a>.</p>
+          <p data-l="pt">O Claude Code ou o Codex usam a linha de comando e respondem a partir do snapshot, citando com o BibTeX exportado e declarando cada denominador. Peça, por exemplo: <i>“Usando o TopVenues, liste os artigos do top-4 sobre prompt injection desde 2023 e exporte o BibTeX.”</i> <a href="{{REPO}}/blob/main/docs/AI_ASSISTANTS.md">Guia e prompts</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">03</span><span data-l="en">Install</span><span data-l="pt">Instalar</span></p>
+    <div>
+      <h2 id="start-h"><span data-l="en">The full tool on your computer, in three steps.</span><span data-l="pt">A ferramenta completa no seu computador, em três passos.</span></h2>
+      <p class="sec-intro" data-l="en">You need Python 3.11–3.14 and Git. No account, API key, GPU or institutional access; after installing, it works offline. Free for personal and scientific use (<a href="{{REPO}}/blob/main/LICENSE">license</a>).</p>
+      <p class="sec-intro" data-l="pt">Você precisa de Python 3.11–3.14 e Git. Sem conta, chave de API, GPU ou acesso institucional; depois de instalada, funciona offline. Gratuita para uso pessoal e científico (<a href="{{REPO}}/blob/main/LICENSE">licença</a>).</p>
+      <div class="tabs install">
+        <div role="tablist" aria-label="Operating system">
+          <button role="tab" type="button" id="tab-unix" aria-controls="pane-unix" aria-selected="true">macOS · Linux</button>
+          <button role="tab" type="button" id="tab-win" aria-controls="pane-win" aria-selected="false" tabindex="-1">Windows</button>
+        </div>
+        <div role="tabpanel" id="pane-unix" aria-labelledby="tab-unix">
+          <ol class="install-steps">
+            <li><h3><span data-l="en">Download</span><span data-l="pt">Baixe</span></h3>{{STEP1_UNIX}}</li>
+            <li><h3><span data-l="en">Install the dependencies</span><span data-l="pt">Instale as dependências</span></h3>{{STEP2_UNIX}}</li>
+            <li><h3><span data-l="en">Open the interface</span><span data-l="pt">Abra a interface</span></h3>{{STEP3_UNIX}}<p class="small muted" data-l="en">Your browser opens <code>http://localhost:8501</code>. Next time, only step 3 (from the <code>topVenues</code> folder).</p><p class="small muted" data-l="pt">O navegador abre <code>http://localhost:8501</code>. Das próximas vezes, só o passo 3 (dentro da pasta <code>topVenues</code>).</p></li>
+          </ol>
+        </div>
+        <div role="tabpanel" id="pane-win" aria-labelledby="tab-win" hidden>
+          <ol class="install-steps">
+            <li><h3><span data-l="en">Download</span><span data-l="pt">Baixe</span></h3>{{STEP1_WIN}}</li>
+            <li><h3><span data-l="en">Install the dependencies</span><span data-l="pt">Instale as dependências</span></h3>{{STEP2_WIN}}</li>
+            <li><h3><span data-l="en">Open the interface</span><span data-l="pt">Abra a interface</span></h3>{{STEP3_WIN}}<p class="small muted" data-l="en">Your browser opens <code>http://localhost:8501</code>. Next time, only step 3 (from the <code>topVenues</code> folder, in PowerShell).</p><p class="small muted" data-l="pt">O navegador abre <code>http://localhost:8501</code>. Das próximas vezes, só o passo 3 (dentro da pasta <code>topVenues</code>, no PowerShell).</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="alt-install">
+        <div>
+          <h3><span data-l="en">No Git? Use the ZIP</span><span data-l="pt">Sem Git? Use o ZIP</span></h3>
+          <p data-l="en">Download <a href="{{REPO}}/archive/refs/tags/v{{VERSION}}.zip">topVenues-{{VERSION}}.zip</a>, unzip it, open a terminal in the folder and continue from step 2.</p>
+          <p data-l="pt">Baixe o <a href="{{REPO}}/archive/refs/tags/v{{VERSION}}.zip">topVenues-{{VERSION}}.zip</a>, descompacte, abra um terminal na pasta e siga do passo 2.</p>
+        </div>
+        <div>
+          <h3><span data-l="en">Prefer Docker?</span><span data-l="pt">Prefere Docker?</span></h3>
+          <p data-l="en">After step 1, <code>docker compose up</code> starts the same interface at <code>http://localhost:8501</code>, with no Python on your machine.</p>
+          <p data-l="pt">Depois do passo 1, <code>docker compose up</code> sobe a mesma interface em <code>http://localhost:8501</code>, sem Python na sua máquina.</p>
+        </div>
+        <div>
+          <h3><span data-l="en">Check everything (optional)</span><span data-l="pt">Verificar tudo (opcional)</span></h3>
+          <p data-l="en"><code>bash reproduce.sh --profile {{PROFILE}}</code> (Windows: <code>reproduce.ps1</code>) checks the snapshot's SHA-256, runs the test suite and exports a BibTeX sample. It takes a few minutes; reviewers use it.</p>
+          <p data-l="pt"><code>bash reproduce.sh --profile {{PROFILE}}</code> (Windows: <code>reproduce.ps1</code>) confere o SHA-256 do snapshot, roda os testes e exporta uma amostra de BibTeX. Leva alguns minutos; é o caminho dos avaliadores.</p>
+        </div>
+      </div>
+
+      <div class="faq" id="faq">
+        <h3 class="faq-h"><span data-l="en">Questions people ask</span><span data-l="pt">Perguntas frequentes</span></h3>
+        <details><summary><span data-l="en">Do I have to install anything to use it?</span><span data-l="pt">Preciso instalar alguma coisa para usar?</span></summary>
+          <p data-l="en">No, for title and author search, counts per year, BibTeX and CSV: the <a href="#try">box above</a> runs in your browser. Install the tool for abstract search, relevance ranking, topic trends, Researcher Radar, notes and the early signal.</p>
+          <p data-l="pt">Não, para busca por título e autor, contagem por ano, BibTeX e CSV: a <a href="#try">caixa acima</a> roda no seu navegador. Instale a ferramenta para busca nos resumos, ordenação por relevância, tendências, Radar de pesquisadores, notas e o sinal precoce.</p></details>
+        <details><summary><span data-l="en">Which venues and years are in it?</span><span data-l="pt">Quais veículos e anos estão incluídos?</span></summary>
+          <p data-l="en">{{VENUES}} venues from {{Y0}} to {{Y1}}: {{CORE_N}} security venues and {{SURVEY_N}} survey journals. The <a href="#method">per-venue table</a> lists them with their record and abstract counts. A paper is in because a declared venue published it, not because a classifier judged its topic.</p>
+          <p data-l="pt">{{VENUES}} veículos de {{Y0}} a {{Y1}}: {{CORE_N}} de segurança e {{SURVEY_N}} periódicos de surveys. A <a href="#method">tabela por veículo</a> lista cada um com o número de registros e de resumos. Um artigo está no corpus porque um veículo declarado o publicou, não porque um classificador julgou o tema.</p></details>
+        <details><summary><span data-l="en">Can I use it in my thesis, dissertation or paper?</span><span data-l="pt">Posso usar no meu TCC, dissertação, tese ou artigo?</span></summary>
+          <p data-l="en">Yes. Cite the tools-track paper and name the release and profile (<code>v{{VERSION}} · {{PROFILE}}</code>), as shown under <a href="#cite">Cite</a>. Commercial use needs a separate licence.</p>
+          <p data-l="pt">Sim. Cite o artigo da trilha de ferramentas e informe a versão e o perfil (<code>v{{VERSION}} · {{PROFILE}}</code>), como em <a href="#cite">Citar</a>. Uso comercial exige licença à parte.</p></details>
+        <details><summary><span data-l="en">How do I get the references into Overleaf, Zotero or Mendeley?</span><span data-l="pt">Como levo as referências para o Overleaf, o Zotero ou o Mendeley?</span></summary>
+          <p data-l="en">Download the <code>.bib</code> file (here or with <b>Export BibTeX</b> in the tool). Overleaf: upload it to the project and use <code>\bibliography{file}</code>. Zotero and Mendeley: <i>File → Import</i>.</p>
+          <p data-l="pt">Baixe o arquivo <code>.bib</code> (aqui ou com <b>Exportar BibTeX</b> na ferramenta). Overleaf: envie ao projeto e use <code>\bibliography{arquivo}</code>. Zotero e Mendeley: <i>Arquivo → Importar</i>.</p></details>
+        <details><summary><span data-l="en">Does it replace Google Scholar or Scopus?</span><span data-l="pt">Substitui o Google Scholar ou a Scopus?</span></summary>
+          <p data-l="en">No. Those search everything; TopVenues covers a declared set of venues completely, so you can say exactly which papers your search could have found. Use it as the fixed core of a review and add other sources by protocol.</p>
+          <p data-l="pt">Não. Eles buscam em tudo; o TopVenues cobre por completo um conjunto declarado de veículos, então você consegue dizer exatamente quais artigos a sua busca poderia ter encontrado. Use-o como o núcleo fixo de uma revisão e acrescente outras fontes pelo protocolo.</p></details>
+        <details><summary><span data-l="en">Why are some abstracts missing?</span><span data-l="pt">Por que alguns resumos faltam?</span></summary>
+          <p data-l="en">DBLP supplies metadata and BibTeX, not abstracts; they come from open APIs and publisher pages, and {{ABSPCT_EN}} of the records have one. A record without an abstract is missing data, not a negative result: search its title too.</p>
+          <p data-l="pt">O DBLP fornece metadados e BibTeX, não resumos; eles vêm de APIs abertas e páginas das editoras, e {{ABSPCT_PT}} dos registros têm um. Registro sem resumo é dado ausente, não resultado negativo: busque também pelo título.</p></details>
+        <details><summary><span data-l="en">It did not work. Where do I get help?</span><span data-l="pt">Não funcionou. Onde peço ajuda?</span></summary>
+          <p data-l="en">Check <code>python --version</code> (3.11 to 3.14). If the error persists, open an <a href="{{REPO}}/issues">issue</a> with the command and the last lines of the output, in English or Portuguese.</p>
+          <p data-l="pt">Confira <code>python --version</code> (3.11 a 3.14). Se o erro continuar, abra uma <a href="{{REPO}}/issues">issue</a> com o comando e as últimas linhas da saída, em português ou inglês.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">04</span><span data-l="en">Demo</span><span data-l="pt">Demo</span></p>
+    <div>
+      <h2 id="demo-h"><span data-l="en">The tool end to end, in two and a half minutes.</span><span data-l="pt">A ferramenta de ponta a ponta, em dois minutos e meio.</span></h2>
+      <p class="sec-intro" data-l="en">Follow one workflow: restore the snapshot, search within its scope, inspect the matches and export references. Narration in English, captions in English and Brazilian Portuguese. Recorded on v1.14.0 / <code>security-20-v5</code>; the current v6 corrects 49 WOOT venue labels, with the total record count unchanged.</p>
+      <p class="sec-intro" data-l="pt">Acompanhe um fluxo: restaurar o snapshot, buscar dentro do escopo, inspecionar os resultados e exportar referências. Narração em inglês, legendas em inglês e português do Brasil. Gravado na v1.14.0 / <code>security-20-v5</code>; o atual v6 corrige 49 rótulos de veículo do WOOT, sem alterar o total de registros.</p>
+      <nav class="demo-chapters" aria-label="Video chapters" data-label-en="Video chapters" data-label-pt="Capítulos do vídeo">
+        <button type="button" data-demo-time="50.875"><span data-l="en">0:51 · Restore and verify</span><span data-l="pt">0:51 · Restaurar e verificar</span></button>
+        <button type="button" data-demo-time="85.025"><span data-l="en">1:25 · Search and scope</span><span data-l="pt">1:25 · Busca e escopo</span></button>
+        <button type="button" data-demo-time="102.8"><span data-l="en">1:43 · CLI and BibTeX</span><span data-l="pt">1:43 · CLI e BibTeX</span></button>
+        <button type="button" data-demo-time="111.1"><span data-l="en">1:51 · Coverage gaps</span><span data-l="pt">1:51 · Lacunas de cobertura</span></button>
+        <button type="button" data-demo-time="121.475"><span data-l="en">2:01 · Measurements</span><span data-l="pt">2:01 · Medições</span></button>
+      </nav>
+      <div class="video">
+        <video id="demo-video" controls preload="none" playsinline crossorigin="anonymous" poster="assets/demo-poster.jpg" width="1280" height="720" tabindex="0">
+          <source src="{{DEMO}}.mp4" type="video/mp4">
+          <track kind="captions" src="{{DEMO}}.en.vtt" srclang="en" label="English" data-track="en">
+          <track kind="captions" src="{{DEMO}}.pt-BR.vtt" srclang="pt-BR" label="Português (Brasil)" data-track="pt">
+        </video>
+      </div>
+      <p class="provenance" data-l="en">At 2:12, 16.5× is relative risk: flagged versus unflagged preprints. Conventional lift against all preprints is 2.5×. These are correlational measurements from Paper A's frozen cohort, not a prediction of research quality. <a href="#findings">See both baselines.</a></p>
+      <p class="provenance" data-l="pt">Aos 2:12, 16,5× é risco relativo: preprints sinalizados contra não sinalizados. O lift convencional contra todos os preprints é 2,5×. São medições correlacionais da coorte congelada do Artigo A, não uma previsão de qualidade da pesquisa. <a href="#findings">Veja as duas linhas de base.</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="why" aria-labelledby="why-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">01</span><span data-l="en">Why</span><span data-l="pt">Por quê</span></p>
+    <p class="sec-label"><span class="no">05</span><span data-l="en">Why</span><span data-l="pt">Por quê</span></p>
     <div>
       <h2 id="why-h"><span data-l="en">Spend the review on reading, not on rebuilding the list.</span><span data-l="pt">Gaste a revisão lendo, não remontando a lista.</span></h2>
       <p class="sec-intro" data-l="en">Assembling the papers a review covers usually means weeks of exports, deduplication and venue checks, and the result is a list nobody else can rebuild. TopVenues ships that list ready to search, export and cite.</p>
@@ -151,9 +488,16 @@
 
 <section class="sec" id="method" aria-labelledby="method-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">02</span><span data-l="en">Method</span><span data-l="pt">Método</span></p>
+    <p class="sec-label"><span class="no">06</span><span data-l="en">Method</span><span data-l="pt">Método</span></p>
     <div>
       <h2 id="method-h"><span data-l="en">Declared. Frozen. Executable.</span><span data-l="pt">Declarado. Congelado. Executável.</span></h2>
+      <figure class="fig1">
+        {{FIGURE}}
+        {{VLIST}}
+        <figcaption data-l="en"><b>Figure 1.</b> The current release. {{VENUES}} declared venues converge on one snapshot. <span class="only-wide">Line weight follows the number of records per venue; the {{SURVEY_N}} dashed lines are survey venues.</span><span class="only-narrow">Survey venues are tagged.</span> Every value on this page about the current release is read from <code>data/profiles/{{PROFILE}}/manifest.json</code> when the page is built.</figcaption>
+        <figcaption data-l="pt"><b>Figura 1.</b> A versão atual. {{VENUES}} veículos declarados convergem em um único snapshot. <span class="only-wide">A espessura da linha acompanha o número de registros por veículo; as {{SURVEY_N}} linhas tracejadas são periódicos de surveys.</span><span class="only-narrow">Os periódicos de surveys estão marcados.</span> Todo valor desta página sobre a versão atual é lido de <code>data/profiles/{{PROFILE}}/manifest.json</code> quando a página é gerada.</figcaption>
+      </figure>
+
       <div class="pillars">
         <article>
           <span class="k">scope</span>
@@ -196,46 +540,9 @@
   </div>
 </section>
 
-<section class="sec" id="tool" aria-labelledby="tool-h">
-  <div class="wrap">
-    <p class="sec-label"><span class="no">03</span><span data-l="en">Tool</span><span data-l="pt">Ferramenta</span></p>
-    <div>
-      <h2 id="tool-h"><span data-l="en">A literature workbench on a fixed population.</span><span data-l="pt">Uma bancada de literatura sobre uma população fixa.</span></h2>
-      <p class="sec-intro" data-l="en">A local web interface, in English or Portuguese, and a command-line tool over the same snapshot. Every aggregate links back to the records behind it.</p>
-      <p class="sec-intro" data-l="pt">Uma interface web local, em português ou inglês, e uma ferramenta de linha de comando sobre o mesmo snapshot. Todo agregado leva de volta aos registros que o sustentam.</p>
-      <div class="shots">
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/search-top4-llm.png" width="1280" height="720" loading="lazy" alt="Search page with ranked results for LLM in the Security top-4 scope"><img data-l="pt" src="assets/screens/pt-BR/search-top4-llm.png" width="1280" height="720" loading="lazy" alt="Página de busca com resultados ranqueados para LLM no escopo Top-4 de segurança"></div>
-          <figcaption data-l="en"><b>Ranked search</b>BM25 over titles and abstracts, with an explicit Security top-4 scope: ACM CCS, IEEE S&amp;P, USENIX Security and NDSS.</figcaption>
-          <figcaption data-l="pt"><b>Busca ranqueada</b>BM25 sobre títulos e resumos, com escopo explícito Top-4 de segurança: ACM CCS, IEEE S&amp;P, USENIX Security e NDSS.</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/insights-llm-top4.png" width="820" height="320" loading="lazy" alt="Two charts: papers per year and share of the year's corpus for LLM in the Security top-4"><img data-l="pt" src="assets/screens/pt-BR/insights-llm-top4.png" width="820" height="320" loading="lazy" alt="Dois gráficos: artigos por ano e participação no corpus do ano para LLM no Top-4 de segurança"></div>
-          <figcaption data-l="en"><b>Topic trends</b>How often a topic appears per year, in absolute counts and as a share of that year's corpus.</figcaption>
-          <figcaption data-l="pt"><b>Tendências de tema</b>Com que frequência um tema aparece por ano, em contagem absoluta e como fração do corpus daquele ano.</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/researcher-radar-llm-top4.png" width="820" height="434" loading="lazy" alt="Researcher Radar with author trajectories for a topic"><img data-l="pt" src="assets/screens/pt-BR/researcher-radar-llm-top4.png" width="820" height="434" loading="lazy" alt="Radar de pesquisadores com a trajetória de um autor para um tema"></div>
-          <figcaption data-l="en"><b>Researcher Radar</b>Exact-identity trajectories and direct coauthorship for a topic. Corpus observations, not measures of quality or impact.</figcaption>
-          <figcaption data-l="pt"><b>Radar de pesquisadores</b>Trajetórias por identidade exata e coautoria direta para um tema. Observações do corpus, não medidas de qualidade ou impacto.</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/evidence.png" width="1280" height="720" loading="lazy" alt="Evidence page showing snapshot identity and the manual abstract audit"><img data-l="pt" src="assets/screens/pt-BR/evidence.png" width="1280" height="720" loading="lazy" alt="Página de evidências com a identidade do snapshot e a auditoria manual dos resumos"></div>
-          <figcaption data-l="en"><b>Evidence and claim boundaries</b>What the snapshot verifies, and what needs a separate protocol, such as the manual abstract audit.</figcaption>
-          <figcaption data-l="pt"><b>Evidências e limites das afirmações</b>O que o snapshot verifica e o que exige um protocolo separado, como a auditoria manual de resumos.</figcaption>
-        </figure>
-      </div>
-      <div class="cli">
-        <h3><span data-l="en">The same operations from the command line</span><span data-l="pt">As mesmas operações pela linha de comando</span></h3>
-        {{CLI}}
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="findings" aria-labelledby="findings-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">04</span><span data-l="en">Findings</span><span data-l="pt">Resultados</span></p>
+    <p class="sec-label"><span class="no">07</span><span data-l="en">Findings</span><span data-l="pt">Resultados</span></p>
     <div>
       <h2 id="findings-h"><span data-l="en">What a fixed denominator makes measurable.</span><span data-l="pt">O que um denominador fixo torna mensurável.</span></h2>
       <p class="sec-intro" data-l="en">Two measurements from Paper A, taken on its May 2026 snapshot of 9,925 records. They are reproduced by that paper's release, not recomputed on the current corpus.</p>
@@ -275,7 +582,7 @@
 
 <section class="sec" id="papers" aria-labelledby="papers-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">05</span><span data-l="en">Papers</span><span data-l="pt">Artigos</span></p>
+    <p class="sec-label"><span class="no">08</span><span data-l="en">Papers</span><span data-l="pt">Artigos</span></p>
     <div>
       <h2 id="papers-h"><span data-l="en">Published evidence does not move.</span><span data-l="pt">Evidência publicada não se move.</span></h2>
       <p class="sec-intro" data-l="en">The software evolves. Each paper stays bound to one repository, one release, one snapshot and one SHA-256, and its numbers are reproduced from that snapshot, never from whatever the current release ships.</p>
@@ -313,9 +620,9 @@
           <p data-l="pt">O TopVenues mora em <a href="{{REPO}}"><code>topVenues</code></a>: a ferramenta atual na branch principal e o Artigo A congelado na sua versão. Até a v1.10.0 a ferramenta foi desenvolvida em <code>topvenues-tool</code>, o endereço que o Artigo B imprime. Aquele repositório está arquivado e continua atendendo ao comando impresso. A integração contínua reproduz os dois artigos a cada mudança, então a qualidade só avança.</p>
         </div>
         <div>
-          <h3><span data-l="en">About the DOIs</span><span data-l="pt">Sobre os DOIs</span></h3>
-          <p data-l="en">SBC assigned both DOIs in the proceedings metadata, but they are not yet registered with Crossref, so <code>doi.org</code> does not resolve them. The SOL links are the working ones.</p>
-          <p data-l="pt">A SBC atribuiu os dois DOIs nos metadados dos anais, mas eles ainda não foram registrados no Crossref, então o <code>doi.org</code> não os resolve. Os links do SOL são os que funcionam.</p>
+          <h3>DOI</h3>
+          <p data-l="en">Both DOIs are registered with Crossref and resolve to the papers on SOL, the SBC Open Library. Cite them with the BibTeX under <a href="#cite">Cite</a>.</p>
+          <p data-l="pt">Os dois DOIs estão registrados no Crossref e levam aos artigos na SOL, a biblioteca digital da SBC. Cite-os com o BibTeX em <a href="#cite">Citar</a>.</p>
           <p data-l="en">The widest exploratory corpus is on <a href="{{HF}}/topvenues-complete">Hugging Face</a>; it is not the denominator of any paper.</p>
           <p data-l="pt">O corpus exploratório mais amplo está no <a href="{{HF}}/topvenues-complete">Hugging Face</a>; ele não é o denominador de nenhum artigo.</p>
         </div>
@@ -324,80 +631,9 @@
   </div>
 </section>
 
-<section class="sec" id="start" aria-labelledby="start-h">
-  <div class="wrap">
-    <p class="sec-label"><span class="no">06</span><span data-l="en">Start</span><span data-l="pt">Começar</span></p>
-    <div>
-      <h2 id="start-h"><span data-l="en">One command, then a local interface.</span><span data-l="pt">Um comando, depois uma interface local.</span></h2>
-      <p data-l="en">Install the current code under the <a href="{{REPO}}/blob/main/LICENSE">personal and scientific use license</a>. To reproduce a paper, use its <a href="{{REPO}}/blob/main/docs/PAPERS.md">frozen artifact</a>.</p>
-      <p data-l="pt">Instale o código atual sob a <a href="{{REPO}}/blob/main/LICENSE">licença de uso pessoal e científico</a>. Para reproduzir um artigo, use o <a href="{{REPO}}/blob/main/docs/PAPERS.md">artefato congelado</a>.</p>
-      <div class="start">
-        <div class="tabs">
-          <div role="tablist" aria-label="Operating system">
-            <button role="tab" type="button" id="tab-unix" aria-controls="pane-unix" aria-selected="true">macOS · Linux</button>
-            <button role="tab" type="button" id="tab-win" aria-controls="pane-win" aria-selected="false" tabindex="-1">Windows</button>
-          </div>
-          <div role="tabpanel" id="pane-unix" aria-labelledby="tab-unix">
-            <p class="req" data-l="en">Python 3.11–3.14, Git and Bash. No API key, GPU or institutional access.</p>
-            <p class="req" data-l="pt">Python 3.11–3.14, Git e Bash. Sem chave de API, GPU ou acesso institucional.</p>
-            {{QUICK_UNIX}}
-            <h3><span data-l="en">Then open the interface</span><span data-l="pt">Depois, abra a interface</span></h3>
-            {{UI_UNIX}}
-          </div>
-          <div role="tabpanel" id="pane-win" aria-labelledby="tab-win" hidden>
-            <p class="req" data-l="en">Python 3.11–3.14 with the <code>py</code> launcher, Git and PowerShell.</p>
-            <p class="req" data-l="pt">Python 3.11–3.14 com o launcher <code>py</code>, Git e PowerShell.</p>
-            {{QUICK_WIN}}
-            <h3><span data-l="en">Then open the interface</span><span data-l="pt">Depois, abra a interface</span></h3>
-            {{UI_WIN}}
-          </div>
-        </div>
-        <div class="data">
-          <h3><span data-l="en">Only the data</span><span data-l="pt">Só os dados</span></h3>
-          <p data-l="en">The same snapshot as a Parquet export on Hugging Face, with the same SHA-256 recorded on its card.</p>
-          <p data-l="pt">O mesmo snapshot como exportação Parquet no Hugging Face, com o mesmo SHA-256 registrado no cartão.</p>
-          {{HFCODE}}
-          <h3 style="margin-top:22px"><span data-l="en">With an AI assistant</span><span data-l="pt">Com um assistente de IA</span></h3>
-          <p data-l="en">Claude Code or Codex can drive the CLI and answer from the snapshot, citing with the exported BibTeX and stating every denominator. <a href="{{REPO}}/blob/main/docs/AI_ASSISTANTS.md">Guide and prompts</a>.</p>
-          <p data-l="pt">O Claude Code ou o Codex usam a CLI e respondem a partir do snapshot, citando com o BibTeX exportado e declarando cada denominador. <a href="{{REPO}}/blob/main/docs/AI_ASSISTANTS.md">Guia e prompts</a>.</p>
-          <p class="small muted" style="margin-top:14px" data-l="en">Metadata and BibTeX: DBLP, CC0. Abstracts remain under their publishers' terms.</p>
-          <p class="small muted" style="margin-top:14px" data-l="pt">Metadados e BibTeX: DBLP, CC0. Os resumos seguem os termos de suas editoras.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="demo" aria-labelledby="demo-h">
-  <div class="wrap">
-    <p class="sec-label"><span class="no">07</span><span data-l="en">Demo</span><span data-l="pt">Demo</span></p>
-    <div>
-      <h2 id="demo-h"><span data-l="en">The tool end to end, in two and a half minutes.</span><span data-l="pt">A ferramenta de ponta a ponta, em dois minutos e meio.</span></h2>
-      <p class="sec-intro" data-l="en">Follow one workflow: restore the snapshot, search within its scope, inspect the matches and export references. Narration in English, captions in English and Brazilian Portuguese. Recorded on v1.14.0 / <code>security-20-v5</code>; the current v6 corrects 49 WOOT venue labels, with the total record count unchanged.</p>
-      <p class="sec-intro" data-l="pt">Acompanhe um fluxo: restaurar o snapshot, buscar dentro do escopo, inspecionar os resultados e exportar referências. Narração em inglês, legendas em inglês e português do Brasil. Gravado na v1.14.0 / <code>security-20-v5</code>; o atual v6 corrige 49 rótulos de veículo do WOOT, sem alterar o total de registros.</p>
-      <nav class="demo-chapters" aria-label="Video chapters" data-label-en="Video chapters" data-label-pt="Capítulos do vídeo">
-        <button type="button" data-demo-time="50.875"><span data-l="en">0:51 · Restore and verify</span><span data-l="pt">0:51 · Restaurar e verificar</span></button>
-        <button type="button" data-demo-time="85.025"><span data-l="en">1:25 · Search and scope</span><span data-l="pt">1:25 · Busca e escopo</span></button>
-        <button type="button" data-demo-time="102.8"><span data-l="en">1:43 · CLI and BibTeX</span><span data-l="pt">1:43 · CLI e BibTeX</span></button>
-        <button type="button" data-demo-time="111.1"><span data-l="en">1:51 · Coverage gaps</span><span data-l="pt">1:51 · Lacunas de cobertura</span></button>
-        <button type="button" data-demo-time="121.475"><span data-l="en">2:01 · Measurements</span><span data-l="pt">2:01 · Medições</span></button>
-      </nav>
-      <div class="video">
-        <video id="demo-video" controls preload="none" playsinline crossorigin="anonymous" poster="assets/demo-poster.jpg" width="1280" height="720" tabindex="0">
-          <source src="{{DEMO}}.mp4" type="video/mp4">
-          <track kind="captions" src="{{DEMO}}.en.vtt" srclang="en" label="English" data-track="en">
-          <track kind="captions" src="{{DEMO}}.pt-BR.vtt" srclang="pt-BR" label="Português (Brasil)" data-track="pt">
-        </video>
-      </div>
-      <p class="provenance" data-l="en">At 2:12, 16.5× is relative risk: flagged versus unflagged preprints. Conventional lift against all preprints is 2.5×. These are correlational measurements from Paper A's frozen cohort, not a prediction of research quality. <a href="#findings">See both baselines.</a></p>
-      <p class="provenance" data-l="pt">Aos 2:12, 16,5× é risco relativo: preprints sinalizados contra não sinalizados. O lift convencional contra todos os preprints é 2,5×. São medições correlacionais da coorte congelada do Artigo A, não uma previsão de qualidade da pesquisa. <a href="#findings">Veja as duas linhas de base.</a></p>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="cite" aria-labelledby="cite-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">08</span><span data-l="en">Cite</span><span data-l="pt">Citar</span></p>
+    <p class="sec-label"><span class="no">09</span><span data-l="en">Cite</span><span data-l="pt">Citar</span></p>
     <div>
       <h2 id="cite-h"><span data-l="en">Cite the tool paper, and name the release you used.</span><span data-l="pt">Cite o artigo da ferramenta e informe a versão que você usou.</span></h2>
       <p class="sec-intro" data-l="en">Used TopVenues to search, build a review corpus, export references or rank authors? Cite Paper B, the tools-track paper, and name the release and profile, such as <code>v{{VERSION}} · {{PROFILE}}</code>, so a reader can reopen the same snapshot. Using or building on the corpus method or its measurements? Cite Paper A. When both apply, cite both.</p>

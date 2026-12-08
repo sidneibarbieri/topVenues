@@ -35,6 +35,8 @@
 
 | I want to… | Do this |
 | --- | --- |
+| Try it in the browser, without installing | [Search box on the project page](https://sidneibarbieri.github.io/topVenues/#try) |
+| Learn the common tasks step by step | [How to use TopVenues](docs/GUIDE.md) ([português](docs/GUIA.md)) |
 | Use TopVenues today | [Quick start](#quick-start), profile `security-20-v6` |
 | Get only the data | `load_dataset("sidneibarbieri/topvenues")` from [Hugging Face](https://huggingface.co/datasets/sidneibarbieri/topvenues) |
 | Reproduce the SBSeg 2026 main-track paper | [Frozen paper artifact](docs/PAPERS.md#paper-a--main-track-sbseg-2026), tag `sbseg2026-camera-ready` |
@@ -393,8 +395,7 @@ both papers, each with its own author list, are listed there as references.
 }
 ```
 
-Both DOIs are assigned but not yet registered with Crossref; the SOL links
-resolve today.
+Both DOIs are registered with Crossref and resolve to the SOL pages above.
 
 ## Software author
 

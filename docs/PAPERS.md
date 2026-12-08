@@ -10,10 +10,8 @@ declared populations; none of them supersedes the evidence of another.
 Continuous integration re-runs both reproductions on every change to `main`,
 so a change that breaks a published result cannot pass.
 
-> **About the DOIs.** SBC assigned both DOIs in the proceedings metadata, but as
-> of September 2026 they are not yet registered with Crossref, so `doi.org` does
-> not resolve them. The SOL links below are the working ones, and the main-track
-> paper is also on arXiv as 2606.18320.
+> **About the DOIs.** Both DOIs are registered with Crossref and resolve to the
+> SOL pages below. The main-track paper is also on arXiv as 2606.18320.
 
 ## At a glance
 

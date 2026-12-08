@@ -19,6 +19,7 @@
       element.setAttribute("aria-label", element.getAttribute("data-label-" + language));
     });
     document.querySelectorAll("video").forEach(syncCaptions);
+    document.dispatchEvent(new CustomEvent("tv-lang"));
   }
 
   // A track set to "showing" is fetched at once, so captions are chosen only

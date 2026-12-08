@@ -79,6 +79,8 @@ cada um.
 
 | Quero… | Onde |
 | --- | --- |
+| Experimentar no navegador, sem instalar | [Caixa de busca da página do projeto](https://sidneibarbieri.github.io/topVenues/?lang=pt#try) |
+| Aprender as tarefas comuns, passo a passo | [Como usar o TopVenues](docs/GUIA.md) |
 | Reproduzir o artigo do Salão de Ferramentas | Tag `sbseg2026-sf-submission-r1` no repositório arquivado, conforme o comando acima |
 | Reproduzir o artigo da trilha principal | [Tag `sbseg2026-camera-ready`](docs/PAPERS.md#paper-a--main-track-sbseg-2026) |
 | Usar a ferramenta atual | [Instalação da versão atual](README.md#quick-start), perfil `security-20-v6` e [licença de uso pessoal e científico](LICENSE) |
@@ -170,7 +172,7 @@ topVenues/
 ├── src/                       biblioteca e interface de linha de comando
 ├── web/                       aplicação Streamlit
 ├── scripts/                   automação de verificação e de experimentos
-├── tests/                     448 testes automatizados
+├── tests/                     452 testes automatizados
 └── docs/                      guia do revisor, protocolo de auditoria, demonstração
 ```
 
@@ -568,7 +570,7 @@ python -m pytest -q
 ```
 
 - **Tempo esperado:** ~10 s
-- **Resultado esperado:** `448 passed`, sem acesso à rede.
+- **Resultado esperado:** `452 passed`, sem acesso à rede.
 - **Contagem de testes:** o número cresce a cada versão; o
   [histórico de versões](#histórico-de-versões) registra a evolução. O valor
   corrente é verificado automaticamente contra este README.
