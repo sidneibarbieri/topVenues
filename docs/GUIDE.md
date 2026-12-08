@@ -153,6 +153,23 @@ python -m src.cli radar --limit 20
 It is a triage signal measured in the main-track paper, not a quality
 judgement. Names are matched by spelling: confirm identity before citing.
 
+## 7. Map where a field's attention goes
+
+Write the topics you care about in a small YAML file (a name and a few patterns
+each; `docs/taxonomies/attack-surfaces.yaml` is an example) and ask for the
+landscape:
+
+```bash
+python -m src.cli landscape --taxonomy docs/taxonomies/attack-surfaces.yaml --tier-scope "Security top-4"
+```
+
+Each cell is the share of that year's papers whose title or abstract mentions
+the topic, so corpus growth never looks like topic growth. The table also shows
+how concentrated attention is, and, if the file gives a `reference`
+distribution (for example, what attackers exploit), how far attention sits from
+it. `--json-out` saves every number. A mention is not the paper's subject:
+read a sample of matches before reporting a share as the volume of work.
+
 ## Only the data, or with an AI assistant
 
 The same snapshot is on

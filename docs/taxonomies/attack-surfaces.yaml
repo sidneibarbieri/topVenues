@@ -1,0 +1,19 @@
+# Attack surfaces, detected by mention in title or abstract.
+# Example taxonomy for `python -m src.cli landscape --taxonomy docs/taxonomies/attack-surfaces.yaml`.
+# Patterns are Python regular expressions, matched case-insensitively.
+name: attack-surfaces
+topics:
+  - name: network edge appliances
+    patterns: ['\bvpns?\b', '\bfirewalls?\b', '\bedge devices?\b', '\b(?:network|security) appliances?\b', '\bmiddleboxe?s?\b']
+  - name: iot and firmware
+    patterns: ['\biot\b', 'internet of things', '\bfirmware\b', '\bembedded devices?\b', '\bsmart home\b']
+  - name: browsers
+    patterns: ['\bbrowsers?\b', '\bjavascript engines?\b', '\bwebkit\b', '\bchrom(?:e|ium)\b', '\bfirefox\b']
+  - name: os kernels
+    patterns: ['\bkernels?\b', '\boperating systems?\b', '\bprivilege escalation\b', '\bdevice drivers?\b', '\bhypervisors?\b']
+  - name: mobile
+    patterns: ['\bandroid\b', '\biphones?\b', '\bsmartphones?\b', '\bbasebands?\b', '\bmobile apps?\b']
+  - name: web and server applications
+    patterns: ['\bweb applications?\b', '\bweb servers?\b', '\bserver-side\b', '\bdeserialization\b', '\bsql injection\b']
+  - name: industrial control
+    patterns: ['industrial control', '\bscada\b', '\bplcs?\b', 'programmable logic controllers?', 'cyber-physical']

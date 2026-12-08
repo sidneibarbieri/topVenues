@@ -23,6 +23,7 @@ from .analytics import (
 from .awards import awards_directory, build_corpus_award_map
 from .collector import Collector, DownloadIncompleteError, unsuccessful_downloads
 from .config import load_configuration, set_configuration_path
+from .landscape import load_taxonomy, topic_landscape
 from .models import DownloadStatus, SearchFilters
 from .profiles import PROFILE_IDS, PROJECT_ROOT, profile_config_path
 from .radar import ARXIV_ACKNOWLEDGMENT, load_radar, radar_path
@@ -732,6 +733,83 @@ def trends(
     if trend["top_venues"]:
         venues = ", ".join(f"{event} ({count:,})" for event, count in trend["top_venues"])
         console.print(f"[bold]Main venues:[/bold] {venues}")
+
+
+@cli.command()
+@click.option(
+    "--taxonomy",
+    "taxonomy_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    required=True,
+    help="YAML file naming the topics and their title/abstract patterns.",
+)
+@click.option("--since", type=int, default=None, help="First year to include, e.g. 2019")
+@click.option(
+    "--tier-scope",
+    type=click.Choice(tier_scope_options()),
+    default=ALL_TIERS_SCOPE,
+    show_default=True,
+    help="Restrict the landscape to a declared venue-tier scope.",
+)
+@click.option(
+    "--json-out",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Also write the full landscape (every year, every topic) as JSON.",
+)
+@click.pass_context
+def landscape(
+    ctx: click.Context,
+    taxonomy_path: Path,
+    since: int | None,
+    tier_scope: str,
+    json_out: Path | None,
+) -> None:
+    """Map where attention goes across a taxonomy of topics, year by year."""
+    collector = Collector(base_dir=ctx.obj["base_dir"])
+    taxonomy = load_taxonomy(taxonomy_path)
+    result = topic_landscape(
+        collector.db.db_path,
+        taxonomy,
+        year_start=since,
+        allowed_tiers=tiers_in_scope(tier_scope),
+    )
+
+    table = Table(title=f"Topic landscape — {taxonomy.name} · tier scope: {tier_scope}")
+    table.add_column("Topic", style="blue")
+    for row in result.years:
+        table.add_column(str(row.year), justify="right")
+    for name in taxonomy.topic_names():
+        cells = [f"{100 * row.fraction_of_papers[name]:.1f}%" for row in result.years]
+        table.add_row(name, *cells)
+    table.add_row("papers", *[f"{row.papers:,}" for row in result.years], style="dim")
+    table.add_row(
+        "concentration (HHI)", *[f"{row.herfindahl:.2f}" for row in result.years], style="magenta"
+    )
+    if taxonomy.reference is not None:
+        table.add_row(
+            "JSD vs reference",
+            *[
+                "–"
+                if row.divergence_from_reference is None
+                else f"{row.divergence_from_reference:.2f}"
+                for row in result.years
+            ],
+            style="magenta",
+        )
+    console.print(table)
+    console.print(
+        "[dim]Cells: share of the year's papers whose title or abstract mentions the topic. "
+        "A mention is not the paper's subject; validate a sample before reporting volume.[/dim]"
+    )
+    partial_years = sorted(set(collector.config.partial_years) & {r.year for r in result.years})
+    if partial_years:
+        console.print(
+            f"[yellow]Partial publication year(s): {', '.join(map(str, partial_years))}.[/yellow]"
+        )
+    if json_out is not None:
+        json_out.write_text(result.model_dump_json(indent=2), encoding="utf-8")
+        console.print(f"[green]Wrote {json_out}[/green]")
 
 
 @cli.command("build-fts")

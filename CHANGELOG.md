@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **`landscape`: where a field's attention goes, year by year.** Give a YAML
+  taxonomy of topics (patterns over title and abstract) and get each topic's
+  share of every year's papers, the concentration of attention (Herfindahl and
+  normalized entropy) and, with a `reference` distribution, the Jensen-Shannon
+  divergence from it. Inspired by Sekar's streetlight analysis of SIGCOMM
+  (HotNets 2026), which names multi-venue coverage and abstract-level
+  classification as the next steps; the corpus already has both. Duplicated DBLP
+  keys count once. Documented in the guides with an attack-surface example.
+
 ## 1.16.6 — 2026-12-03
 
 - **`download` no longer reports success when DBLP delivers nothing.** dblp.org

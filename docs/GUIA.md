@@ -159,6 +159,23 @@ python -m src.cli radar --limit 20
 qualidade. Os nomes são casados pela grafia: confirme a identidade antes de
 citar.
 
+## 7. Mapear para onde vai a atenção de uma área
+
+Escreva os temas que interessam num YAML pequeno (um nome e alguns padrões
+cada; `docs/taxonomies/attack-surfaces.yaml` é um exemplo) e peça o mapa:
+
+```bash
+python -m src.cli landscape --taxonomy docs/taxonomies/attack-surfaces.yaml --tier-scope "Security top-4"
+```
+
+Cada célula é a fração dos artigos daquele ano cujo título ou resumo menciona o
+tema, então o crescimento do corpus não se confunde com crescimento do tema. A
+tabela também mostra o quanto a atenção está concentrada e, se o arquivo trouxer
+uma distribuição de `reference` (por exemplo, o que atacantes exploram), a
+distância entre as duas. `--json-out` salva todos os números. Menção não é o
+assunto do artigo: leia uma amostra antes de relatar uma fração como volume de
+trabalho.
+
 ## Só os dados, ou com um assistente de IA
 
 O mesmo snapshot está em Parquet no
