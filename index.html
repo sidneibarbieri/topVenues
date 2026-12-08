@@ -1,21 +1,21 @@
 <!doctype html>
 <html lang="en" data-lang="en"
-      data-title-en="TopVenues — the denominator for cybersecurity literature reviews"
-      data-title-pt="TopVenues — o denominador das revisões de literatura em cibersegurança"
-      data-desc-en="A declared, frozen and executable corpus of cybersecurity venues. Every count is bound to one snapshot, one SHA-256 and one command."
-      data-desc-pt="Um corpus declarado, congelado e executável de veículos de cibersegurança. Cada contagem fica presa a um snapshot, um SHA-256 e um comando.">
+      data-title-en="TopVenues — search, export and cite the cybersecurity literature"
+      data-title-pt="TopVenues — busque, exporte e cite a literatura de cibersegurança"
+      data-desc-en="Search 15,286 papers from 20 cybersecurity venues (2019–2026) in your browser, export BibTeX, and cite a frozen, reproducible snapshot. Free for research."
+      data-desc-pt="Busque 15.286 artigos de 20 veículos de cibersegurança (2019–2026) no navegador, exporte o BibTeX e cite um snapshot congelado e reprodutível. Gratuito para pesquisa.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TopVenues — the denominator for cybersecurity literature reviews</title>
-<meta name="description" content="A declared, frozen and executable corpus of cybersecurity venues. Every count is bound to one snapshot, one SHA-256 and one command.">
+<title>TopVenues — search, export and cite the cybersecurity literature</title>
+<meta name="description" content="Search 15,286 papers from 20 cybersecurity venues (2019–2026) in your browser, export BibTeX, and cite a frozen, reproducible snapshot. Free for research.">
 <link rel="canonical" href="https://sidneibarbieri.github.io/topVenues/">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1627" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TopVenues">
-<meta property="og:title" content="TopVenues — the denominator for cybersecurity literature reviews">
-<meta property="og:description" content="A declared, frozen and executable corpus of cybersecurity venues. Every count is bound to one snapshot, one SHA-256 and one command.">
+<meta property="og:title" content="TopVenues — search, export and cite the cybersecurity literature">
+<meta property="og:description" content="Search 15,286 papers from 20 cybersecurity venues (2019–2026) in your browser, export BibTeX, and cite a frozen, reproducible snapshot. Free for research.">
 <meta property="og:url" content="https://sidneibarbieri.github.io/topVenues/">
 <meta property="og:image" content="https://sidneibarbieri.github.io/topVenues/assets/brand/topvenues-social.png">
 <meta property="og:image:width" content="1280">
@@ -208,7 +208,9 @@ h1 .den { border-top: max(3px, .055em) solid var(--accent); margin-top: .16em; p
 }
 .btn.primary { background: var(--btn-bg); color: var(--btn-fg); }
 .btn.primary:hover { opacity: .9; }
-.btn.ghost { color: var(--fg); border-color: var(--rule-strong); }
+.btn.ghost { color: var(--fg); border-color: var(--rule-strong); background: transparent; }
+button.btn { font-family: inherit; cursor: pointer; }
+button.btn:disabled { opacity: .6; cursor: progress; }
 .btn.ghost:hover { border-color: var(--fg); }
 .btn .ar { transition: transform .2s; } .btn:hover .ar { transform: translateX(3px); }
 .hero-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: .92rem; }
@@ -430,6 +432,106 @@ footer h2 { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase;
   .sec { break-inside: avoid-page; }
 }
 
+/* Try it: the in-browser search */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn.sm { padding: 8px 14px; font-size: .88rem; }
+.try .sec-intro { max-width: 46em; }
+.tv-try { margin-top: 36px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--surface); max-width: 980px; }
+.try-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.try-row + .try-row { margin-top: 14px; }
+.try-q { flex: 1 1 340px; }
+.try-q input { width: 100%; font: inherit; font-size: 1.12rem; padding: 14px 16px; border-radius: 10px; border: 1.5px solid var(--rule-strong); background: var(--bg); color: var(--fg); }
+.try-q input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.tv-try select { font: inherit; font-size: .92rem; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--rule-strong); background: var(--bg); color: var(--fg); }
+.try-field select { padding-block: 14px; }
+.try-filters { font-size: .92rem; }
+.try-scope { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; border: 0; margin: 0; padding: 0; }
+.try-scope label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: 999px; cursor: pointer; background: var(--bg); }
+.try-scope label:has(input:checked) { border-color: var(--accent); color: var(--accent); font-weight: 560; }
+.try-scope input { accent-color: var(--accent); margin: 0; }
+.try-years { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+.try-award { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.try-award input { accent-color: var(--accent); }
+.try-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 16px 0 0; font-size: .86rem; color: var(--muted); }
+.try-examples button { font: inherit; padding: 4px 10px; border-radius: 999px; border: 1px dashed var(--rule-strong); background: transparent; color: var(--fg); cursor: pointer; }
+.try-examples button:hover { border-color: var(--accent); color: var(--accent); }
+.try-out { max-width: 980px; margin-top: 22px; }
+.try-status { color: var(--muted); font-size: .94rem; margin: 0; }
+.try-count { font-size: 1.05rem; margin: 0 0 18px; }
+.try-count strong { font-size: 2rem; letter-spacing: -.03em; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.try-charts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.try-charts figure { margin: 0; }
+.try-partial { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
+.try-charts figcaption { font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; }
+.bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; font-size: .72rem; font-variant-numeric: tabular-nums; }
+.bar .fill { width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 1px; }
+.bar .v { color: var(--muted); margin-bottom: 3px; }
+.bar .y { color: var(--muted); margin-top: 5px; }
+[data-try-venues] { list-style: none; margin: 0; padding: 0; font-size: .86rem; }
+[data-try-venues] li { display: grid; grid-template-columns: minmax(0, 11em) 1fr 3em; align-items: center; gap: 10px; padding: 3px 0; }
+[data-try-venues] .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-try-venues] .meter { height: 8px; background: var(--rule); border-radius: 4px; overflow: hidden; }
+[data-try-venues] .meter .fill { display: block; height: 100%; background: var(--accent); }
+[data-try-venues] .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+[data-try-venues] .authors-h { display: block; margin-top: 14px; font-size: .74rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+[data-try-venues] .authors { display: block; line-height: 1.55; }
+.try-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.try-note { margin: 10px 0 0; }
+.try-cli { margin-top: 14px; }
+.try-cli summary { cursor: pointer; font-size: .92rem; color: var(--accent); }
+.try-cli .code { margin-top: 10px; }
+.try-cli pre { white-space: pre-wrap; word-break: break-word; }
+.try-list { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.try-list li { padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.try-list .t { font-weight: 560; text-decoration: none; color: var(--fg); }
+.try-list .t:hover { color: var(--accent); text-decoration: underline; }
+.try-list .a, .try-list .m { margin: 4px 0 0; font-size: .86rem; color: var(--muted); }
+.try-list mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; padding: 0 1px; }
+.try-list .award { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: .76rem; background: color-mix(in srgb, #C8961E 18%, transparent); color: var(--fg); }
+[data-try-more] { margin-top: 16px; }
+
+/* How to use: recipes */
+.recipe-index { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.recipe-index a { padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: .88rem; text-decoration: none; color: var(--fg); }
+.recipe-index a:hover { border-color: var(--accent); color: var(--accent); }
+.recipe { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); align-items: start; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--rule); scroll-margin-top: 90px; }
+.recipe h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.55rem); letter-spacing: -.015em; margin: 0; }
+.recipe .kicker { font-size: .9rem; }
+.recipe-why { color: var(--muted); margin: 12px 0 0; }
+.steps { margin: 18px 0 18px; padding-left: 1.3em; display: grid; gap: 7px; }
+.steps li::marker { color: var(--accent); font-weight: 600; }
+.recipe-get { margin: 18px 0; font-size: .95rem; }
+.recipe-get b { display: inline-block; margin-right: 4px; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.recipe .code pre { white-space: pre-wrap; word-break: break-word; font-size: .8rem; }
+.recipe-media { margin: 0; position: sticky; top: 92px; }
+.recipe-media .frame { border: 1px solid var(--rule-strong); border-radius: 10px; overflow: hidden; background: #0B1627; box-shadow: 0 12px 30px -18px rgba(16, 35, 63, .45); }
+.recipe-media img, .recipe-media video { display: block; width: 100%; height: auto; }
+.recipe-media figcaption { margin-top: 10px; font-size: .86rem; color: var(--muted); }
+.more-ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--rule); }
+
+/* Install */
+.install { margin-top: 36px; max-width: 980px; }
+.install-steps { list-style: none; counter-reset: step; margin: 18px 0 0; padding: 0; display: grid; gap: 22px; }
+.install-steps > li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
+.install-steps > li::before { content: counter(step); grid-row: 1 / span 3; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--btn-bg); color: var(--btn-fg); font-weight: 600; }
+.install-steps h3 { margin: 4px 0 10px; font-size: 1.05rem; }
+.alt-install { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 44px; font-size: .94rem; }
+.alt-install h3 { font-size: 1rem; margin: 0 0 6px; }
+.faq { margin-top: 56px; max-width: 900px; }
+.faq-h { font-size: 1.25rem; margin: 0 0 12px; }
+.faq details { border-top: 1px solid var(--rule); padding: 14px 0; }
+.faq details:last-child { border-bottom: 1px solid var(--rule); }
+.faq summary { cursor: pointer; font-weight: 560; }
+.faq details p { margin: 10px 0 0; color: var(--muted); }
+a.doi { text-decoration: none; }
+
+@media (max-width: 860px) {
+  .try-charts, .recipe, .more-ways, .alt-install { grid-template-columns: minmax(0, 1fr); }
+  .recipe-media { position: static; }
+  .try-years { margin-left: 0; }
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -546,12 +648,12 @@ footer h2 { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase;
   <path d="M558.6482612600432 79.73046875Q547.5154487600432 79.73046875 540.3865425100432 75.091796875Q533.2576362600432 70.453125 531.8416206350432 62.396484375L550.0056831350432 59.759765625Q550.9822456350432 62.982421875 553.1795112600432 64.7158203125Q555.3767768850432 66.44921875 559.5271675100432 66.44921875Q565.6306831350432 66.44921875 565.6306831350432 63.03125Q565.6306831350432 60.150390625 559.3806831350432 59.02734375L549.7127143850432 57.26953125Q533.1111518850432 54.291015625 533.1111518850432 41.25390625Q533.1111518850432 32.708984375 539.8494331350432 28.0947265625Q546.5877143850432 23.48046875 558.3064643850432 23.48046875Q569.1463081350432 23.48046875 575.8357612600432 27.6552734375Q582.5252143850432 31.830078125 583.7947456350432 39.251953125L566.5095893850432 41.7421875Q565.8748237600432 39.056640625 563.7263862600432 37.8115234375Q561.5779487600432 36.56640625 558.6970893850432 36.56640625Q556.1580268850432 36.56640625 554.4002143850432 37.4697265625Q552.6424018850432 38.373046875 552.6424018850432 40.08203125Q552.6424018850432 41.302734375 553.6922065725432 42.376953125Q554.7420112600432 43.451171875 557.8181831350432 43.98828125L568.9509956350432 45.94140625Q585.5525581350432 48.87109375 585.5525581350432 60.6875Q585.5525581350432 66.546875 582.0613471975432 70.8193359375Q578.5701362600432 75.091796875 572.5154487600432 77.4111328125Q566.4607612600432 79.73046875 558.6482612600432 79.73046875Z" fill="#4DA3FF"/>
 </svg></a>
     <nav class="nav" aria-label="Sections">
+      <a href="#try"><span data-l="en">Try it</span><span data-l="pt">Experimente</span></a>
+      <a href="#recipes"><span data-l="en">How to use</span><span data-l="pt">Como usar</span></a>
+      <a href="#start"><span data-l="en">Install</span><span data-l="pt">Instalar</span></a>
+      <a href="#demo"><span data-l="en">Video</span><span data-l="pt">Vídeo</span></a>
       <a href="#why"><span data-l="en">Why</span><span data-l="pt">Por quê</span></a>
-      <a href="#method"><span data-l="en">Method</span><span data-l="pt">Método</span></a>
-      <a href="#tool"><span data-l="en">Tool</span><span data-l="pt">Ferramenta</span></a>
-      <a href="#findings"><span data-l="en">Findings</span><span data-l="pt">Resultados</span></a>
       <a href="#papers"><span data-l="en">Papers</span><span data-l="pt">Artigos</span></a>
-      <a href="#start"><span data-l="en">Start</span><span data-l="pt">Começar</span></a>
       <a href="#cite"><span data-l="en">Cite</span><span data-l="pt">Citar</span></a>
     </nav>
     <div class="controls">
@@ -587,52 +689,95 @@ footer h2 { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase;
   <polygon points="215.09,98.81 262.87,20.48 319.83,20.48 243.57,145.50" fill="#2F86EA"/>
   <polygon points="251.96,159.25 336.60,20.48 396.73,20.48 282.02,208.53" fill="#F4F7FB"/>
 </svg></div>
-    <p class="eyebrow">Reproducible research. Stronger insights.</p>
-    <h1 data-l="en"><span>Every literature review</span><span class="den">has a denominator.</span></h1>
-    <h1 data-l="pt"><span>Toda revisão de literatura</span><span class="den">tem um denominador.</span></h1>
-    <p class="lead" data-l="en">Before screening begins, a review must say which papers could have entered it. TopVenues turns that set into a declared, frozen and executable object: 20 cybersecurity venues, one versioned snapshot, one SHA-256, and one command that reproduces every count.</p>
-    <p class="lead" data-l="pt">Antes da triagem, uma revisão precisa dizer quais artigos poderiam ter entrado nela. O TopVenues transforma esse conjunto em um objeto declarado, congelado e executável: 20 veículos de cibersegurança, um snapshot versionado, um SHA-256 e um comando que reproduz cada contagem.</p>
+    <p class="eyebrow"><span data-l="en">Free research tool · cybersecurity literature</span><span data-l="pt">Ferramenta gratuita de pesquisa · literatura de cibersegurança</span></p>
+    <h1 data-l="en"><span>Security literature,</span><span class="den">ready to search and cite.</span></h1>
+    <h1 data-l="pt"><span>A literatura de segurança,</span><span class="den">pronta para buscar e citar.</span></h1>
+    <p class="lead" data-l="en">Looking for related work, building the candidate set of a systematic review, or finding who publishes on a topic? TopVenues gathers 15,286 papers published from 2019 to 2026 at ACM CCS, IEEE S&amp;P, USENIX Security, NDSS and 16 more venues. Search them, see the trend, export BibTeX for Overleaf or Zotero, and report a list anyone can rebuild.</p>
+    <p class="lead" data-l="pt">Procura trabalhos relacionados, monta o conjunto de candidatos de uma revisão sistemática ou quer saber quem publica sobre um tema? O TopVenues reúne 15.286 artigos publicados de 2019 a 2026 no ACM CCS, IEEE S&amp;P, USENIX Security, NDSS e mais 16 veículos. Busque, veja a tendência, exporte o BibTeX para o Overleaf ou o Zotero e relate uma lista que qualquer pessoa consegue refazer.</p>
     <div class="cta">
-      <a class="btn primary" href="#start"><span data-l="en">Use the current release</span><span data-l="pt">Usar a versão atual</span> <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn ghost" href="#papers"><span data-l="en">Reproduce a published paper</span><span data-l="pt">Reproduzir um artigo publicado</span></a>
+      <a class="btn primary" href="#try"><span data-l="en">Try it now, in your browser</span><span data-l="pt">Experimente agora, no navegador</span> <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn ghost" href="#recipes"><span data-l="en">See what you can do</span><span data-l="pt">Veja o que dá para fazer</span></a>
     </div>
     <ul class="hero-links">
-      <li><a class="star-link" href="https://github.com/sidneibarbieri/topVenues"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg><span data-l="en">Star on GitHub</span><span data-l="pt">Estrela no GitHub</span></a></li>
+      <li><a href="#start"><span data-l="en">Install the full tool (3 steps)</span><span data-l="pt">Instalar a ferramenta completa (3 passos)</span></a></li>
+      <li><a href="#demo"><span data-l="en">Watch it in use</span><span data-l="pt">Veja em uso</span></a></li>
+      <li><a class="star-link" href="https://github.com/sidneibarbieri/topVenues"><svg class="star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z" fill="currentColor"/></svg>GitHub</a></li>
       <li><a href="https://huggingface.co/datasets/sidneibarbieri/topvenues">Hugging Face</a></li>
-      <li><a href="#demo"><span data-l="en">Demo video</span><span data-l="pt">Vídeo de demonstração</span></a></li>
     </ul>
 
-    <figure class="fig1">
-      <svg class="conv" viewBox="0 0 880 512" role="img" aria-labelledby="fig1-title" xmlns="http://www.w3.org/2000/svg">
-<title id="fig1-title">20 declared venues converge on one snapshot</title>
-<g class="v" style="--i:0"><text class="vn" x="232" y="32.5" text-anchor="end">USENIX Security</text><text class="vc" x="292" y="32.5" text-anchor="end"><tspan data-l="en">2,054</tspan><tspan data-l="pt">2.054</tspan></text><path class="ln" d="M304 28 C 430 28, 470 256.0, 560 256.0" stroke-width="5.20" pathLength="1"/></g>
-<g class="v" style="--i:1"><text class="vn" x="232" y="56.5" text-anchor="end">ACM CCS</text><text class="vc" x="292" y="56.5" text-anchor="end"><tspan data-l="en">1,972</tspan><tspan data-l="pt">1.972</tspan></text><path class="ln" d="M304 52 C 430 52, 470 256.0, 560 256.0" stroke-width="5.11" pathLength="1"/></g>
-<g class="v" style="--i:2"><text class="vn" x="232" y="80.5" text-anchor="end">TrustCom</text><text class="vc" x="292" y="80.5" text-anchor="end"><tspan data-l="en">1,915</tspan><tspan data-l="pt">1.915</tspan></text><path class="ln" d="M304 76 C 430 76, 470 256.0, 560 256.0" stroke-width="5.05" pathLength="1"/></g>
-<g class="v" style="--i:3"><text class="vn" x="232" y="104.5" text-anchor="end">ACM Computing Surveys</text><text class="vc" x="292" y="104.5" text-anchor="end"><tspan data-l="en">1,840</tspan><tspan data-l="pt">1.840</tspan></text><path class="ln" d="M304 100 C 430 100, 470 256.0, 560 256.0" stroke-width="4.96" stroke-dasharray="5 4"/></g>
-<g class="v" style="--i:4"><text class="vn" x="232" y="128.5" text-anchor="end">IEEE S&amp;P</text><text class="vc" x="292" y="128.5" text-anchor="end"><tspan data-l="en">1,417</tspan><tspan data-l="pt">1.417</tspan></text><path class="ln" d="M304 124 C 430 124, 470 256.0, 560 256.0" stroke-width="4.45" pathLength="1"/></g>
-<g class="v" style="--i:5"><text class="vn" x="232" y="152.5" text-anchor="end">NDSS</text><text class="vc" x="292" y="152.5" text-anchor="end"><tspan data-l="en">1,059</tspan><tspan data-l="pt">1.059</tspan></text><path class="ln" d="M304 148 C 430 148, 470 256.0, 560 256.0" stroke-width="3.96" pathLength="1"/></g>
-<g class="v" style="--i:6"><text class="vn" x="232" y="176.5" text-anchor="end">IEEE Comm. Surveys &amp; Tutorials</text><text class="vc" x="292" y="176.5" text-anchor="end"><tspan data-l="en">842</tspan><tspan data-l="pt">842</tspan></text><path class="ln" d="M304 172 C 430 172, 470 256.0, 560 256.0" stroke-width="3.62" stroke-dasharray="5 4"/></g>
-<g class="v" style="--i:7"><text class="vn" x="232" y="200.5" text-anchor="end">ACM ASIA CCS</text><text class="vc" x="292" y="200.5" text-anchor="end"><tspan data-l="en">837</tspan><tspan data-l="pt">837</tspan></text><path class="ln" d="M304 196 C 430 196, 470 256.0, 560 256.0" stroke-width="3.61" pathLength="1"/></g>
-<g class="v" style="--i:8"><text class="vn" x="232" y="224.5" text-anchor="end">ESORICS</text><text class="vc" x="292" y="224.5" text-anchor="end"><tspan data-l="en">599</tspan><tspan data-l="pt">599</tspan></text><path class="ln" d="M304 220 C 430 220, 470 256.0, 560 256.0" stroke-width="3.18" pathLength="1"/></g>
-<g class="v" style="--i:9"><text class="vn" x="232" y="248.5" text-anchor="end">ACSAC</text><text class="vc" x="292" y="248.5" text-anchor="end"><tspan data-l="en">509</tspan><tspan data-l="pt">509</tspan></text><path class="ln" d="M304 244 C 430 244, 470 256.0, 560 256.0" stroke-width="2.99" pathLength="1"/></g>
-<g class="v" style="--i:10"><text class="vn" x="232" y="272.5" text-anchor="end">IEEE EURO S&amp;P</text><text class="vc" x="292" y="272.5" text-anchor="end"><tspan data-l="en">421</tspan><tspan data-l="pt">421</tspan></text><path class="ln" d="M304 268 C 430 268, 470 256.0, 560 256.0" stroke-width="2.79" pathLength="1"/></g>
-<g class="v" style="--i:11"><text class="vn" x="232" y="296.5" text-anchor="end">IEEE CNS</text><text class="vc" x="292" y="296.5" text-anchor="end"><tspan data-l="en">381</tspan><tspan data-l="pt">381</tspan></text><path class="ln" d="M304 292 C 430 292, 470 256.0, 560 256.0" stroke-width="2.70" pathLength="1"/></g>
-<g class="v" style="--i:12"><text class="vn" x="232" y="320.5" text-anchor="end">ACM CODASPY</text><text class="vc" x="292" y="320.5" text-anchor="end"><tspan data-l="en">316</tspan><tspan data-l="pt">316</tspan></text><path class="ln" d="M304 316 C 430 316, 470 256.0, 560 256.0" stroke-width="2.53" pathLength="1"/></g>
-<g class="v" style="--i:13"><text class="vn" x="232" y="344.5" text-anchor="end">ACM WiSec</text><text class="vc" x="292" y="344.5" text-anchor="end"><tspan data-l="en">315</tspan><tspan data-l="pt">315</tspan></text><path class="ln" d="M304 340 C 430 340, 470 256.0, 560 256.0" stroke-width="2.52" pathLength="1"/></g>
-<g class="v" style="--i:14"><text class="vn" x="232" y="368.5" text-anchor="end">RAID</text><text class="vc" x="292" y="368.5" text-anchor="end"><tspan data-l="en">290</tspan><tspan data-l="pt">290</tspan></text><path class="ln" d="M304 364 C 430 364, 470 256.0, 560 256.0" stroke-width="2.45" pathLength="1"/></g>
-<g class="v" style="--i:15"><text class="vn" x="232" y="392.5" text-anchor="end">ACM SACMAT</text><text class="vc" x="292" y="392.5" text-anchor="end"><tspan data-l="en">204</tspan><tspan data-l="pt">204</tspan></text><path class="ln" d="M304 388 C 430 388, 470 256.0, 560 256.0" stroke-width="2.19" pathLength="1"/></g>
-<g class="v" style="--i:16"><text class="vn" x="232" y="416.5" text-anchor="end">IEEE SaTML</text><text class="vc" x="292" y="416.5" text-anchor="end"><tspan data-l="en">127</tspan><tspan data-l="pt">127</tspan></text><path class="ln" d="M304 412 C 430 412, 470 256.0, 560 256.0" stroke-width="1.89" pathLength="1"/></g>
-<g class="v" style="--i:17"><text class="vn" x="232" y="440.5" text-anchor="end">USENIX WOOT</text><text class="vc" x="292" y="440.5" text-anchor="end"><tspan data-l="en">93</tspan><tspan data-l="pt">93</tspan></text><path class="ln" d="M304 436 C 430 436, 470 256.0, 560 256.0" stroke-width="1.74" pathLength="1"/></g>
-<g class="v" style="--i:18"><text class="vn" x="232" y="464.5" text-anchor="end">ACM AISec</text><text class="vc" x="292" y="464.5" text-anchor="end"><tspan data-l="en">77</tspan><tspan data-l="pt">77</tspan></text><path class="ln" d="M304 460 C 430 460, 470 256.0, 560 256.0" stroke-width="1.65" pathLength="1"/></g>
-<g class="v" style="--i:19"><text class="vn" x="232" y="488.5" text-anchor="end">FnT Privacy and Security</text><text class="vc" x="292" y="488.5" text-anchor="end"><tspan data-l="en">18</tspan><tspan data-l="pt">18</tspan></text><path class="ln" d="M304 484 C 430 484, 470 256.0, 560 256.0" stroke-width="1.21" stroke-dasharray="5 4"/></g>
-<circle class="halo" cx="560" cy="256.0" r="17"/>
-<circle class="pt" cx="560" cy="256.0" r="8.5"/>
-<g class="lbl" transform="translate(594 218.0)"><text class="l1" y="0">security-20-v6</text><text class="l2" y="26"><tspan data-l="en">15,286 records</tspan><tspan data-l="pt">15.286 registros</tspan></text><text class="l3" y="48"><tspan data-l="en">20 venues · 2019–2026</tspan><tspan data-l="pt">20 veículos · 2019–2026</tspan></text><text class="l4" y="74">sha256 bce4d316…3b95d5</text></g>
-</svg>
-      <ol class="vlist"><li><span>USENIX Security</span><span class="n"><span data-l="en">2,054</span><span data-l="pt">2.054</span></span></li><li><span>ACM CCS</span><span class="n"><span data-l="en">1,972</span><span data-l="pt">1.972</span></span></li><li><span>TrustCom</span><span class="n"><span data-l="en">1,915</span><span data-l="pt">1.915</span></span></li><li><span>ACM Computing Surveys <small class="tag"><span data-l="en">survey</span><span data-l="pt">surveys</span></small></span><span class="n"><span data-l="en">1,840</span><span data-l="pt">1.840</span></span></li><li><span>IEEE S&amp;P</span><span class="n"><span data-l="en">1,417</span><span data-l="pt">1.417</span></span></li><li><span>NDSS</span><span class="n"><span data-l="en">1,059</span><span data-l="pt">1.059</span></span></li><li><span>IEEE Communications Surveys &amp; Tutorials <small class="tag"><span data-l="en">survey</span><span data-l="pt">surveys</span></small></span><span class="n"><span data-l="en">842</span><span data-l="pt">842</span></span></li><li><span>ACM ASIA CCS</span><span class="n"><span data-l="en">837</span><span data-l="pt">837</span></span></li><li><span>ESORICS</span><span class="n"><span data-l="en">599</span><span data-l="pt">599</span></span></li><li><span>ACSAC</span><span class="n"><span data-l="en">509</span><span data-l="pt">509</span></span></li><li><span>IEEE EURO S&amp;P</span><span class="n"><span data-l="en">421</span><span data-l="pt">421</span></span></li><li><span>IEEE CNS</span><span class="n"><span data-l="en">381</span><span data-l="pt">381</span></span></li><li><span>ACM CODASPY</span><span class="n"><span data-l="en">316</span><span data-l="pt">316</span></span></li><li><span>ACM WiSec</span><span class="n"><span data-l="en">315</span><span data-l="pt">315</span></span></li><li><span>RAID</span><span class="n"><span data-l="en">290</span><span data-l="pt">290</span></span></li><li><span>ACM SACMAT</span><span class="n"><span data-l="en">204</span><span data-l="pt">204</span></span></li><li><span>IEEE SaTML</span><span class="n"><span data-l="en">127</span><span data-l="pt">127</span></span></li><li><span>USENIX WOOT</span><span class="n"><span data-l="en">93</span><span data-l="pt">93</span></span></li><li><span>ACM AISec</span><span class="n"><span data-l="en">77</span><span data-l="pt">77</span></span></li><li><span>Foundations and Trends in Privacy and Security <small class="tag"><span data-l="en">survey</span><span data-l="pt">surveys</span></small></span><span class="n"><span data-l="en">18</span><span data-l="pt">18</span></span></li></ol>
-      <figcaption data-l="en"><b>Figure 1.</b> The current release. 20 declared venues converge on one snapshot. <span class="only-wide">Line weight follows the number of records per venue; the 3 dashed lines are survey venues.</span><span class="only-narrow">Survey venues are tagged.</span> Every value on this page about the current release is read from <code>data/profiles/security-20-v6/manifest.json</code> when the page is built.</figcaption>
-      <figcaption data-l="pt"><b>Figura 1.</b> A versão atual. 20 veículos declarados convergem em um único snapshot. <span class="only-wide">A espessura da linha acompanha o número de registros por veículo; as 3 linhas tracejadas são periódicos de surveys.</span><span class="only-narrow">Os periódicos de surveys estão marcados.</span> Todo valor desta página sobre a versão atual é lido de <code>data/profiles/security-20-v6/manifest.json</code> quando a página é gerada.</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section class="sec try" id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">01</span><span data-l="en">Try it</span><span data-l="pt">Experimente</span></p>
+    <div>
+      <h2 id="try-h"><span data-l="en">Search now. Nothing to install.</span><span data-l="pt">Busque agora. Sem instalar nada.</span></h2>
+      <p class="sec-intro" data-l="en">This box searches the same snapshot the tool ships (<code>security-20-v6</code>), in your browser. It matches titles or authors exactly as the tool's command line does, so the counts are the same. The installed tool also searches abstracts and ranks by relevance.</p>
+      <p class="sec-intro" data-l="pt">Esta caixa busca no mesmo snapshot que a ferramenta distribui (<code>security-20-v6</code>), no seu navegador. Ela procura em títulos ou autores exatamente como a linha de comando da ferramenta, então as contagens são as mesmas. A ferramenta instalada também busca nos resumos e ordena por relevância.</p>
+
+      <form class="tv-try" data-try data-records="assets/search/security-20-v6/records.json" data-bibtex="assets/search/security-20-v6/bibtex.json" data-version="1.16.6" data-profile="security-20-v6" data-sha="bce4d3166c1bbe5ff67a940f6a3f3d9c20adfd9418ca3a1e3dd0746bb83b95d5" data-total="15286" data-y0="2019" data-y1="2026" role="search" autocomplete="off" onsubmit="return false">
+        <div class="try-row">
+          <label class="try-q">
+            <span class="vh"><span data-l="en">Search terms</span><span data-l="pt">Termos da busca</span></span>
+            <input type="search" name="q" spellcheck="false" data-ph-en="e.g. fuzzing, phishing, side channel" data-ph-pt="ex.: fuzzing, phishing, side channel" placeholder="e.g. fuzzing, phishing, side channel">
+          </label>
+          <label class="try-field">
+            <span class="vh"><span data-l="en">Search in</span><span data-l="pt">Buscar em</span></span>
+            <select name="field">
+              <option value="title" data-en="in the title" data-pt="no título">in the title</option>
+              <option value="authors" data-en="in the authors" data-pt="nos autores">in the authors</option>
+            </select>
+          </label>
+        </div>
+        <div class="try-row try-filters">
+          <fieldset class="try-scope">
+            <legend class="vh"><span data-l="en">Venues</span><span data-l="pt">Veículos</span></legend>
+            <label><input type="radio" name="scope" value="all" checked><span data-l="en">All 20 venues</span><span data-l="pt">Todos os 20 veículos</span></label>
+            <label><input type="radio" name="scope" value="top4"><span data-l="en">Security top-4</span><span data-l="pt">Top-4 de segurança</span></label>
+            <label><input type="radio" name="scope" value="one"><span data-l="en">One venue</span><span data-l="pt">Um veículo</span></label>
+            <select name="venue" aria-label="Venue" hidden></select>
+          </fieldset>
+          <label class="try-years"><span data-l="en">Years</span><span data-l="pt">Anos</span>
+            <select name="from" aria-label="From year"></select><span aria-hidden="true">–</span><select name="to" aria-label="To year"></select>
+          </label>
+          <label class="try-award"><input type="checkbox" name="award"><span data-l="en">Award winners only</span><span data-l="pt">Só premiados</span></label>
+        </div>
+        <p class="try-examples"><span data-l="en">Try:</span><span data-l="pt">Experimente:</span>
+          <button type="button" data-example='{"q":"fuzzing","scope":"top4"}'>fuzzing · top-4</button>
+          <button type="button" data-example='{"q":"phishing"}'>phishing</button>
+          <button type="button" data-example='{"q":"LLM"}'>LLM</button>
+          <button type="button" data-example='{"q":"side-channel","from":"2023"}'>side-channel · 2023+</button>
+          <button type="button" data-example='{"q":"","award":true,"scope":"top4"}'><span data-l="en">award winners · top-4</span><span data-l="pt">premiados · top-4</span></button>
+          <button type="button" data-example='{"q":"Carlini","field":"authors"}'><span data-l="en">author: Carlini</span><span data-l="pt">autor: Carlini</span></button>
+        </p>
+      </form>
+
+      <div class="try-out" data-try-out aria-live="polite">
+        <p class="try-status" data-try-status><span data-l="en">Type a term or pick an example. The search loads about 1 MB the first time.</span><span data-l="pt">Digite um termo ou escolha um exemplo. A busca baixa cerca de 1 MB na primeira vez.</span></p>
+        <div class="try-summary" data-try-summary hidden>
+          <p class="try-count" data-try-count></p>
+          <div class="try-charts">
+            <figure class="try-years-chart"><figcaption><span data-l="en">Papers per year</span><span data-l="pt">Artigos por ano</span></figcaption><div data-try-years></div><p class="try-partial" data-l="en">2026 is partial: DBLP had not yet listed every 2026 proceedings when the snapshot was built.</p><p class="try-partial" data-l="pt">2026 está incompleto: o DBLP ainda não listava todos os anais de 2026 quando o snapshot foi gerado.</p></figure>
+            <figure class="try-venues-chart"><figcaption><span data-l="en">Where they were published</span><span data-l="pt">Onde foram publicados</span></figcaption><ol data-try-venues></ol></figure>
+          </div>
+          <div class="try-actions">
+            <button type="button" class="btn primary sm" data-try-bib><span data-l="en">Download BibTeX</span><span data-l="pt">Baixar BibTeX</span></button>
+            <button type="button" class="btn ghost sm" data-try-csv><span data-l="en">Download CSV</span><span data-l="pt">Baixar CSV</span></button>
+            <button type="button" class="btn ghost sm" data-try-method><span data-l="en">Copy a methods sentence</span><span data-l="pt">Copiar frase para o método</span></button>
+          </div>
+          <p class="try-note small muted" data-l="en">The BibTeX file is the one the tool exports for the same query, byte for byte (DBLP, CC0). Import it in Zotero or Mendeley, or upload it to Overleaf.</p>
+          <p class="try-note small muted" data-l="pt">O arquivo BibTeX é o mesmo que a ferramenta exporta para a mesma consulta, byte a byte (DBLP, CC0). Importe no Zotero ou no Mendeley, ou envie ao Overleaf.</p>
+          <details class="try-cli">
+            <summary><span data-l="en">The same result in the installed tool</span><span data-l="pt">O mesmo resultado na ferramenta instalada</span></summary>
+            <div class="code"><div class="code-bar"><span class="code-label">CLI</span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code data-try-command></code></pre></div>
+            <p class="small muted" data-try-cli-note></p>
+          </details>
+          <ol class="try-list" data-try-list></ol>
+          <button type="button" class="btn ghost sm" data-try-more hidden><span data-l="en">Show more</span><span data-l="pt">Mostrar mais</span></button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -653,9 +798,291 @@ footer h2 { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase;
   </div>
 </section>
 
+<section class="sec" id="recipes" aria-labelledby="recipes-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">02</span><span data-l="en">How to use</span><span data-l="pt">Como usar</span></p>
+    <div>
+      <h2 id="recipes-h"><span data-l="en">Six things researchers do with TopVenues.</span><span data-l="pt">Seis coisas que pesquisadores fazem com o TopVenues.</span></h2>
+      <p class="sec-intro" data-l="en">Each task shows the clicks in the installed interface, the equivalent command, and what you end up with. Where the box above can do it too, a button runs it there.</p>
+      <p class="sec-intro" data-l="pt">Cada tarefa mostra os cliques na interface instalada, o comando equivalente e o que você leva ao final. Quando a caixa acima também faz, um botão roda o exemplo nela.</p>
+      <nav class="recipe-index" aria-label="Tasks">
+        <a href="#r-related"><span data-l="en">Related work</span><span data-l="pt">Trabalhos relacionados</span></a>
+        <a href="#r-review"><span data-l="en">Systematic review</span><span data-l="pt">Revisão sistemática</span></a>
+        <a href="#r-trend"><span data-l="en">Topic trend</span><span data-l="pt">Tendência de um tema</span></a>
+        <a href="#r-people"><span data-l="en">Who works on it</span><span data-l="pt">Quem pesquisa o tema</span></a>
+        <a href="#r-awards"><span data-l="en">Award winners</span><span data-l="pt">Artigos premiados</span></a>
+        <a href="#r-preprints"><span data-l="en">New preprints</span><span data-l="pt">Preprints novos</span></a>
+      </nav>
+
+      <article class="recipe" id="r-related">
+        <div class="recipe-text">
+          <p class="kicker">1</p>
+          <h3><span data-l="en">Find related work for your paper</span><span data-l="pt">Achar trabalhos relacionados para o seu artigo</span></h3>
+          <p class="recipe-why" data-l="en">You are writing about a topic and need the papers the main venues published on it, with BibTeX ready for LaTeX.</p>
+          <p class="recipe-why" data-l="pt">Você está escrevendo sobre um tema e precisa dos artigos que os principais veículos publicaram, com o BibTeX pronto para o LaTeX.</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Search</b>.</li>
+            <li>Type the topic in <b>Ranked search (BM25)</b>. To keep only ACM CCS, IEEE S&amp;P, USENIX Security and NDSS, set <b>Venue tier scope</b> to <b>Security top-4</b>.</li>
+            <li>Click a row: <b>Paper details</b> shows the abstract, the DOI and the BibTeX entry with its <code>\cite{}</code>.</li>
+            <li><b>Export BibTeX</b> downloads every result.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra a <b>Busca</b>.</li>
+            <li>Digite o tema em <b>Busca ranqueada (BM25)</b>. Para ficar só com ACM CCS, IEEE S&amp;P, USENIX Security e NDSS, escolha <b>Security top-4</b> em <b>Nível dos veículos</b>.</li>
+            <li>Clique numa linha: <b>Detalhes do artigo</b> mostra o resumo, o DOI e a entrada BibTeX com o <code>\cite{}</code>.</li>
+            <li><b>Exportar BibTeX</b> baixa todos os resultados.</li>
+          </ol>
+          <div class="code"><div class="code-bar"><span class="code-label"><span data-l="en">Command line</span><span data-l="pt">Linha de comando</span></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>python -m src.cli --profile security-20-v6 search --rank &quot;memory safety&quot; --tier-scope &quot;Security top-4&quot; --limit 20
+python -m src.cli --profile security-20-v6 export --format bibtex -T &quot;memory safety&quot; \
+  --tier-scope &quot;Security top-4&quot; -o related.bib</code></pre></div>
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a ranked reading list and a <code>.bib</code> file for Overleaf, Zotero or Mendeley.</span><span data-l="pt">uma lista de leitura ordenada por relevância e um arquivo <code>.bib</code> para o Overleaf, o Zotero ou o Mendeley.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"memory safety","scope":"top4"}' data-go-try><span data-l="en">Try “memory safety” in the top-4</span><span data-l="pt">Experimente “memory safety” no top-4</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        <figure class="recipe-media"><div class="frame"><video data-l="en" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/related.en.jpg" data-src="assets/clips/related.en.mp4" aria-label="Search, scope to the top-4, open a paper, export BibTeX."></video><video data-l="pt" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/related.pt-BR.jpg" data-src="assets/clips/related.pt-BR.mp4" aria-label="Buscar, limitar ao top-4, abrir um artigo, exportar o BibTeX."></video></div><figcaption><span data-l="en">Search, scope to the top-4, open a paper, export BibTeX.</span><span data-l="pt">Buscar, limitar ao top-4, abrir um artigo, exportar o BibTeX.</span></figcaption></figure>
+      </article>
+
+      <article class="recipe" id="r-review">
+        <div class="recipe-text">
+          <p class="kicker">2</p>
+          <h3><span data-l="en">Build the candidate set of a systematic review</span><span data-l="pt">Montar o conjunto de candidatos de uma revisão sistemática</span></h3>
+          <p class="recipe-why" data-l="en">Your protocol needs a declared population before screening. TopVenues gives it a version and a SHA-256, so a reviewer can rebuild the same list.</p>
+          <p class="recipe-why" data-l="pt">O seu protocolo precisa de uma população declarada antes da triagem. O TopVenues dá a ela uma versão e um SHA-256, então um avaliador consegue refazer a mesma lista.</p>
+          <ol class="steps" data-l="en">
+            <li>In <b>Search</b>, keep <b>All declared venues</b> unless your protocol justifies a narrower scope.</li>
+            <li>Combine <b>Topic / tech</b> (title or abstract), <b>Year</b> and, under <b>Abstract &amp; citation</b>, set <b>Abstract availability / length</b> to <b>Has abstract</b> when screening needs one.</li>
+            <li><b>Export CSV</b> and screen in a spreadsheet or in Rayyan. Or mark status, tags and notes in <b>Your notes</b>, then <b>Export notes</b>.</li>
+            <li>In your methods section, name the release, profile and SHA-256. The <b>Copy a methods sentence</b> button above writes it for you.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Na <b>Busca</b>, mantenha <b>Todos os veículos declarados</b>, a menos que o protocolo justifique um escopo menor.</li>
+            <li>Combine <b>Tema / tecnologia</b> (título ou resumo), <b>Ano</b> e, em <b>Resumo e citação</b>, escolha <b>Tem resumo</b> em <b>Disponibilidade / tamanho do resumo</b> quando a triagem precisar do resumo.</li>
+            <li><b>Exportar CSV</b> e faça a triagem numa planilha ou no Rayyan. Ou marque status, etiquetas e notas em <b>Suas notas</b> e use <b>Exportar notas</b>.</li>
+            <li>Na seção de método, informe versão, perfil e SHA-256. O botão <b>Copiar frase para o método</b>, acima, escreve a frase por você.</li>
+          </ol>
+          <div class="code"><div class="code-bar"><span class="code-label"><span data-l="en">Command line</span><span data-l="pt">Linha de comando</span></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>python -m src.cli --profile security-20-v6 export --format csv -T &quot;ransomware&quot; -o candidates.csv</code></pre></div>
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a candidate table and a population you can declare: “<i>N</i> of 15,286 records, snapshot <code>bce4d316…3b95d5</code>”. Inclusion is still your decision; TopVenues fixes the denominator, not relevance.</span><span data-l="pt">uma tabela de candidatos e uma população que você pode declarar: “<i>N</i> de 15.286 registros, snapshot <code>bce4d316…3b95d5</code>”. A inclusão continua sendo decisão sua; o TopVenues fixa o denominador, não a relevância.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"ransomware"}' data-go-try><span data-l="en">Try “ransomware”, all venues</span><span data-l="pt">Experimente “ransomware”, todos os veículos</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        <figure class="recipe-media"><div class="frame"><video data-l="en" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/review.en.jpg" data-src="assets/clips/review.en.mp4" aria-label="Combine topic, year and abstract filters, then export CSV."></video><video data-l="pt" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/review.pt-BR.jpg" data-src="assets/clips/review.pt-BR.mp4" aria-label="Combinar tema, ano e filtro de resumo, depois exportar o CSV."></video></div><figcaption><span data-l="en">Combine topic, year and abstract filters, then export CSV.</span><span data-l="pt">Combinar tema, ano e filtro de resumo, depois exportar o CSV.</span></figcaption></figure>
+      </article>
+
+      <article class="recipe" id="r-trend">
+        <div class="recipe-text">
+          <p class="kicker">3</p>
+          <h3><span data-l="en">See whether a topic is growing</span><span data-l="pt">Ver se um tema está crescendo</span></h3>
+          <p class="recipe-why" data-l="en">For the motivation of a proposal, or to choose a thesis topic: how much do the venues publish on it, year by year?</p>
+          <p class="recipe-why" data-l="pt">Para a motivação de um projeto ou para escolher o tema de uma tese: quanto os veículos publicam sobre ele, ano a ano?</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Insights</b> and go to <b>Topic trend</b>.</li>
+            <li>Type the topic and choose the <b>Venue tier scope</b>.</li>
+            <li>Read both charts: papers per year, and the share of that year's corpus. Use the share when you compare years, because the venues publish more every year.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra <b>Análises</b> e vá até <b>Tendência de um tema</b>.</li>
+            <li>Digite o tema e escolha o <b>Nível dos veículos</b>.</li>
+            <li>Leia os dois gráficos: artigos por ano e fração do corpus daquele ano. Use a fração ao comparar anos, porque os veículos publicam mais a cada ano.</li>
+          </ol>
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a trend you can cite with its denominator, and one click from each bar to the papers behind it.</span><span data-l="pt">uma tendência que você pode citar com o denominador, e um clique de cada barra até os artigos que a sustentam.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"LLM"}' data-go-try><span data-l="en">Try “LLM” per year</span><span data-l="pt">Experimente “LLM” por ano</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        <figure class="recipe-media"><div class="frame"><video data-l="en" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/trend.en.jpg" data-src="assets/clips/trend.en.mp4" aria-label="Topic trend: papers per year and share of the year&#x27;s corpus."></video><video data-l="pt" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/trend.pt-BR.jpg" data-src="assets/clips/trend.pt-BR.mp4" aria-label="Tendência de um tema: artigos por ano e fração do corpus do ano."></video></div><figcaption><span data-l="en">Topic trend: papers per year and share of the year&#x27;s corpus.</span><span data-l="pt">Tendência de um tema: artigos por ano e fração do corpus do ano.</span></figcaption></figure>
+      </article>
+
+      <article class="recipe" id="r-people">
+        <div class="recipe-text">
+          <p class="kicker">4</p>
+          <h3><span data-l="en">Find who works on a topic</span><span data-l="pt">Descobrir quem pesquisa um tema</span></h3>
+          <p class="recipe-why" data-l="en">Looking for an advisor, a committee member, a collaborator or a speaker? See who publishes on the topic, and with whom.</p>
+          <p class="recipe-why" data-l="pt">Procura orientador, membro de banca, colaborador ou palestrante? Veja quem publica sobre o tema, e com quem.</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Insights</b> and go to <b>Researcher Radar</b>.</li>
+            <li>Type the topic; choose any, first or last author, and the venue tier.</li>
+            <li>Pick a name to see the yearly trajectory and the direct coauthors. <b>Download author shortlist (CSV)</b> keeps the list.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra <b>Análises</b> e vá até <b>Radar de pesquisadores</b>.</li>
+            <li>Digite o tema; escolha qualquer autor, primeiro ou último, e o nível dos veículos.</li>
+            <li>Escolha um nome para ver a trajetória anual e os coautores diretos. <b>Baixar lista de autores (CSV)</b> guarda a lista.</li>
+          </ol>
+          <div class="code"><div class="code-bar"><span class="code-label"><span data-l="en">Command line</span><span data-l="pt">Linha de comando</span></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>python -m src.cli --profile security-20-v6 authors --topic &quot;fuzzing&quot; --tier-scope &quot;Security top-4&quot; --position last</code></pre></div>
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a shortlist of names, counted by exact DBLP identity. It counts papers in this corpus; it does not measure quality or impact.</span><span data-l="pt">uma lista curta de nomes, contados pela identidade exata do DBLP. Ela conta artigos neste corpus; não mede qualidade nem impacto.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"fuzzing","scope":"top4"}' data-go-try><span data-l="en">Try “fuzzing”: see the most frequent authors</span><span data-l="pt">Experimente “fuzzing”: veja os autores mais frequentes</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        <figure class="recipe-media"><div class="frame"><video data-l="en" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/people.en.jpg" data-src="assets/clips/people.en.mp4" aria-label="Researcher Radar: who publishes on a topic, and with whom."></video><video data-l="pt" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/people.pt-BR.jpg" data-src="assets/clips/people.pt-BR.mp4" aria-label="Radar de pesquisadores: quem publica sobre um tema, e com quem."></video></div><figcaption><span data-l="en">Researcher Radar: who publishes on a topic, and with whom.</span><span data-l="pt">Radar de pesquisadores: quem publica sobre um tema, e com quem.</span></figcaption></figure>
+      </article>
+
+      <article class="recipe" id="r-awards">
+        <div class="recipe-text">
+          <p class="kicker">5</p>
+          <h3><span data-l="en">Start from the award-winning papers</span><span data-l="pt">Começar pelos artigos premiados</span></h3>
+          <p class="recipe-why" data-l="en">New to an area? Best and Distinguished Paper awards, taken from the venues' official award pages, are a good first reading list.</p>
+          <p class="recipe-why" data-l="pt">Chegando numa área? Os prêmios de Best e Distinguished Paper, tirados das páginas oficiais dos veículos, são uma boa primeira lista de leitura.</p>
+          <ol class="steps" data-l="en">
+            <li>In <b>Search</b>, open <b>Awards</b> and tick <b>Award winners only</b>.</li>
+            <li>Add a topic, or leave it empty to list every award in the corpus.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Na <b>Busca</b>, abra <b>Prêmios</b> e marque <b>Só artigos premiados</b>.</li>
+            <li>Acrescente um tema, ou deixe em branco para listar todos os prêmios do corpus.</li>
+          </ol>
+          <div class="code"><div class="code-bar"><span class="code-label"><span data-l="en">Command line</span><span data-l="pt">Linha de comando</span></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>python -m src.cli --profile security-20-v6 search --award -T &quot;privacy&quot;</code></pre></div>
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">the awarded papers with the award name, venue and year. Award coverage is limited to the venues whose official pages list them.</span><span data-l="pt">os artigos premiados com o nome do prêmio, o veículo e o ano. A cobertura vale para os veículos cujas páginas oficiais listam os prêmios.</span></p>
+          <button type="button" class="btn ghost sm" data-example='{"q":"","award":true}' data-go-try><span data-l="en">List the award winners</span><span data-l="pt">Listar os premiados</span> <span aria-hidden="true">↑</span></button>
+        </div>
+        <figure class="recipe-media"><div class="frame"><video data-l="en" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/awards.en.jpg" data-src="assets/clips/awards.en.mp4" aria-label="Award winners only, combined with a topic."></video><video data-l="pt" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/awards.pt-BR.jpg" data-src="assets/clips/awards.pt-BR.mp4" aria-label="Só premiados, combinado com um tema."></video></div><figcaption><span data-l="en">Award winners only, combined with a topic.</span><span data-l="pt">Só premiados, combinado com um tema.</span></figcaption></figure>
+      </article>
+
+      <article class="recipe" id="r-preprints">
+        <div class="recipe-text">
+          <p class="kicker">6</p>
+          <h3><span data-l="en">Keep up with new preprints</span><span data-l="pt">Acompanhar preprints novos</span></h3>
+          <p class="recipe-why" data-l="en">The venues publish months after arXiv. <b>Early signal</b> lists recent arXiv <code>cs.CR</code> preprints with a coauthor who already published in the top-4, refreshed every week.</p>
+          <p class="recipe-why" data-l="pt">Os veículos publicam meses depois do arXiv. O <b>Sinal precoce</b> lista preprints recentes do arXiv <code>cs.CR</code> com um coautor que já publicou no top-4, atualizados toda semana.</p>
+          <ol class="steps" data-l="en">
+            <li>Open <b>Early signal</b> and read the flagged preprints, newest first.</li>
+            <li>To follow particular people, download a watchlist in <b>Researcher Radar</b> and check it against a later release.</li>
+          </ol>
+          <ol class="steps" data-l="pt">
+            <li>Abra o <b>Sinal precoce</b> e leia os preprints sinalizados, dos mais novos para os mais antigos.</li>
+            <li>Para acompanhar pessoas específicas, baixe uma lista de acompanhamento no <b>Radar de pesquisadores</b> e compare com uma versão posterior.</li>
+          </ol>
+          <div class="code"><div class="code-bar"><span class="code-label"><span data-l="en">Command line</span><span data-l="pt">Linha de comando</span></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>python -m src.cli radar --limit 20</code></pre></div>
+          <p class="recipe-get"><b data-l="en">You get</b><b data-l="pt">Você leva</b> <span data-l="en">a short weekly reading list. It is a triage signal measured in <a href="#paper-a">Paper A</a>, not a quality judgement, and names are matched by spelling: confirm identity before citing.</span><span data-l="pt">uma lista de leitura curta, semanal. É um sinal de triagem medido no <a href="#paper-a">Artigo A</a>, não um juízo de qualidade, e os nomes são casados pela grafia: confirme a identidade antes de citar.</span></p>
+        </div>
+        <figure class="recipe-media"><div class="frame"><video data-l="en" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/preprints.en.jpg" data-src="assets/clips/preprints.en.mp4" aria-label="Early signal: this week&#x27;s flagged arXiv preprints."></video><video data-l="pt" class="clip" muted loop playsinline preload="none" width="1280" height="720" poster="assets/clips/preprints.pt-BR.jpg" data-src="assets/clips/preprints.pt-BR.mp4" aria-label="Sinal precoce: os preprints do arXiv sinalizados na semana."></video></div><figcaption><span data-l="en">Early signal: this week&#x27;s flagged arXiv preprints.</span><span data-l="pt">Sinal precoce: os preprints do arXiv sinalizados na semana.</span></figcaption></figure>
+      </article>
+
+      <div class="more-ways">
+        <div>
+          <h3><span data-l="en">Only the data</span><span data-l="pt">Só os dados</span></h3>
+          <p data-l="en">The same snapshot as Parquet on Hugging Face, with the same SHA-256 on its card. Good for pandas, R or a notebook.</p>
+          <p data-l="pt">O mesmo snapshot em Parquet no Hugging Face, com o mesmo SHA-256 no cartão. Bom para pandas, R ou um notebook.</p>
+          <div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>from datasets import load_dataset
+
+corpus = load_dataset(&quot;sidneibarbieri/topvenues&quot;, split=&quot;train&quot;)
+security = corpus.filter(lambda paper: paper[&quot;area&quot;] == &quot;security&quot;)</code></pre></div>
+        </div>
+        <div>
+          <h3><span data-l="en">With an AI assistant</span><span data-l="pt">Com um assistente de IA</span></h3>
+          <p data-l="en">Claude Code or Codex can drive the command line and answer from the snapshot, citing with the exported BibTeX and stating every denominator. Ask, for example: <i>“Using TopVenues, list the top-4 papers on prompt injection since 2023 and export their BibTeX.”</i> <a href="https://github.com/sidneibarbieri/topVenues/blob/main/docs/AI_ASSISTANTS.md">Guide and prompts</a>.</p>
+          <p data-l="pt">O Claude Code ou o Codex usam a linha de comando e respondem a partir do snapshot, citando com o BibTeX exportado e declarando cada denominador. Peça, por exemplo: <i>“Usando o TopVenues, liste os artigos do top-4 sobre prompt injection desde 2023 e exporte o BibTeX.”</i> <a href="https://github.com/sidneibarbieri/topVenues/blob/main/docs/AI_ASSISTANTS.md">Guia e prompts</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">03</span><span data-l="en">Install</span><span data-l="pt">Instalar</span></p>
+    <div>
+      <h2 id="start-h"><span data-l="en">The full tool on your computer, in three steps.</span><span data-l="pt">A ferramenta completa no seu computador, em três passos.</span></h2>
+      <p class="sec-intro" data-l="en">You need Python 3.11–3.14 and Git. No account, API key, GPU or institutional access; after installing, it works offline. Free for personal and scientific use (<a href="https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE">license</a>).</p>
+      <p class="sec-intro" data-l="pt">Você precisa de Python 3.11–3.14 e Git. Sem conta, chave de API, GPU ou acesso institucional; depois de instalada, funciona offline. Gratuita para uso pessoal e científico (<a href="https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE">licença</a>).</p>
+      <div class="tabs install">
+        <div role="tablist" aria-label="Operating system">
+          <button role="tab" type="button" id="tab-unix" aria-controls="pane-unix" aria-selected="true">macOS · Linux</button>
+          <button role="tab" type="button" id="tab-win" aria-controls="pane-win" aria-selected="false" tabindex="-1">Windows</button>
+        </div>
+        <div role="tabpanel" id="pane-unix" aria-labelledby="tab-unix">
+          <ol class="install-steps">
+            <li><h3><span data-l="en">Download</span><span data-l="pt">Baixe</span></h3><div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>git clone --depth 1 --branch v1.16.6 https://github.com/sidneibarbieri/topVenues.git
+cd topVenues</code></pre></div></li>
+            <li><h3><span data-l="en">Install the dependencies</span><span data-l="pt">Instale as dependências</span></h3><div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-frozen.txt</code></pre></div></li>
+            <li><h3><span data-l="en">Open the interface</span><span data-l="pt">Abra a interface</span></h3><div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>source .venv/bin/activate
+python -m streamlit run web/app.py</code></pre></div><p class="small muted" data-l="en">Your browser opens <code>http://localhost:8501</code>. Next time, only step 3 (from the <code>topVenues</code> folder).</p><p class="small muted" data-l="pt">O navegador abre <code>http://localhost:8501</code>. Das próximas vezes, só o passo 3 (dentro da pasta <code>topVenues</code>).</p></li>
+          </ol>
+        </div>
+        <div role="tabpanel" id="pane-win" aria-labelledby="tab-win" hidden>
+          <ol class="install-steps">
+            <li><h3><span data-l="en">Download</span><span data-l="pt">Baixe</span></h3><div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>git clone --depth 1 --branch v1.16.6 https://github.com/sidneibarbieri/topVenues.git
+cd topVenues</code></pre></div></li>
+            <li><h3><span data-l="en">Install the dependencies</span><span data-l="pt">Instale as dependências</span></h3><div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-frozen.txt</code></pre></div></li>
+            <li><h3><span data-l="en">Open the interface</span><span data-l="pt">Abra a interface</span></h3><div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>.\.venv\Scripts\Activate.ps1
+python -m streamlit run web/app.py</code></pre></div><p class="small muted" data-l="en">Your browser opens <code>http://localhost:8501</code>. Next time, only step 3 (from the <code>topVenues</code> folder, in PowerShell).</p><p class="small muted" data-l="pt">O navegador abre <code>http://localhost:8501</code>. Das próximas vezes, só o passo 3 (dentro da pasta <code>topVenues</code>, no PowerShell).</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="alt-install">
+        <div>
+          <h3><span data-l="en">No Git? Use the ZIP</span><span data-l="pt">Sem Git? Use o ZIP</span></h3>
+          <p data-l="en">Download <a href="https://github.com/sidneibarbieri/topVenues/archive/refs/tags/v1.16.6.zip">topVenues-1.16.6.zip</a>, unzip it, open a terminal in the folder and continue from step 2.</p>
+          <p data-l="pt">Baixe o <a href="https://github.com/sidneibarbieri/topVenues/archive/refs/tags/v1.16.6.zip">topVenues-1.16.6.zip</a>, descompacte, abra um terminal na pasta e siga do passo 2.</p>
+        </div>
+        <div>
+          <h3><span data-l="en">Prefer Docker?</span><span data-l="pt">Prefere Docker?</span></h3>
+          <p data-l="en">After step 1, <code>docker compose up</code> starts the same interface at <code>http://localhost:8501</code>, with no Python on your machine.</p>
+          <p data-l="pt">Depois do passo 1, <code>docker compose up</code> sobe a mesma interface em <code>http://localhost:8501</code>, sem Python na sua máquina.</p>
+        </div>
+        <div>
+          <h3><span data-l="en">Check everything (optional)</span><span data-l="pt">Verificar tudo (opcional)</span></h3>
+          <p data-l="en"><code>bash reproduce.sh --profile security-20-v6</code> (Windows: <code>reproduce.ps1</code>) checks the snapshot's SHA-256, runs the test suite and exports a BibTeX sample. It takes a few minutes; reviewers use it.</p>
+          <p data-l="pt"><code>bash reproduce.sh --profile security-20-v6</code> (Windows: <code>reproduce.ps1</code>) confere o SHA-256 do snapshot, roda os testes e exporta uma amostra de BibTeX. Leva alguns minutos; é o caminho dos avaliadores.</p>
+        </div>
+      </div>
+
+      <div class="faq" id="faq">
+        <h3 class="faq-h"><span data-l="en">Questions people ask</span><span data-l="pt">Perguntas frequentes</span></h3>
+        <details><summary><span data-l="en">Do I have to install anything to use it?</span><span data-l="pt">Preciso instalar alguma coisa para usar?</span></summary>
+          <p data-l="en">No, for title and author search, counts per year, BibTeX and CSV: the <a href="#try">box above</a> runs in your browser. Install the tool for abstract search, relevance ranking, topic trends, Researcher Radar, notes and the early signal.</p>
+          <p data-l="pt">Não, para busca por título e autor, contagem por ano, BibTeX e CSV: a <a href="#try">caixa acima</a> roda no seu navegador. Instale a ferramenta para busca nos resumos, ordenação por relevância, tendências, Radar de pesquisadores, notas e o sinal precoce.</p></details>
+        <details><summary><span data-l="en">Which venues and years are in it?</span><span data-l="pt">Quais veículos e anos estão incluídos?</span></summary>
+          <p data-l="en">20 venues from 2019 to 2026: 17 security venues and 3 survey journals. The <a href="#method">per-venue table</a> lists them with their record and abstract counts. A paper is in because a declared venue published it, not because a classifier judged its topic.</p>
+          <p data-l="pt">20 veículos de 2019 a 2026: 17 de segurança e 3 periódicos de surveys. A <a href="#method">tabela por veículo</a> lista cada um com o número de registros e de resumos. Um artigo está no corpus porque um veículo declarado o publicou, não porque um classificador julgou o tema.</p></details>
+        <details><summary><span data-l="en">Can I use it in my thesis, dissertation or paper?</span><span data-l="pt">Posso usar no meu TCC, dissertação, tese ou artigo?</span></summary>
+          <p data-l="en">Yes. Cite the tools-track paper and name the release and profile (<code>v1.16.6 · security-20-v6</code>), as shown under <a href="#cite">Cite</a>. Commercial use needs a separate licence.</p>
+          <p data-l="pt">Sim. Cite o artigo da trilha de ferramentas e informe a versão e o perfil (<code>v1.16.6 · security-20-v6</code>), como em <a href="#cite">Citar</a>. Uso comercial exige licença à parte.</p></details>
+        <details><summary><span data-l="en">How do I get the references into Overleaf, Zotero or Mendeley?</span><span data-l="pt">Como levo as referências para o Overleaf, o Zotero ou o Mendeley?</span></summary>
+          <p data-l="en">Download the <code>.bib</code> file (here or with <b>Export BibTeX</b> in the tool). Overleaf: upload it to the project and use <code>\bibliography{file}</code>. Zotero and Mendeley: <i>File → Import</i>.</p>
+          <p data-l="pt">Baixe o arquivo <code>.bib</code> (aqui ou com <b>Exportar BibTeX</b> na ferramenta). Overleaf: envie ao projeto e use <code>\bibliography{arquivo}</code>. Zotero e Mendeley: <i>Arquivo → Importar</i>.</p></details>
+        <details><summary><span data-l="en">Does it replace Google Scholar or Scopus?</span><span data-l="pt">Substitui o Google Scholar ou a Scopus?</span></summary>
+          <p data-l="en">No. Those search everything; TopVenues covers a declared set of venues completely, so you can say exactly which papers your search could have found. Use it as the fixed core of a review and add other sources by protocol.</p>
+          <p data-l="pt">Não. Eles buscam em tudo; o TopVenues cobre por completo um conjunto declarado de veículos, então você consegue dizer exatamente quais artigos a sua busca poderia ter encontrado. Use-o como o núcleo fixo de uma revisão e acrescente outras fontes pelo protocolo.</p></details>
+        <details><summary><span data-l="en">Why are some abstracts missing?</span><span data-l="pt">Por que alguns resumos faltam?</span></summary>
+          <p data-l="en">DBLP supplies metadata and BibTeX, not abstracts; they come from open APIs and publisher pages, and 94.2% of the records have one. A record without an abstract is missing data, not a negative result: search its title too.</p>
+          <p data-l="pt">O DBLP fornece metadados e BibTeX, não resumos; eles vêm de APIs abertas e páginas das editoras, e 94,2% dos registros têm um. Registro sem resumo é dado ausente, não resultado negativo: busque também pelo título.</p></details>
+        <details><summary><span data-l="en">It did not work. Where do I get help?</span><span data-l="pt">Não funcionou. Onde peço ajuda?</span></summary>
+          <p data-l="en">Check <code>python --version</code> (3.11 to 3.14). If the error persists, open an <a href="https://github.com/sidneibarbieri/topVenues/issues">issue</a> with the command and the last lines of the output, in English or Portuguese.</p>
+          <p data-l="pt">Confira <code>python --version</code> (3.11 a 3.14). Se o erro continuar, abra uma <a href="https://github.com/sidneibarbieri/topVenues/issues">issue</a> com o comando e as últimas linhas da saída, em português ou inglês.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="demo" aria-labelledby="demo-h">
+  <div class="wrap">
+    <p class="sec-label"><span class="no">04</span><span data-l="en">Demo</span><span data-l="pt">Demo</span></p>
+    <div>
+      <h2 id="demo-h"><span data-l="en">The tool end to end, in two and a half minutes.</span><span data-l="pt">A ferramenta de ponta a ponta, em dois minutos e meio.</span></h2>
+      <p class="sec-intro" data-l="en">Follow one workflow: restore the snapshot, search within its scope, inspect the matches and export references. Narration in English, captions in English and Brazilian Portuguese. Recorded on v1.14.0 / <code>security-20-v5</code>; the current v6 corrects 49 WOOT venue labels, with the total record count unchanged.</p>
+      <p class="sec-intro" data-l="pt">Acompanhe um fluxo: restaurar o snapshot, buscar dentro do escopo, inspecionar os resultados e exportar referências. Narração em inglês, legendas em inglês e português do Brasil. Gravado na v1.14.0 / <code>security-20-v5</code>; o atual v6 corrige 49 rótulos de veículo do WOOT, sem alterar o total de registros.</p>
+      <nav class="demo-chapters" aria-label="Video chapters" data-label-en="Video chapters" data-label-pt="Capítulos do vídeo">
+        <button type="button" data-demo-time="50.875"><span data-l="en">0:51 · Restore and verify</span><span data-l="pt">0:51 · Restaurar e verificar</span></button>
+        <button type="button" data-demo-time="85.025"><span data-l="en">1:25 · Search and scope</span><span data-l="pt">1:25 · Busca e escopo</span></button>
+        <button type="button" data-demo-time="102.8"><span data-l="en">1:43 · CLI and BibTeX</span><span data-l="pt">1:43 · CLI e BibTeX</span></button>
+        <button type="button" data-demo-time="111.1"><span data-l="en">1:51 · Coverage gaps</span><span data-l="pt">1:51 · Lacunas de cobertura</span></button>
+        <button type="button" data-demo-time="121.475"><span data-l="en">2:01 · Measurements</span><span data-l="pt">2:01 · Medições</span></button>
+      </nav>
+      <div class="video">
+        <video id="demo-video" controls preload="none" playsinline crossorigin="anonymous" poster="assets/demo-poster.jpg" width="1280" height="720" tabindex="0">
+          <source src="https://huggingface.co/datasets/sidneibarbieri/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0.mp4" type="video/mp4">
+          <track kind="captions" src="https://huggingface.co/datasets/sidneibarbieri/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0.en.vtt" srclang="en" label="English" data-track="en">
+          <track kind="captions" src="https://huggingface.co/datasets/sidneibarbieri/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0.pt-BR.vtt" srclang="pt-BR" label="Português (Brasil)" data-track="pt">
+        </video>
+      </div>
+      <p class="provenance" data-l="en">At 2:12, 16.5× is relative risk: flagged versus unflagged preprints. Conventional lift against all preprints is 2.5×. These are correlational measurements from Paper A's frozen cohort, not a prediction of research quality. <a href="#findings">See both baselines.</a></p>
+      <p class="provenance" data-l="pt">Aos 2:12, 16,5× é risco relativo: preprints sinalizados contra não sinalizados. O lift convencional contra todos os preprints é 2,5×. São medições correlacionais da coorte congelada do Artigo A, não uma previsão de qualidade da pesquisa. <a href="#findings">Veja as duas linhas de base.</a></p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="why" aria-labelledby="why-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">01</span><span data-l="en">Why</span><span data-l="pt">Por quê</span></p>
+    <p class="sec-label"><span class="no">05</span><span data-l="en">Why</span><span data-l="pt">Por quê</span></p>
     <div>
       <h2 id="why-h"><span data-l="en">Spend the review on reading, not on rebuilding the list.</span><span data-l="pt">Gaste a revisão lendo, não remontando a lista.</span></h2>
       <p class="sec-intro" data-l="en">Assembling the papers a review covers usually means weeks of exports, deduplication and venue checks, and the result is a list nobody else can rebuild. TopVenues ships that list ready to search, export and cite.</p>
@@ -696,9 +1123,41 @@ footer h2 { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase;
 
 <section class="sec" id="method" aria-labelledby="method-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">02</span><span data-l="en">Method</span><span data-l="pt">Método</span></p>
+    <p class="sec-label"><span class="no">06</span><span data-l="en">Method</span><span data-l="pt">Método</span></p>
     <div>
       <h2 id="method-h"><span data-l="en">Declared. Frozen. Executable.</span><span data-l="pt">Declarado. Congelado. Executável.</span></h2>
+      <figure class="fig1">
+        <svg class="conv" viewBox="0 0 880 512" role="img" aria-labelledby="fig1-title" xmlns="http://www.w3.org/2000/svg">
+<title id="fig1-title">20 declared venues converge on one snapshot</title>
+<g class="v" style="--i:0"><text class="vn" x="232" y="32.5" text-anchor="end">USENIX Security</text><text class="vc" x="292" y="32.5" text-anchor="end"><tspan data-l="en">2,054</tspan><tspan data-l="pt">2.054</tspan></text><path class="ln" d="M304 28 C 430 28, 470 256.0, 560 256.0" stroke-width="5.20" pathLength="1"/></g>
+<g class="v" style="--i:1"><text class="vn" x="232" y="56.5" text-anchor="end">ACM CCS</text><text class="vc" x="292" y="56.5" text-anchor="end"><tspan data-l="en">1,972</tspan><tspan data-l="pt">1.972</tspan></text><path class="ln" d="M304 52 C 430 52, 470 256.0, 560 256.0" stroke-width="5.11" pathLength="1"/></g>
+<g class="v" style="--i:2"><text class="vn" x="232" y="80.5" text-anchor="end">TrustCom</text><text class="vc" x="292" y="80.5" text-anchor="end"><tspan data-l="en">1,915</tspan><tspan data-l="pt">1.915</tspan></text><path class="ln" d="M304 76 C 430 76, 470 256.0, 560 256.0" stroke-width="5.05" pathLength="1"/></g>
+<g class="v" style="--i:3"><text class="vn" x="232" y="104.5" text-anchor="end">ACM Computing Surveys</text><text class="vc" x="292" y="104.5" text-anchor="end"><tspan data-l="en">1,840</tspan><tspan data-l="pt">1.840</tspan></text><path class="ln" d="M304 100 C 430 100, 470 256.0, 560 256.0" stroke-width="4.96" stroke-dasharray="5 4"/></g>
+<g class="v" style="--i:4"><text class="vn" x="232" y="128.5" text-anchor="end">IEEE S&amp;P</text><text class="vc" x="292" y="128.5" text-anchor="end"><tspan data-l="en">1,417</tspan><tspan data-l="pt">1.417</tspan></text><path class="ln" d="M304 124 C 430 124, 470 256.0, 560 256.0" stroke-width="4.45" pathLength="1"/></g>
+<g class="v" style="--i:5"><text class="vn" x="232" y="152.5" text-anchor="end">NDSS</text><text class="vc" x="292" y="152.5" text-anchor="end"><tspan data-l="en">1,059</tspan><tspan data-l="pt">1.059</tspan></text><path class="ln" d="M304 148 C 430 148, 470 256.0, 560 256.0" stroke-width="3.96" pathLength="1"/></g>
+<g class="v" style="--i:6"><text class="vn" x="232" y="176.5" text-anchor="end">IEEE Comm. Surveys &amp; Tutorials</text><text class="vc" x="292" y="176.5" text-anchor="end"><tspan data-l="en">842</tspan><tspan data-l="pt">842</tspan></text><path class="ln" d="M304 172 C 430 172, 470 256.0, 560 256.0" stroke-width="3.62" stroke-dasharray="5 4"/></g>
+<g class="v" style="--i:7"><text class="vn" x="232" y="200.5" text-anchor="end">ACM ASIA CCS</text><text class="vc" x="292" y="200.5" text-anchor="end"><tspan data-l="en">837</tspan><tspan data-l="pt">837</tspan></text><path class="ln" d="M304 196 C 430 196, 470 256.0, 560 256.0" stroke-width="3.61" pathLength="1"/></g>
+<g class="v" style="--i:8"><text class="vn" x="232" y="224.5" text-anchor="end">ESORICS</text><text class="vc" x="292" y="224.5" text-anchor="end"><tspan data-l="en">599</tspan><tspan data-l="pt">599</tspan></text><path class="ln" d="M304 220 C 430 220, 470 256.0, 560 256.0" stroke-width="3.18" pathLength="1"/></g>
+<g class="v" style="--i:9"><text class="vn" x="232" y="248.5" text-anchor="end">ACSAC</text><text class="vc" x="292" y="248.5" text-anchor="end"><tspan data-l="en">509</tspan><tspan data-l="pt">509</tspan></text><path class="ln" d="M304 244 C 430 244, 470 256.0, 560 256.0" stroke-width="2.99" pathLength="1"/></g>
+<g class="v" style="--i:10"><text class="vn" x="232" y="272.5" text-anchor="end">IEEE EURO S&amp;P</text><text class="vc" x="292" y="272.5" text-anchor="end"><tspan data-l="en">421</tspan><tspan data-l="pt">421</tspan></text><path class="ln" d="M304 268 C 430 268, 470 256.0, 560 256.0" stroke-width="2.79" pathLength="1"/></g>
+<g class="v" style="--i:11"><text class="vn" x="232" y="296.5" text-anchor="end">IEEE CNS</text><text class="vc" x="292" y="296.5" text-anchor="end"><tspan data-l="en">381</tspan><tspan data-l="pt">381</tspan></text><path class="ln" d="M304 292 C 430 292, 470 256.0, 560 256.0" stroke-width="2.70" pathLength="1"/></g>
+<g class="v" style="--i:12"><text class="vn" x="232" y="320.5" text-anchor="end">ACM CODASPY</text><text class="vc" x="292" y="320.5" text-anchor="end"><tspan data-l="en">316</tspan><tspan data-l="pt">316</tspan></text><path class="ln" d="M304 316 C 430 316, 470 256.0, 560 256.0" stroke-width="2.53" pathLength="1"/></g>
+<g class="v" style="--i:13"><text class="vn" x="232" y="344.5" text-anchor="end">ACM WiSec</text><text class="vc" x="292" y="344.5" text-anchor="end"><tspan data-l="en">315</tspan><tspan data-l="pt">315</tspan></text><path class="ln" d="M304 340 C 430 340, 470 256.0, 560 256.0" stroke-width="2.52" pathLength="1"/></g>
+<g class="v" style="--i:14"><text class="vn" x="232" y="368.5" text-anchor="end">RAID</text><text class="vc" x="292" y="368.5" text-anchor="end"><tspan data-l="en">290</tspan><tspan data-l="pt">290</tspan></text><path class="ln" d="M304 364 C 430 364, 470 256.0, 560 256.0" stroke-width="2.45" pathLength="1"/></g>
+<g class="v" style="--i:15"><text class="vn" x="232" y="392.5" text-anchor="end">ACM SACMAT</text><text class="vc" x="292" y="392.5" text-anchor="end"><tspan data-l="en">204</tspan><tspan data-l="pt">204</tspan></text><path class="ln" d="M304 388 C 430 388, 470 256.0, 560 256.0" stroke-width="2.19" pathLength="1"/></g>
+<g class="v" style="--i:16"><text class="vn" x="232" y="416.5" text-anchor="end">IEEE SaTML</text><text class="vc" x="292" y="416.5" text-anchor="end"><tspan data-l="en">127</tspan><tspan data-l="pt">127</tspan></text><path class="ln" d="M304 412 C 430 412, 470 256.0, 560 256.0" stroke-width="1.89" pathLength="1"/></g>
+<g class="v" style="--i:17"><text class="vn" x="232" y="440.5" text-anchor="end">USENIX WOOT</text><text class="vc" x="292" y="440.5" text-anchor="end"><tspan data-l="en">93</tspan><tspan data-l="pt">93</tspan></text><path class="ln" d="M304 436 C 430 436, 470 256.0, 560 256.0" stroke-width="1.74" pathLength="1"/></g>
+<g class="v" style="--i:18"><text class="vn" x="232" y="464.5" text-anchor="end">ACM AISec</text><text class="vc" x="292" y="464.5" text-anchor="end"><tspan data-l="en">77</tspan><tspan data-l="pt">77</tspan></text><path class="ln" d="M304 460 C 430 460, 470 256.0, 560 256.0" stroke-width="1.65" pathLength="1"/></g>
+<g class="v" style="--i:19"><text class="vn" x="232" y="488.5" text-anchor="end">FnT Privacy and Security</text><text class="vc" x="292" y="488.5" text-anchor="end"><tspan data-l="en">18</tspan><tspan data-l="pt">18</tspan></text><path class="ln" d="M304 484 C 430 484, 470 256.0, 560 256.0" stroke-width="1.21" stroke-dasharray="5 4"/></g>
+<circle class="halo" cx="560" cy="256.0" r="17"/>
+<circle class="pt" cx="560" cy="256.0" r="8.5"/>
+<g class="lbl" transform="translate(594 218.0)"><text class="l1" y="0">security-20-v6</text><text class="l2" y="26"><tspan data-l="en">15,286 records</tspan><tspan data-l="pt">15.286 registros</tspan></text><text class="l3" y="48"><tspan data-l="en">20 venues · 2019–2026</tspan><tspan data-l="pt">20 veículos · 2019–2026</tspan></text><text class="l4" y="74">sha256 bce4d316…3b95d5</text></g>
+</svg>
+        <ol class="vlist"><li><span>USENIX Security</span><span class="n"><span data-l="en">2,054</span><span data-l="pt">2.054</span></span></li><li><span>ACM CCS</span><span class="n"><span data-l="en">1,972</span><span data-l="pt">1.972</span></span></li><li><span>TrustCom</span><span class="n"><span data-l="en">1,915</span><span data-l="pt">1.915</span></span></li><li><span>ACM Computing Surveys <small class="tag"><span data-l="en">survey</span><span data-l="pt">surveys</span></small></span><span class="n"><span data-l="en">1,840</span><span data-l="pt">1.840</span></span></li><li><span>IEEE S&amp;P</span><span class="n"><span data-l="en">1,417</span><span data-l="pt">1.417</span></span></li><li><span>NDSS</span><span class="n"><span data-l="en">1,059</span><span data-l="pt">1.059</span></span></li><li><span>IEEE Communications Surveys &amp; Tutorials <small class="tag"><span data-l="en">survey</span><span data-l="pt">surveys</span></small></span><span class="n"><span data-l="en">842</span><span data-l="pt">842</span></span></li><li><span>ACM ASIA CCS</span><span class="n"><span data-l="en">837</span><span data-l="pt">837</span></span></li><li><span>ESORICS</span><span class="n"><span data-l="en">599</span><span data-l="pt">599</span></span></li><li><span>ACSAC</span><span class="n"><span data-l="en">509</span><span data-l="pt">509</span></span></li><li><span>IEEE EURO S&amp;P</span><span class="n"><span data-l="en">421</span><span data-l="pt">421</span></span></li><li><span>IEEE CNS</span><span class="n"><span data-l="en">381</span><span data-l="pt">381</span></span></li><li><span>ACM CODASPY</span><span class="n"><span data-l="en">316</span><span data-l="pt">316</span></span></li><li><span>ACM WiSec</span><span class="n"><span data-l="en">315</span><span data-l="pt">315</span></span></li><li><span>RAID</span><span class="n"><span data-l="en">290</span><span data-l="pt">290</span></span></li><li><span>ACM SACMAT</span><span class="n"><span data-l="en">204</span><span data-l="pt">204</span></span></li><li><span>IEEE SaTML</span><span class="n"><span data-l="en">127</span><span data-l="pt">127</span></span></li><li><span>USENIX WOOT</span><span class="n"><span data-l="en">93</span><span data-l="pt">93</span></span></li><li><span>ACM AISec</span><span class="n"><span data-l="en">77</span><span data-l="pt">77</span></span></li><li><span>Foundations and Trends in Privacy and Security <small class="tag"><span data-l="en">survey</span><span data-l="pt">surveys</span></small></span><span class="n"><span data-l="en">18</span><span data-l="pt">18</span></span></li></ol>
+        <figcaption data-l="en"><b>Figure 1.</b> The current release. 20 declared venues converge on one snapshot. <span class="only-wide">Line weight follows the number of records per venue; the 3 dashed lines are survey venues.</span><span class="only-narrow">Survey venues are tagged.</span> Every value on this page about the current release is read from <code>data/profiles/security-20-v6/manifest.json</code> when the page is built.</figcaption>
+        <figcaption data-l="pt"><b>Figura 1.</b> A versão atual. 20 veículos declarados convergem em um único snapshot. <span class="only-wide">A espessura da linha acompanha o número de registros por veículo; as 3 linhas tracejadas são periódicos de surveys.</span><span class="only-narrow">Os periódicos de surveys estão marcados.</span> Todo valor desta página sobre a versão atual é lido de <code>data/profiles/security-20-v6/manifest.json</code> quando a página é gerada.</figcaption>
+      </figure>
+
       <div class="pillars">
         <article>
           <span class="k">scope</span>
@@ -741,49 +1200,9 @@ footer h2 { font-size: .74rem; letter-spacing: .09em; text-transform: uppercase;
   </div>
 </section>
 
-<section class="sec" id="tool" aria-labelledby="tool-h">
-  <div class="wrap">
-    <p class="sec-label"><span class="no">03</span><span data-l="en">Tool</span><span data-l="pt">Ferramenta</span></p>
-    <div>
-      <h2 id="tool-h"><span data-l="en">A literature workbench on a fixed population.</span><span data-l="pt">Uma bancada de literatura sobre uma população fixa.</span></h2>
-      <p class="sec-intro" data-l="en">A local web interface, in English or Portuguese, and a command-line tool over the same snapshot. Every aggregate links back to the records behind it.</p>
-      <p class="sec-intro" data-l="pt">Uma interface web local, em português ou inglês, e uma ferramenta de linha de comando sobre o mesmo snapshot. Todo agregado leva de volta aos registros que o sustentam.</p>
-      <div class="shots">
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/search-top4-llm.png" width="1280" height="720" loading="lazy" alt="Search page with ranked results for LLM in the Security top-4 scope"><img data-l="pt" src="assets/screens/pt-BR/search-top4-llm.png" width="1280" height="720" loading="lazy" alt="Página de busca com resultados ranqueados para LLM no escopo Top-4 de segurança"></div>
-          <figcaption data-l="en"><b>Ranked search</b>BM25 over titles and abstracts, with an explicit Security top-4 scope: ACM CCS, IEEE S&amp;P, USENIX Security and NDSS.</figcaption>
-          <figcaption data-l="pt"><b>Busca ranqueada</b>BM25 sobre títulos e resumos, com escopo explícito Top-4 de segurança: ACM CCS, IEEE S&amp;P, USENIX Security e NDSS.</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/insights-llm-top4.png" width="828" height="326" loading="lazy" alt="Two charts: papers per year and share of the year's corpus for LLM in the Security top-4"><img data-l="pt" src="assets/screens/pt-BR/insights-llm-top4.png" width="828" height="326" loading="lazy" alt="Dois gráficos: artigos por ano e participação no corpus do ano para LLM no Top-4 de segurança"></div>
-          <figcaption data-l="en"><b>Topic trends</b>How often a topic appears per year, in absolute counts and as a share of that year's corpus.</figcaption>
-          <figcaption data-l="pt"><b>Tendências de tema</b>Com que frequência um tema aparece por ano, em contagem absoluta e como fração do corpus daquele ano.</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/researcher-radar-llm-top4.png" width="828" height="440" loading="lazy" alt="Researcher Radar with author trajectories for a topic"><img data-l="pt" src="assets/screens/pt-BR/researcher-radar-llm-top4.png" width="828" height="440" loading="lazy" alt="Radar de pesquisadores com a trajetória de um autor para um tema"></div>
-          <figcaption data-l="en"><b>Researcher Radar</b>Exact-identity trajectories and direct coauthorship for a topic. Corpus observations, not measures of quality or impact.</figcaption>
-          <figcaption data-l="pt"><b>Radar de pesquisadores</b>Trajetórias por identidade exata e coautoria direta para um tema. Observações do corpus, não medidas de qualidade ou impacto.</figcaption>
-        </figure>
-        <figure>
-          <div class="frame"><img data-l="en" src="assets/screens/evidence.png" width="1280" height="720" loading="lazy" alt="Evidence page showing snapshot identity and the manual abstract audit"><img data-l="pt" src="assets/screens/pt-BR/evidence.png" width="1280" height="720" loading="lazy" alt="Página de evidências com a identidade do snapshot e a auditoria manual dos resumos"></div>
-          <figcaption data-l="en"><b>Evidence and claim boundaries</b>What the snapshot verifies, and what needs a separate protocol, such as the manual abstract audit.</figcaption>
-          <figcaption data-l="pt"><b>Evidências e limites das afirmações</b>O que o snapshot verifica e o que exige um protocolo separado, como a auditoria manual de resumos.</figcaption>
-        </figure>
-      </div>
-      <div class="cli">
-        <h3><span data-l="en">The same operations from the command line</span><span data-l="pt">As mesmas operações pela linha de comando</span></h3>
-        <div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>python -m src.cli --profile security-20-v6 search --rank &quot;LLM security&quot; \
-  --tier-scope &quot;Security top-4&quot; --limit 20
-python -m src.cli --profile security-20-v6 export --format bibtex --tech &quot;fuzzing&quot; \
-  --tier-scope &quot;Security top-4&quot; -o fuzzing-tier1.bib</code></pre></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="findings" aria-labelledby="findings-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">04</span><span data-l="en">Findings</span><span data-l="pt">Resultados</span></p>
+    <p class="sec-label"><span class="no">07</span><span data-l="en">Findings</span><span data-l="pt">Resultados</span></p>
     <div>
       <h2 id="findings-h"><span data-l="en">What a fixed denominator makes measurable.</span><span data-l="pt">O que um denominador fixo torna mensurável.</span></h2>
       <p class="sec-intro" data-l="en">Two measurements from Paper A, taken on its May 2026 snapshot of 9,925 records. They are reproduced by that paper's release, not recomputed on the current corpus.</p>
@@ -823,7 +1242,7 @@ python -m src.cli --profile security-20-v6 export --format bibtex --tech &quot;f
 
 <section class="sec" id="papers" aria-labelledby="papers-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">05</span><span data-l="en">Papers</span><span data-l="pt">Artigos</span></p>
+    <p class="sec-label"><span class="no">08</span><span data-l="en">Papers</span><span data-l="pt">Artigos</span></p>
     <div>
       <h2 id="papers-h"><span data-l="en">Published evidence does not move.</span><span data-l="pt">Evidência publicada não se move.</span></h2>
       <p class="sec-intro" data-l="en">The software evolves. Each paper stays bound to one repository, one release, one snapshot and one SHA-256, and its numbers are reproduced from that snapshot, never from whatever the current release ships.</p>
@@ -843,7 +1262,7 @@ python -m src.cli --profile security-20-v6 export --format bibtex --tech &quot;f
   <h3>TopVenues: A Reproducible Corpus and Tooling Substrate for Cybersecurity Literature Reviews</h3>
   <p class="venue">Anais do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026), <span data-l="en">pp.</span><span data-l="pt">p.</span> 1150–1165</p>
   <p class="links"><a class="arrow" href="https://sol.sbc.org.br/index.php/sbseg/article/view/44350"><span data-l="en">Read on SOL</span><span data-l="pt">Ler no SOL</span></a> <a class="arrow" href="https://arxiv.org/abs/2606.18320">arXiv:2606.18320</a>
-     <span class="doi">DOI <code>10.5753/sbseg.2026.29056</code></span></p>
+     <a class="doi" href="https://doi.org/10.5753/sbseg.2026.29056">DOI <code>10.5753/sbseg.2026.29056</code></a></p>
   <dl class="facts"><dt><span data-l="en">Repository</span><span data-l="pt">Repositório</span></dt><dd><a href="https://github.com/sidneibarbieri/topVenues"><code>sidneibarbieri/topVenues</code></a></dd><dt><span data-l="en">Release</span><span data-l="pt">Versão</span></dt><dd><a href="https://github.com/sidneibarbieri/topVenues/releases/tag/sbseg2026-camera-ready"><code>sbseg2026-camera-ready</code></a></dd><dt><span data-l="en">Snapshot</span><span data-l="pt">Snapshot</span></dt><dd><span data-l="en">May 2026 · 9,925 records · 11 venues</span><span data-l="pt">maio de 2026 · 9.925 registros · 11 veículos</span></dd><dt>SHA-256</dt><dd><code class="hash">0f4dbaa97d0cf39abd2340adb3280643df090b5de9cd1a29bff39a0b53ef64cd</code></dd><dt><span data-l="en">Tests</span><span data-l="pt">Testes</span></dt><dd><span data-l="en">252 tests</span><span data-l="pt">252 testes</span></dd></dl>
   <div class="commands"><div class="code"><div class="code-bar"><span class="code-label"><span data-l="en">Reproduce</span><span data-l="pt">Reproduzir</span></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>git clone https://github.com/sidneibarbieri/topVenues
 cd topVenues
@@ -856,7 +1275,7 @@ bash reproduce.sh</code></pre></div></div>
   <h3>TopVenues: An Executable Corpus and Research Tool for Cybersecurity Literature Reviews</h3>
   <p class="venue">Anais Estendidos do XXVI Simpósio Brasileiro de Cibersegurança (SBSeg 2026), <span data-l="en">pp.</span><span data-l="pt">p.</span> 234–241</p>
   <p class="links"><a class="arrow" href="https://sol.sbc.org.br/index.php/sbseg_estendido/article/view/44470"><span data-l="en">Read on SOL</span><span data-l="pt">Ler no SOL</span></a>
-     <span class="doi">DOI <code>10.5753/sbseg_estendido.2026.33733</code></span></p>
+     <a class="doi" href="https://doi.org/10.5753/sbseg_estendido.2026.33733">DOI <code>10.5753/sbseg_estendido.2026.33733</code></a></p>
   <dl class="facts"><dt><span data-l="en">Repository</span><span data-l="pt">Repositório</span></dt><dd><a href="https://github.com/sidneibarbieri/topvenues-tool"><code>sidneibarbieri/topvenues-tool</code></a> <span class="muted">(<span data-l="en">printed in the paper; archived, read-only</span><span data-l="pt">impresso no artigo; arquivado, somente leitura</span>)</span></dd><dt><span data-l="en">Release</span><span data-l="pt">Versão</span></dt><dd><a href="https://github.com/sidneibarbieri/topvenues-tool/releases/tag/sbseg2026-sf-submission-r1"><code>sbseg2026-sf-submission-r1</code></a></dd><dt><span data-l="en">Profile</span><span data-l="pt">Perfil</span></dt><dd><code>security-20</code></dd><dt><span data-l="en">Snapshot</span><span data-l="pt">Snapshot</span></dt><dd><span data-l="en">20,305 records · 20 venues · 2017–2026</span><span data-l="pt">20.305 registros · 20 veículos · 2017–2026</span></dd><dt>SHA-256</dt><dd><code class="hash">5a35bd6e3ec6845a0fde4cc3d6aa05b1db04e511cb39e783eeaee2cea7493b08</code></dd></dl>
   <div class="commands"><div class="code"><div class="code-bar"><span class="code-label"><span data-l="en">Printed in the paper</span><span data-l="pt">Impresso no artigo</span></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>git clone https://github.com/sidneibarbieri/topvenues-tool
 cd topvenues-tool
@@ -886,9 +1305,9 @@ bash reproduce.sh --profile security-20</code></pre></div></div>
           <p data-l="pt">O TopVenues mora em <a href="https://github.com/sidneibarbieri/topVenues"><code>topVenues</code></a>: a ferramenta atual na branch principal e o Artigo A congelado na sua versão. Até a v1.10.0 a ferramenta foi desenvolvida em <code>topvenues-tool</code>, o endereço que o Artigo B imprime. Aquele repositório está arquivado e continua atendendo ao comando impresso. A integração contínua reproduz os dois artigos a cada mudança, então a qualidade só avança.</p>
         </div>
         <div>
-          <h3><span data-l="en">About the DOIs</span><span data-l="pt">Sobre os DOIs</span></h3>
-          <p data-l="en">SBC assigned both DOIs in the proceedings metadata, but they are not yet registered with Crossref, so <code>doi.org</code> does not resolve them. The SOL links are the working ones.</p>
-          <p data-l="pt">A SBC atribuiu os dois DOIs nos metadados dos anais, mas eles ainda não foram registrados no Crossref, então o <code>doi.org</code> não os resolve. Os links do SOL são os que funcionam.</p>
+          <h3>DOI</h3>
+          <p data-l="en">Both DOIs are registered with Crossref and resolve to the papers on SOL, the SBC Open Library. Cite them with the BibTeX under <a href="#cite">Cite</a>.</p>
+          <p data-l="pt">Os dois DOIs estão registrados no Crossref e levam aos artigos na SOL, a biblioteca digital da SBC. Cite-os com o BibTeX em <a href="#cite">Citar</a>.</p>
           <p data-l="en">The widest exploratory corpus is on <a href="https://huggingface.co/datasets/sidneibarbieri/topvenues-complete">Hugging Face</a>; it is not the denominator of any paper.</p>
           <p data-l="pt">O corpus exploratório mais amplo está no <a href="https://huggingface.co/datasets/sidneibarbieri/topvenues-complete">Hugging Face</a>; ele não é o denominador de nenhum artigo.</p>
         </div>
@@ -897,89 +1316,9 @@ bash reproduce.sh --profile security-20</code></pre></div></div>
   </div>
 </section>
 
-<section class="sec" id="start" aria-labelledby="start-h">
-  <div class="wrap">
-    <p class="sec-label"><span class="no">06</span><span data-l="en">Start</span><span data-l="pt">Começar</span></p>
-    <div>
-      <h2 id="start-h"><span data-l="en">One command, then a local interface.</span><span data-l="pt">Um comando, depois uma interface local.</span></h2>
-      <p data-l="en">Install the current code under the <a href="https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE">personal and scientific use license</a>. To reproduce a paper, use its <a href="https://github.com/sidneibarbieri/topVenues/blob/main/docs/PAPERS.md">frozen artifact</a>.</p>
-      <p data-l="pt">Instale o código atual sob a <a href="https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE">licença de uso pessoal e científico</a>. Para reproduzir um artigo, use o <a href="https://github.com/sidneibarbieri/topVenues/blob/main/docs/PAPERS.md">artefato congelado</a>.</p>
-      <div class="start">
-        <div class="tabs">
-          <div role="tablist" aria-label="Operating system">
-            <button role="tab" type="button" id="tab-unix" aria-controls="pane-unix" aria-selected="true">macOS · Linux</button>
-            <button role="tab" type="button" id="tab-win" aria-controls="pane-win" aria-selected="false" tabindex="-1">Windows</button>
-          </div>
-          <div role="tabpanel" id="pane-unix" aria-labelledby="tab-unix">
-            <p class="req" data-l="en">Python 3.11–3.14, Git and Bash. No API key, GPU or institutional access.</p>
-            <p class="req" data-l="pt">Python 3.11–3.14, Git e Bash. Sem chave de API, GPU ou acesso institucional.</p>
-            <div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>git clone --depth 1 --branch v1.16.6 https://github.com/sidneibarbieri/topVenues.git
-cd topVenues
-bash reproduce.sh --profile security-20-v6</code></pre></div>
-            <h3><span data-l="en">Then open the interface</span><span data-l="pt">Depois, abra a interface</span></h3>
-            <div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>source .venv/bin/activate
-python -m streamlit run web/app.py</code></pre></div>
-          </div>
-          <div role="tabpanel" id="pane-win" aria-labelledby="tab-win" hidden>
-            <p class="req" data-l="en">Python 3.11–3.14 with the <code>py</code> launcher, Git and PowerShell.</p>
-            <p class="req" data-l="pt">Python 3.11–3.14 com o launcher <code>py</code>, Git e PowerShell.</p>
-            <div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>git clone --depth 1 --branch v1.16.6 https://github.com/sidneibarbieri/topVenues.git
-cd topVenues
-powershell -ExecutionPolicy Bypass -File .\reproduce.ps1 -Profile security-20-v6</code></pre></div>
-            <h3><span data-l="en">Then open the interface</span><span data-l="pt">Depois, abra a interface</span></h3>
-            <div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>.\.venv\Scripts\Activate.ps1
-python -m streamlit run web/app.py</code></pre></div>
-          </div>
-        </div>
-        <div class="data">
-          <h3><span data-l="en">Only the data</span><span data-l="pt">Só os dados</span></h3>
-          <p data-l="en">The same snapshot as a Parquet export on Hugging Face, with the same SHA-256 recorded on its card.</p>
-          <p data-l="pt">O mesmo snapshot como exportação Parquet no Hugging Face, com o mesmo SHA-256 registrado no cartão.</p>
-          <div class="code"><div class="code-bar"><span class="code-label"></span><button class="copy" type="button" data-copy><span data-l="en">Copy</span><span data-l="pt">Copiar</span></button></div><pre><code>from datasets import load_dataset
-
-corpus = load_dataset(&quot;sidneibarbieri/topvenues&quot;, split=&quot;train&quot;)
-security = corpus.filter(lambda paper: paper[&quot;area&quot;] == &quot;security&quot;)</code></pre></div>
-          <h3 style="margin-top:22px"><span data-l="en">With an AI assistant</span><span data-l="pt">Com um assistente de IA</span></h3>
-          <p data-l="en">Claude Code or Codex can drive the CLI and answer from the snapshot, citing with the exported BibTeX and stating every denominator. <a href="https://github.com/sidneibarbieri/topVenues/blob/main/docs/AI_ASSISTANTS.md">Guide and prompts</a>.</p>
-          <p data-l="pt">O Claude Code ou o Codex usam a CLI e respondem a partir do snapshot, citando com o BibTeX exportado e declarando cada denominador. <a href="https://github.com/sidneibarbieri/topVenues/blob/main/docs/AI_ASSISTANTS.md">Guia e prompts</a>.</p>
-          <p class="small muted" style="margin-top:14px" data-l="en">Metadata and BibTeX: DBLP, CC0. Abstracts remain under their publishers' terms.</p>
-          <p class="small muted" style="margin-top:14px" data-l="pt">Metadados e BibTeX: DBLP, CC0. Os resumos seguem os termos de suas editoras.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="demo" aria-labelledby="demo-h">
-  <div class="wrap">
-    <p class="sec-label"><span class="no">07</span><span data-l="en">Demo</span><span data-l="pt">Demo</span></p>
-    <div>
-      <h2 id="demo-h"><span data-l="en">The tool end to end, in two and a half minutes.</span><span data-l="pt">A ferramenta de ponta a ponta, em dois minutos e meio.</span></h2>
-      <p class="sec-intro" data-l="en">Follow one workflow: restore the snapshot, search within its scope, inspect the matches and export references. Narration in English, captions in English and Brazilian Portuguese. Recorded on v1.14.0 / <code>security-20-v5</code>; the current v6 corrects 49 WOOT venue labels, with the total record count unchanged.</p>
-      <p class="sec-intro" data-l="pt">Acompanhe um fluxo: restaurar o snapshot, buscar dentro do escopo, inspecionar os resultados e exportar referências. Narração em inglês, legendas em inglês e português do Brasil. Gravado na v1.14.0 / <code>security-20-v5</code>; o atual v6 corrige 49 rótulos de veículo do WOOT, sem alterar o total de registros.</p>
-      <nav class="demo-chapters" aria-label="Video chapters" data-label-en="Video chapters" data-label-pt="Capítulos do vídeo">
-        <button type="button" data-demo-time="50.875"><span data-l="en">0:51 · Restore and verify</span><span data-l="pt">0:51 · Restaurar e verificar</span></button>
-        <button type="button" data-demo-time="85.025"><span data-l="en">1:25 · Search and scope</span><span data-l="pt">1:25 · Busca e escopo</span></button>
-        <button type="button" data-demo-time="102.8"><span data-l="en">1:43 · CLI and BibTeX</span><span data-l="pt">1:43 · CLI e BibTeX</span></button>
-        <button type="button" data-demo-time="111.1"><span data-l="en">1:51 · Coverage gaps</span><span data-l="pt">1:51 · Lacunas de cobertura</span></button>
-        <button type="button" data-demo-time="121.475"><span data-l="en">2:01 · Measurements</span><span data-l="pt">2:01 · Medições</span></button>
-      </nav>
-      <div class="video">
-        <video id="demo-video" controls preload="none" playsinline crossorigin="anonymous" poster="assets/demo-poster.jpg" width="1280" height="720" tabindex="0">
-          <source src="https://huggingface.co/datasets/sidneibarbieri/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0.mp4" type="video/mp4">
-          <track kind="captions" src="https://huggingface.co/datasets/sidneibarbieri/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0.en.vtt" srclang="en" label="English" data-track="en">
-          <track kind="captions" src="https://huggingface.co/datasets/sidneibarbieri/topvenues/resolve/main/assets/demo/topvenues-demo-v1.14.0.pt-BR.vtt" srclang="pt-BR" label="Português (Brasil)" data-track="pt">
-        </video>
-      </div>
-      <p class="provenance" data-l="en">At 2:12, 16.5× is relative risk: flagged versus unflagged preprints. Conventional lift against all preprints is 2.5×. These are correlational measurements from Paper A's frozen cohort, not a prediction of research quality. <a href="#findings">See both baselines.</a></p>
-      <p class="provenance" data-l="pt">Aos 2:12, 16,5× é risco relativo: preprints sinalizados contra não sinalizados. O lift convencional contra todos os preprints é 2,5×. São medições correlacionais da coorte congelada do Artigo A, não uma previsão de qualidade da pesquisa. <a href="#findings">Veja as duas linhas de base.</a></p>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="cite" aria-labelledby="cite-h">
   <div class="wrap">
-    <p class="sec-label"><span class="no">08</span><span data-l="en">Cite</span><span data-l="pt">Citar</span></p>
+    <p class="sec-label"><span class="no">09</span><span data-l="en">Cite</span><span data-l="pt">Citar</span></p>
     <div>
       <h2 id="cite-h"><span data-l="en">Cite the tool paper, and name the release you used.</span><span data-l="pt">Cite o artigo da ferramenta e informe a versão que você usou.</span></h2>
       <p class="sec-intro" data-l="en">Used TopVenues to search, build a review corpus, export references or rank authors? Cite Paper B, the tools-track paper, and name the release and profile, such as <code>v1.16.6 · security-20-v6</code>, so a reader can reopen the same snapshot. Using or building on the corpus method or its measurements? Cite Paper A. When both apply, cite both.</p>
@@ -1045,7 +1384,7 @@ security = corpus.filter(lambda paper: paper[&quot;area&quot;] == &quot;security
       <p data-l="en"><a href="https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE">Current code license</a>. Earlier releases keep the terms they were published with. Inter typeface: SIL Open Font License.</p>
       <p data-l="pt"><a href="https://github.com/sidneibarbieri/topVenues/blob/main/LICENSE">Licença do código atual</a>. Versões anteriores mantêm os termos com que foram publicadas. Fonte Inter: SIL Open Font License.</p>
     </div>
-    <p class="stamp"><span data-l="en">Built from</span><span data-l="pt">Gerado a partir de</span> security-20-v6 · v1.16.6 · 9e8a5be · 2026-12-03</p>
+    <p class="stamp"><span data-l="en">Built from</span><span data-l="pt">Gerado a partir de</span> security-20-v6 · v1.16.6 · 2fc6c07 · 2026-12-08</p>
   </div>
 </footer>
 
@@ -1071,6 +1410,7 @@ security = corpus.filter(lambda paper: paper[&quot;area&quot;] == &quot;security
       element.setAttribute("aria-label", element.getAttribute("data-label-" + language));
     });
     document.querySelectorAll("video").forEach(syncCaptions);
+    document.dispatchEvent(new CustomEvent("tv-lang"));
   }
 
   // A track set to "showing" is fetched at once, so captions are chosen only
@@ -1177,6 +1517,472 @@ security = corpus.filter(lambda paper: paper[&quot;area&quot;] == &quot;security
       });
     });
     if (/Win/.test(navigator.platform || navigator.userAgent)) select(tabs[tabs.length - 1]);
+  });
+})();
+
+/* Try it: the in-browser search over the released snapshot.
+ *
+ * It mirrors the command line on purpose. A title or author query is SQLite
+ * LIKE '%query%' (a substring that ignores ASCII case only), rows keep the
+ * CLI's order, and a BibTeX download is the CLI's export for the same query,
+ * byte for byte. site/search_index.py writes the data; a test checks parity.
+ */
+(function () {
+  "use strict";
+  var form = document.querySelector("[data-try]");
+  if (!form) return;
+  var root = document.documentElement;
+  var out = document.querySelector("[data-try-out]");
+  var PAGE = 30;
+  var index = null, bibtex = null, loading = null, matches = [], shown = 0;
+
+  function lang() { return root.getAttribute("data-lang") === "pt" ? "pt" : "en"; }
+  function T(en, pt) { return lang() === "pt" ? pt : en; }
+  function number(value) { return value.toLocaleString(lang() === "pt" ? "pt-BR" : "en-US"); }
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function asciiLower(text) { return text.replace(/[A-Z]/g, function (c) { return c.toLowerCase(); }); }
+  function displayName(name) { return name.replace(/\s\d{4}$/, ""); }
+  function field(name) { return form.elements[name]; }
+
+  var Y0 = Number(form.getAttribute("data-y0")), Y1 = Number(form.getAttribute("data-y1"));
+  for (var year = Y0; year <= Y1; year++) {
+    field("from").appendChild(new Option(String(year), String(year)));
+    field("to").appendChild(new Option(String(year), String(year)));
+  }
+  field("from").value = String(Y0);
+  field("to").value = String(Y1);
+
+  function load() {
+    if (loading) return loading;
+    status(T("Loading the snapshot…", "Carregando o snapshot…"));
+    loading = fetch(form.getAttribute("data-records"))
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status + " " + response.statusText);
+        return response.json();
+      })
+      .then(function (data) {
+        index = data;
+        index.lower = data.rows.map(function (row) { return [asciiLower(row[0]), asciiLower(row[1])]; });
+        index.top4set = {};
+        data.top4.forEach(function (position) { index.top4set[position] = true; });
+        var venue = field("venue");
+        data.venues.forEach(function (name, position) { venue.appendChild(new Option(name, String(position))); });
+        return index;
+      })
+      .catch(function (error) {
+        loading = null;
+        status(T("Could not load the search data: ", "Não foi possível carregar os dados da busca: ") + error.message);
+        throw error;
+      });
+    return loading;
+  }
+
+  function status(text) {
+    var line = out.querySelector("[data-try-status]");
+    line.hidden = false;
+    line.textContent = text;
+  }
+
+  function query() {
+    return {
+      q: field("q").value.trim(),
+      field: field("field").value,
+      scope: form.querySelector('input[name="scope"]:checked').value,
+      venue: field("venue").value,
+      from: Number(field("from").value),
+      to: Number(field("to").value),
+      award: field("award").checked
+    };
+  }
+
+  function isEmpty(q) {
+    return !q.q && !q.award && q.scope === "all" && q.from === Y0 && q.to === Y1;
+  }
+
+  function run() {
+    var q = query();
+    field("venue").hidden = q.scope !== "one";
+    remember(q);
+    if (isEmpty(q)) {
+      out.querySelector("[data-try-summary]").hidden = true;
+      status(T("Type a term or pick an example.", "Digite um termo ou escolha um exemplo."));
+      return;
+    }
+    load().then(function () { search(q); });
+  }
+
+  function search(q) {
+    var needle = asciiLower(q.q), column = q.field === "authors" ? 1 : 0;
+    var low = Math.min(q.from, q.to), high = Math.max(q.from, q.to);
+    matches = [];
+    index.rows.forEach(function (row, position) {
+      if (needle && index.lower[position][column].indexOf(needle) === -1) return;
+      if (q.scope === "top4" && !index.top4set[row[2]]) return;
+      if (q.scope === "one" && String(row[2]) !== q.venue) return;
+      if (row[3] < low || row[3] > high) return;
+      if (q.award && !row[6]) return;
+      matches.push(position);
+    });
+    render(q);
+  }
+
+  function render(q) {
+    out.querySelector("[data-try-status]").hidden = true;
+    out.querySelector("[data-try-summary]").hidden = false;
+    var count = out.querySelector("[data-try-count]");
+    count.textContent = "";
+    count.appendChild(el("strong", "", number(matches.length)));
+    count.appendChild(document.createTextNode(
+      T(" of ", " de ") + number(index.records) + T(" records · ", " registros · ") + index.profile
+    ));
+    renderYears();
+    renderVenues();
+    renderCommand(q);
+    var list = out.querySelector("[data-try-list]");
+    list.textContent = "";
+    shown = 0;
+    more();
+  }
+
+  function renderYears() {
+    var counts = {}, peak = 1;
+    for (var y = Y0; y <= Y1; y++) counts[y] = 0;
+    matches.forEach(function (position) { counts[index.rows[position][3]] += 1; });
+    Object.keys(counts).forEach(function (y) { peak = Math.max(peak, counts[y]); });
+    var box = out.querySelector("[data-try-years]");
+    box.textContent = "";
+    var bars = el("div", "bars");
+    Object.keys(counts).forEach(function (y) {
+      var bar = el("div", "bar");
+      bar.title = y + ": " + number(counts[y]);
+      var fill = el("span", "fill");
+      fill.style.height = (100 * counts[y] / peak).toFixed(1) + "%";
+      bar.appendChild(el("span", "v", counts[y] ? number(counts[y]) : ""));
+      bar.appendChild(fill);
+      bar.appendChild(el("span", "y", "’" + String(y).slice(2)));
+      bars.appendChild(bar);
+    });
+    box.appendChild(bars);
+  }
+
+  function tally(positions, keys) {
+    var counts = {};
+    positions.forEach(function (position) {
+      keys(index.rows[position]).forEach(function (key) { counts[key] = (counts[key] || 0) + 1; });
+    });
+    return Object.keys(counts).map(function (key) { return [key, counts[key]]; })
+      .sort(function (a, b) { return b[1] - a[1] || (a[0] < b[0] ? -1 : 1); });
+  }
+
+  function renderVenues() {
+    var box = out.querySelector("[data-try-venues]");
+    box.textContent = "";
+    var venues = tally(matches, function (row) { return [index.venues[row[2]]]; }).slice(0, 6);
+    var peak = venues.length ? venues[0][1] : 1;
+    venues.forEach(function (entry) {
+      var item = el("li");
+      item.appendChild(el("span", "name", entry[0]));
+      var meter = el("span", "meter");
+      var fill = el("span", "fill");
+      fill.style.width = (100 * entry[1] / peak).toFixed(1) + "%";
+      meter.appendChild(fill);
+      item.appendChild(meter);
+      item.appendChild(el("span", "n", number(entry[1])));
+      box.appendChild(item);
+    });
+    var authors = tally(matches, function (row) {
+      return row[1] ? row[1].split(", ") : [];
+    }).slice(0, 8);
+    if (authors.length && authors[0][1] > 1) {
+      var heading = el("li", "authors-h", T("Most frequent authors in these results", "Autores mais frequentes nestes resultados"));
+      box.appendChild(heading);
+      var names = el("li", "authors");
+      names.textContent = authors.map(function (entry) {
+        return displayName(entry[0]) + " (" + entry[1] + ")";
+      }).join(" · ");
+      box.appendChild(names);
+    }
+  }
+
+  function quote(text) { return '"' + text.replace(/(["\\$`])/g, "\\$1") + '"'; }
+
+  function renderCommand(q) {
+    var base = "python -m src.cli --profile " + index.profile + " ";
+    var parts = [];
+    if (q.q) parts.push((q.field === "authors" ? "-A " : "-t ") + quote(q.q));
+    if (q.scope === "top4") parts.push('--tier-scope "Security top-4"');
+    if (q.scope === "one") parts.push("-e " + quote(index.venues[Number(q.venue)]));
+    var single = q.from === q.to;
+    var fullRange = Math.min(q.from, q.to) === Y0 && Math.max(q.from, q.to) === Y1;
+    if (single) parts.push("-y " + q.from);
+    var command = q.award
+      ? base + "search --award " + parts.join(" ") + " --limit " + Math.max(matches.length, 1)
+      : base + "export --format bibtex " + parts.join(" ") + " -o results.bib";
+    out.querySelector("[data-try-command]").textContent = command;
+    var notes = [];
+    if (!single && !fullRange) notes.push(T(
+      "The command line filters one year at a time (-y); without it, the export covers every year.",
+      "A linha de comando filtra um ano por vez (-y); sem ele, a exportação cobre todos os anos."));
+    if (q.award) notes.push(T(
+      "export has no award filter; search --award lists the same papers.",
+      "o export não tem filtro de prêmio; o search --award lista os mesmos artigos."));
+    notes.push(T(
+      "In the tool, -T searches titles and abstracts and usually finds more.",
+      "Na ferramenta, -T busca em títulos e resumos e costuma achar mais."));
+    out.querySelector("[data-try-cli-note]").textContent = notes.join(" ");
+  }
+
+  function highlight(target, text, needle) {
+    if (!needle) { target.textContent = text; return; }
+    var lower = asciiLower(text), at = 0, hit;
+    while ((hit = lower.indexOf(needle, at)) !== -1) {
+      target.appendChild(document.createTextNode(text.slice(at, hit)));
+      target.appendChild(el("mark", "", text.slice(hit, hit + needle.length)));
+      at = hit + needle.length;
+    }
+    target.appendChild(document.createTextNode(text.slice(at)));
+  }
+
+  function link(row) {
+    if (!row[4]) return "https://dblp.org/rec/" + row[5];
+    return row[4].indexOf("http") === 0 ? row[4] : "https://doi.org/" + row[4];
+  }
+
+  function more() {
+    var q = query(), needle = asciiLower(q.q);
+    var list = out.querySelector("[data-try-list]");
+    matches.slice(shown, shown + PAGE).forEach(function (position) {
+      var row = index.rows[position];
+      var item = el("li");
+      var title = el("a", "t");
+      title.href = link(row);
+      title.rel = "noopener";
+      highlight(title, row[0].replace(/\.$/, ""), q.field === "title" ? needle : "");
+      item.appendChild(title);
+      var names = row[1] ? row[1].split(", ").map(displayName) : [];
+      var authors = el("p", "a");
+      highlight(authors, names.slice(0, 6).join(", ") + (names.length > 6 ? " et al." : ""), q.field === "authors" ? needle : "");
+      item.appendChild(authors);
+      var meta = el("p", "m");
+      meta.appendChild(document.createTextNode(index.venues[row[2]] + " · " + row[3]));
+      if (row[6]) meta.appendChild(el("span", "award", row[6]));
+      var dblp = el("a", "", "DBLP");
+      dblp.href = "https://dblp.org/rec/" + row[5];
+      dblp.rel = "noopener";
+      meta.appendChild(document.createTextNode(" · "));
+      meta.appendChild(dblp);
+      item.appendChild(meta);
+      list.appendChild(item);
+    });
+    shown = Math.min(shown + PAGE, matches.length);
+    var button = out.querySelector("[data-try-more]");
+    button.hidden = shown >= matches.length;
+    button.textContent = T("Show more", "Mostrar mais") + " (" + number(matches.length - shown) + ")";
+  }
+
+  function slug(q) {
+    return (q.q || (q.award ? "awards" : "selection")).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "selection";
+  }
+
+  function save(text, name, type) {
+    var blob = new Blob([text], { type: type });
+    var anchor = document.createElement("a");
+    anchor.href = URL.createObjectURL(blob);
+    anchor.download = name;
+    document.body.appendChild(anchor);
+    anchor.click();
+    setTimeout(function () { URL.revokeObjectURL(anchor.href); anchor.remove(); }, 0);
+  }
+
+  function downloadBibtex(button) {
+    var q = query();
+    var original = button.innerHTML;
+    button.disabled = true;
+    button.textContent = T("Preparing…", "Preparando…");
+    var ready = bibtex ? Promise.resolve(bibtex) : fetch(form.getAttribute("data-bibtex"))
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status + " " + response.statusText);
+        return response.json();
+      })
+      .then(function (data) { bibtex = data; return data; });
+    ready.then(function (entries) {
+      var text = matches.map(function (position) { return entries[position]; })
+        .filter(function (entry) { return entry; }).join("\n\n");
+      save(text, "topvenues-" + slug(q) + ".bib", "application/x-bibtex;charset=utf-8");
+    }).catch(function (error) {
+      status(T("Could not load BibTeX: ", "Não foi possível carregar o BibTeX: ") + error.message);
+    }).then(function () { button.disabled = false; button.innerHTML = original; });
+  }
+
+  function csvCell(value) {
+    var text = String(value === undefined || value === null ? "" : value);
+    return /[",\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  function downloadCsv() {
+    var header = ["title", "authors", "venue", "year", "link", "dblp_key", "award"];
+    var lines = [header.join(",")];
+    matches.forEach(function (position) {
+      var row = index.rows[position];
+      lines.push([row[0], row[1], index.venues[row[2]], row[3], link(row), row[5], row[6]].map(csvCell).join(","));
+    });
+    save(lines.join("\n") + "\n", "topvenues-" + slug(query()) + ".csv", "text/csv;charset=utf-8");
+  }
+
+  function methodSentence() {
+    var q = query(), sha = form.getAttribute("data-sha");
+    var today = new Date().toISOString().slice(0, 10);
+    var low = Math.min(q.from, q.to), high = Math.max(q.from, q.to);
+    var scopeEn = q.scope === "top4" ? ", published at the Security top-4 (ACM CCS, IEEE S&P, USENIX Security, NDSS)"
+      : q.scope === "one" ? ", published at " + index.venues[Number(q.venue)] : "";
+    var scopePt = q.scope === "top4" ? ", publicados no top-4 de segurança (ACM CCS, IEEE S&P, USENIX Security, NDSS)"
+      : q.scope === "one" ? ", publicados no " + index.venues[Number(q.venue)] : "";
+    var yearsEn = low === Y0 && high === Y1 ? "" : ", from " + low + " to " + high;
+    var yearsPt = low === Y0 && high === Y1 ? "" : ", de " + low + " a " + high;
+    var whatEn = q.q ? "whose " + (q.field === "authors" ? "author list" : "title") + " contains “" + q.q + "”" : "";
+    var whatPt = q.q ? "cujo " + (q.field === "authors" ? "campo de autores" : "título") + " contém “" + q.q + "”" : "";
+    if (lang() === "pt") {
+      return "Em " + today + ", consultamos o TopVenues v" + form.getAttribute("data-version") +
+        " (perfil " + index.profile + "; snapshot SHA-256 " + sha + "), que reúne " + number(index.records) +
+        " registros de " + index.venues.length + " veículos de " + Y0 + " a " + Y1 + ". Selecionamos os registros " +
+        (whatPt || "") + scopePt + yearsPt + (q.award ? ", com prêmio de artigo registrado" : "") +
+        ", o que resultou em " + number(matches.length) + " registros.";
+    }
+    return "On " + today + ", we queried TopVenues v" + form.getAttribute("data-version") +
+      " (profile " + index.profile + "; snapshot SHA-256 " + sha + "), which holds " + number(index.records) +
+      " records from " + index.venues.length + " venues, " + Y0 + " to " + Y1 + ". We selected the records " +
+      (whatEn || "") + scopeEn + yearsEn + (q.award ? ", with a recorded paper award" : "") +
+      ", which returned " + number(matches.length) + " records.";
+  }
+
+  function flash(button, text) {
+    var original = button.innerHTML;
+    button.textContent = text;
+    setTimeout(function () { button.innerHTML = original; }, 1600);
+  }
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+
+  function remember(q) {
+    if (!window.history || !history.replaceState) return;
+    var params = new URLSearchParams(location.search);
+    ["q", "in", "scope", "venue", "from", "to", "award"].forEach(function (key) { params.delete(key); });
+    if (!isEmpty(q)) {
+      if (q.q) params.set("q", q.q);
+      if (q.field !== "title") params.set("in", q.field);
+      if (q.scope !== "all") params.set("scope", q.scope);
+      if (q.scope === "one" && index) params.set("venue", index.venues[Number(q.venue)]);
+      if (q.from !== Y0) params.set("from", q.from);
+      if (q.to !== Y1) params.set("to", q.to);
+      if (q.award) params.set("award", "1");
+    }
+    var search = params.toString();
+    history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + location.hash);
+  }
+
+  function apply(example) {
+    field("q").value = example.q || "";
+    field("field").value = example.field === "authors" ? "authors" : "title";
+    form.querySelector('input[name="scope"][value="' + (example.scope || "all") + '"]').checked = true;
+    field("from").value = String(example.from || Y0);
+    field("to").value = String(example.to || Y1);
+    field("award").checked = !!example.award;
+    if (example.venue) {
+      load().then(function () {
+        var position = index.venues.indexOf(example.venue);
+        if (position >= 0) field("venue").value = String(position);
+        run();
+      });
+      return;
+    }
+    run();
+  }
+
+  function fromUrl() {
+    var params = new URLSearchParams(location.search);
+    if (!["q", "scope", "award", "from", "to", "venue"].some(function (key) { return params.has(key); })) return;
+    apply({
+      q: params.get("q") || "",
+      field: params.get("in") || "title",
+      scope: params.get("scope") || "all",
+      venue: params.get("venue"),
+      from: Number(params.get("from")) || Y0,
+      to: Number(params.get("to")) || Y1,
+      award: params.get("award") === "1"
+    });
+  }
+
+  function localize() {
+    var input = field("q");
+    input.placeholder = input.getAttribute("data-ph-" + lang());
+    Array.prototype.forEach.call(field("field").options, function (option) {
+      option.textContent = option.getAttribute("data-" + lang());
+    });
+    if (index && !out.querySelector("[data-try-summary]").hidden) render(query());
+  }
+
+  var timer = null;
+  form.addEventListener("input", function (event) {
+    clearTimeout(timer);
+    timer = setTimeout(run, event.target.name === "q" ? 220 : 0);
+  });
+  form.addEventListener("change", run);
+  field("q").addEventListener("focus", function () { load().catch(function () {}); }, { once: true });
+  document.querySelectorAll("[data-example]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      apply(JSON.parse(button.getAttribute("data-example")));
+      if (button.hasAttribute("data-go-try")) {
+        document.getElementById("try").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+  out.querySelector("[data-try-more]").addEventListener("click", more);
+  out.querySelector("[data-try-bib]").addEventListener("click", function (event) { downloadBibtex(event.currentTarget); });
+  out.querySelector("[data-try-csv]").addEventListener("click", downloadCsv);
+  out.querySelector("[data-try-method]").addEventListener("click", function (event) {
+    var button = event.currentTarget, sentence = methodSentence();
+    copy(sentence).then(function () { flash(button, T("Copied", "Copiado")); }, function () { window.prompt(T("Copy this sentence:", "Copie esta frase:"), sentence); });
+  });
+  document.addEventListener("tv-lang", localize);
+  localize();
+  fromUrl();
+})();
+
+/* Recipe clips: load and play only while visible; never autoplay for reduced motion. */
+(function () {
+  "use strict";
+  var clips = document.querySelectorAll("video.clip");
+  if (!clips.length) return;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function prime(video) {
+    if (!video.src) { video.src = video.getAttribute("data-src"); }
+  }
+  if (still || !("IntersectionObserver" in window)) {
+    clips.forEach(function (video) { video.controls = true; video.preload = "none"; video.addEventListener("play", function () { prime(video); }, { once: true }); prime(video); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      var video = entry.target;
+      if (entry.isIntersecting && video.offsetParent !== null) {
+        prime(video);
+        video.play().catch(function () { video.controls = true; });
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  clips.forEach(function (video) { observer.observe(video); });
+  document.addEventListener("tv-lang", function () {
+    clips.forEach(function (video) { observer.unobserve(video); observer.observe(video); });
   });
 })();
 
