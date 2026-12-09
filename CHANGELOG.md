@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The INPI registration application is stated with the license.** `LICENSE`
+  and both READMEs give the process number of the computer program registration
+  filed at INPI (BR 51 2026 012244-9, 7 December 2026). The license terms do not
+  change; the wording becomes "registration" once the certificate is published.
 - **`landscape`: where a field's attention goes, year by year.** Give a YAML
   taxonomy of topics (patterns over title and abstract) and get each topic's
   share of every year's papers, the concentration of attention (Herfindahl and

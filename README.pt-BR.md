@@ -172,7 +172,7 @@ topVenues/
 ├── src/                       biblioteca e interface de linha de comando
 ├── web/                       aplicação Streamlit
 ├── scripts/                   automação de verificação e de experimentos
-├── tests/                     461 testes automatizados
+├── tests/                     462 testes automatizados
 └── docs/                      guia do revisor, protocolo de auditoria, demonstração
 ```
 
@@ -570,7 +570,7 @@ python -m pytest -q
 ```
 
 - **Tempo esperado:** ~10 s
-- **Resultado esperado:** `461 passed`, sem acesso à rede.
+- **Resultado esperado:** `462 passed`, sem acesso à rede.
 - **Contagem de testes:** o número cresce a cada versão; o
   [histórico de versões](#histórico-de-versões) registra a evolução. O valor
   corrente é verificado automaticamente contra este README.
@@ -680,6 +680,10 @@ científica sem finalidade comercial, conforme a [licença](LICENSE).
 O uso comercial sob esses termos exige licença separada por escrito e
 pagamento prévio. As versões já distribuídas, incluindo as tags de
 reprodução científica, mantêm os termos com que foram publicadas.
+
+O TopVenues é objeto de pedido de registro de programa de computador no
+Instituto Nacional da Propriedade Industrial (INPI), processo
+BR 51 2026 012244-9, protocolado em 7 de dezembro de 2026.
 
 Os metadados bibliográficos e as entradas BibTeX provêm do DBLP e seguem os
 termos **CC0** do DBLP. O texto original dos resumos permanece sob os direitos de

@@ -52,3 +52,11 @@ def test_the_copyright_line_names_the_software_author_alone():
 def test_the_dataset_card_names_the_software_author():
     card = (ROOT / "src" / "hf_export.py").read_text(encoding="utf-8")
     assert "The TopVenues software and this dataset export are by Sidnei Barbieri." in card
+
+
+INPI_PROCESS = "BR 51 2026 012244-9"
+
+
+def test_the_inpi_process_number_is_the_same_wherever_it_is_stated():
+    for name in ("LICENSE", "README.md", "README.pt-BR.md"):
+        assert INPI_PROCESS in (ROOT / name).read_text(encoding="utf-8"), name

@@ -415,6 +415,10 @@ terms requires a separate written license and payment before use.
 Previously released versions, including the tagged releases used for
 scientific reproduction, keep the terms they were released with.
 
+TopVenues is the subject of a computer program registration application at
+the Brazilian National Institute of Industrial Property (INPI), process
+BR 51 2026 012244-9, filed on 7 December 2026.
+
 DBLP bibliographic metadata and BibTeX follow DBLP's CC0 terms.
 Original abstract text remains subject to its
 source terms; the tool records provenance and does not claim ownership of
