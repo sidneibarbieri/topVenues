@@ -248,6 +248,48 @@ def awards(d: Director) -> None:
     d.end(3400)
 
 
+def surfaces(d: Director) -> None:
+    d.page.add_style_tag(
+        content="#tv-cap { width: max-content; text-align: center; bottom: 112px; }"
+    )
+    d.say(
+        Step(
+            "How much research focuses on edge appliances?",
+            "Quanto se pesquisa sobre dispositivos de perímetro?",
+        )
+    )
+    d.open_page("Research intelligence")
+    gap = d.page.get_by_text(d.label("Difference (pp)"), exact=True)
+    gap.wait_for()
+    d.scroll_to(gap)
+    d.say(
+        Step(
+            "Edge appliances: 6.0% of papers vs. 17.2% of KEV entries",
+            "Perímetro: 6,0% dos artigos e 17,2% dos registros do KEV",
+        )
+    )
+    d.end(3600)
+    d.page.evaluate("window.__tvCaption('', '')")
+    d.choose(select_box(d.page, d.label("Exploitation record")), "Project Zero")
+    d.say(
+        Step(
+            "Project Zero: 2.0%. Same papers, opposite gap.",
+            "Project Zero: 2,0%. Mesmos artigos, diferença invertida.",
+        )
+    )
+    d.end(3800)
+    d.page.evaluate("window.__tvCaption('', '')")
+    d.click(d.page.get_by_role("tab", name=d.label("Local reading list")))
+    d.say(
+        Step(
+            "Check local mentions separately. Open a paper in DBLP.",
+            "Confira as menções locais à parte. Abra o artigo no DBLP.",
+        )
+    )
+    d.scroll_to(d.page.locator('[data-testid="stDataFrame"]').last)
+    d.end(3200)
+
+
 def preprints(d: Director) -> None:
     d.say(Step("Open Early signal", "Abra o Sinal precoce"))
     d.open_page("Early signal")
@@ -277,6 +319,7 @@ SCENES: dict[str, Callable[[Director], None]] = {
     "people": people,
     "awards": awards,
     "preprints": preprints,
+    "surfaces": surfaces,
 }
 
 
@@ -302,7 +345,9 @@ def encode(raw: Path, start_seconds: float, target: Path) -> None:
             "-pix_fmt",
             "yuv420p",
             "-vf",
-            "scale=1280:720:flags=lanczos",
+            "crop=1280:630:0:0,pad=1280:720:0:45:white"
+            if target.name.startswith("surfaces.")
+            else "scale=1280:720:flags=lanczos",
             "-movflags",
             "+faststart",
             str(target),

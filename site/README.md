@@ -36,6 +36,10 @@ parity against the command line. Abstracts are never copied to the page.
 
 ## How to use: recipe clips
 
+To refresh just the research comparison, append `--only surfaces` to each
+recording command. Start the app with the default profile and verify that the
+clip switches from CISA KEV to Project Zero before showing local matches.
+
 Each task in "How to use" shows a short silent clip of the real interface,
 recorded by `scripts/record_recipe_clips.py` into `assets/clips/`. With the
 interface running, record both languages:

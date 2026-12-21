@@ -145,6 +145,10 @@ per-venue coverage, identity policy, and exact snapshot identity are in
 
 ## What you can do
 
+[Compare research with documented exploitation](docs/GUIDE.md#8-compare-research-with-documented-exploitation).
+Open **Research intelligence** to switch between CISA KEV and Project Zero,
+inspect local matches and export the comparison as JSON. No model keys required.
+
 <table>
   <tr>
     <td width="50%"><img alt="Ranked search for LLM in the Security top-4 scope" src="docs/assets/screenshots/search-top4-llm.png"></td>

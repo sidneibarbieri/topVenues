@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Research intelligence** compares published surface counts with two
+  exploitation records. The bilingual interface and the `surfaces` command
+  export those counts separately from local paper and preprint mentions.
+
 - **The INPI registration application is stated with the license.** `LICENSE`
   and both READMEs give the process number of the computer program registration
   filed at INPI (BR 51 2026 012244-9, 7 December 2026). The license terms do not

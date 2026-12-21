@@ -15,7 +15,7 @@ from src.reproduction_commands import SUPPORTED
 from src.tiers import tier_scope_options
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
-INTERFACE_MODULES = (WEB_DIR / "app.py", WEB_DIR / "i18n.py")
+INTERFACE_MODULES = (WEB_DIR / "app.py", WEB_DIR / "i18n.py", WEB_DIR / "surfaces.py")
 CATALOG = json.loads((WEB_DIR / "locales" / "pt.json").read_text(encoding="utf-8"))
 TRANSLATION_FUNCTIONS = {"t", "marked"}
 
@@ -160,7 +160,14 @@ def test_every_page_renders_in_portuguese():
     )
 
     problems = []
-    for page in ("Overview", "Search", "Insights", "Evidence", "Dataset lifecycle"):
+    for page in (
+        "Overview",
+        "Search",
+        "Insights",
+        "Research intelligence",
+        "Evidence",
+        "Dataset lifecycle",
+    ):
         app = AppTest.from_file("web/app.py", default_timeout=300)
         # The widgets' format_func runs outside the script in AppTest, where the
         # language is unknown, so pages are chosen through session state.

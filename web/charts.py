@@ -40,6 +40,30 @@ VALUE_LABEL_SIZE = 11
 CATEGORY_LABEL_LIMIT = 300
 
 
+def surface_gaps(rows: list[dict], palette: ChartPalette) -> alt.LayerChart:
+    """Keep a fixed zero line and scale when the selected source changes."""
+    base = alt.Chart(pd.DataFrame(rows)).encode(
+        y=alt.Y("surface:N", sort=None, title=None, axis=alt.Axis(labelLimit=170)),
+        x=alt.X("gap:Q", title=None, scale=alt.Scale(domain=[-30, 30]), axis=alt.Axis(tickCount=5)),
+    )
+    bars = base.mark_bar(size=BAR_THICKNESS).encode(
+        color=alt.condition(
+            "datum.gap < 0", alt.value(palette.primary), alt.value(palette.series[1])
+        )
+    )
+    negative = (
+        base.transform_filter("datum.gap < 0")
+        .mark_text(align="right", dx=-5, color=palette.ink)
+        .encode(text="label:N")
+    )
+    positive = (
+        base.transform_filter("datum.gap >= 0")
+        .mark_text(align="left", dx=5, color=palette.ink)
+        .encode(text="label:N")
+    )
+    return (bars + negative + positive).properties(height=232)
+
+
 def series_legend() -> alt.Legend:
     """Legend entries drawn as the line itself, so dash identifies a series too."""
     return alt.Legend(symbolType="stroke", symbolStrokeWidth=2.3, symbolSize=320)
