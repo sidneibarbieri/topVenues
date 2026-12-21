@@ -170,6 +170,31 @@ distribution (for example, what attackers exploit), how far attention sits from
 it. `--json-out` saves every number. A mention is not the paper's subject:
 read a sample of matches before reporting a share as the volume of work.
 
+## 8. Compare research with documented exploitation
+
+Open **Research intelligence** and keep **Edge appliances** and **Qwen** selected.
+Of the papers assigned to one of eight surfaces, 119/1,975 (6.0%) focus on edge
+appliances. The corresponding share in CISA's Known Exploited Vulnerabilities
+catalog is 270/1,571 (17.2%). Switch to **Project Zero**: 8/400 (2.0%).
+The gap (papers minus entries) changes from −11.2 to +4.0 percentage points.
+These records cover different populations. Neither measures incident frequency.
+
+```bash
+python -m src.cli --profile security-20-v6 surfaces --surface edge --model qwen --record p0 > surfaces.json
+```
+
+The JSON separates two questions:
+
+- `study` uses [Streetlight](https://arxiv.org/abs/2612.22662v1) (Tables 2 and 11,
+  6,098 papers, 2019–2026). Switch to Mistral to check sensitivity to the classifier.
+  Shares and Jensen–Shannon divergence use the published counts, with no inference
+  or connection to another repository. The gateway audit concerns edge appliances only.
+- `mentions` searches titles and abstracts in the active profile's security top four.
+  Check the matched field and open the DBLP record. A mention can be incidental.
+  Review missing abstracts and partial years before comparing years. Flagged preprints
+  come from a separate radar snapshot, if available. Year and field filters narrow
+  the on-screen list only. The JSON always includes all candidates for the surface.
+
 ## Only the data, or with an AI assistant
 
 The same snapshot is on

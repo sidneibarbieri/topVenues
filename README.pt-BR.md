@@ -96,6 +96,10 @@ no artigo continua funcionando nele sem alteração.
 
 ## A ferramenta em uso
 
+[Compare pesquisa e exploração documentada](docs/GUIA.md#8-comparar-pesquisa-e-exploração-documentada).
+Em **Inteligência de pesquisa**, alterne entre CISA KEV e Project Zero,
+confira as menções locais e exporte o comparativo em JSON. Não exige chaves de API.
+
 | | |
 | --- | --- |
 | ![Visão geral do corpus](docs/assets/screenshots/pt-BR/overview.png) | ![Busca com escopo no top-4](docs/assets/screenshots/pt-BR/search-top4-llm.png) |
@@ -172,7 +176,7 @@ topVenues/
 ├── src/                       biblioteca e interface de linha de comando
 ├── web/                       aplicação Streamlit
 ├── scripts/                   automação de verificação e de experimentos
-├── tests/                     462 testes automatizados
+├── tests/                     465 testes automatizados
 └── docs/                      guia do revisor, protocolo de auditoria, demonstração
 ```
 
@@ -570,7 +574,7 @@ python -m pytest -q
 ```
 
 - **Tempo esperado:** ~10 s
-- **Resultado esperado:** `462 passed`, sem acesso à rede.
+- **Resultado esperado:** `465 passed`, sem acesso à rede.
 - **Contagem de testes:** o número cresce a cada versão; o
   [histórico de versões](#histórico-de-versões) registra a evolução. O valor
   corrente é verificado automaticamente contra este README.

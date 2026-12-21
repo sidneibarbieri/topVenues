@@ -638,6 +638,7 @@ RECIPE_COMMANDS = {
     ),
     "{{CMD_AWARDS}}": cli('search --award -T "privacy"'),
     "{{CMD_PREPRINTS}}": "python -m src.cli radar --limit 20",
+    "{{CMD_SURFACES}}": cli("surfaces --surface edge --model qwen --record p0"),
 }
 
 
@@ -657,8 +658,13 @@ RECIPE_SCREENSHOTS = {
     "people": "researcher-radar-llm-top4.png",
     "awards": "search-top4-llm.png",
     "preprints": "overview.png",
+    "surfaces": "overview.png",
 }
 RECIPE_CAPTIONS = {
+    "surfaces": (
+        "Compare edge appliances across two records and inspect local mentions.",
+        "Compare o perímetro em duas fontes e confira as menções locais.",
+    ),
     "related": (
         "Search, scope to the top-4, open a paper, export BibTeX.",
         "Buscar, limitar ao top-4, abrir um artigo, exportar o BibTeX.",

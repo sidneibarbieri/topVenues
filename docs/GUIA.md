@@ -176,6 +176,32 @@ distância entre as duas. `--json-out` salva todos os números. Menção não é
 assunto do artigo: leia uma amostra antes de relatar uma fração como volume de
 trabalho.
 
+## 8. Comparar pesquisa e exploração documentada
+
+Abra **Inteligência de pesquisa** e mantenha **Dispositivos de perímetro** e
+**Qwen**. Entre os artigos classificados em uma das oito superfícies, 119 de
+1.975 (6,0%) estudam o perímetro. No catálogo de vulnerabilidades com exploração
+conhecida da CISA (KEV), são 270 de 1.571 (17,2%). Troque para **Project Zero**:
+8 de 400 (2,0%). A diferença (artigos menos registros) passa de −11,2 para +4,0
+pontos percentuais. As fontes cobrem populações distintas e não medem a frequência de incidentes.
+
+```bash
+python -m src.cli --profile security-20-v6 surfaces --surface edge --model qwen --record p0 > surfaces.json
+```
+
+O JSON separa duas perguntas:
+
+- `study` usa os dados do [Streetlight](https://arxiv.org/abs/2612.22662v1)
+  (tabelas 2 e 11, 6.098 artigos de 2019 a 2026). Troque para Mistral para ver
+  o efeito do classificador. As proporções e a divergência de Jensen–Shannon
+  usam contagens publicadas, sem executar modelos nem acessar outro repositório.
+  A auditoria dos gateways trata apenas do perímetro.
+- `mentions` busca termos nos títulos e resumos das quatro conferências de segurança
+  do recorte local. Confira o campo e abra o registro no DBLP. A menção pode ser
+  incidental. Observe os resumos ausentes e os anos parciais antes de comparar anos.
+  Os preprints sinalizados vêm de uma base separada do radar, quando disponível.
+  Os filtros de ano e campo afetam só a tela. O JSON inclui todos os candidatos da superfície.
+
 ## Só os dados, ou com um assistente de IA
 
 O mesmo snapshot está em Parquet no

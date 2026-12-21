@@ -27,6 +27,7 @@ from .landscape import load_taxonomy, topic_landscape
 from .models import DownloadStatus, SearchFilters
 from .profiles import PROFILE_IDS, PROJECT_ROOT, profile_config_path
 from .radar import ARXIV_ACKNOWLEDGMENT, load_radar, radar_path
+from .surface_report import MODELS, RECORDS, SURFACES, surface_report
 from .tiers import (
     ALL_TIERS_SCOPE,
     tier_for,
@@ -733,6 +734,19 @@ def trends(
     if trend["top_venues"]:
         venues = ", ".join(f"{event} ({count:,})" for event, count in trend["top_venues"])
         console.print(f"[bold]Main venues:[/bold] {venues}")
+
+
+@cli.command("surfaces")
+@click.option("--surface", type=click.Choice(SURFACES), default="edge", show_default=True)
+@click.option("--model", type=click.Choice(MODELS), default="qwen", show_default=True)
+@click.option("--record", type=click.Choice(RECORDS), default="kev", show_default=True)
+@click.pass_context
+def surfaces(ctx: click.Context, surface: str, model: str, record: str) -> None:
+    """Export fixed study counts and separate local top-4 mention candidates as JSON."""
+    root = ctx.obj["base_dir"]
+    collector = Collector(base_dir=root)
+    result = surface_report(collector, root, surface, model, record)
+    click.echo(json.dumps(result, ensure_ascii=False))
 
 
 @cli.command()

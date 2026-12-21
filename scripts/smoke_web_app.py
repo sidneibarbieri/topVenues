@@ -57,6 +57,7 @@ PAGE_CONTRACTS = (
     # its list without saying that preprints are not corpus records is broken in
     # the way that matters.
     PageContract("Early signal", "These are preprints, not corpus records"),
+    PageContract("Research intelligence", "documented exploitation, not incident rates"),
     PageContract("Evidence", "Manual abstract audit"),
     PageContract("Dataset lifecycle", "Run the data collection pipeline"),
 )

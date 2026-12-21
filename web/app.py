@@ -47,6 +47,7 @@ from web.i18n import (
     percent,
     t,
 )
+from web.surfaces import render_surfaces
 from web.theme import active_theme
 
 
@@ -2499,6 +2500,14 @@ def _radar_rows(flagged: list[dict]) -> list[dict]:
     return rows
 
 
+def page_surfaces() -> None:
+    _render_header(
+        t("Research intelligence"),
+        t("Compare research with exploitation records, then build a reading list."),
+    )
+    render_surfaces(_load_collector(), ARTIFACT_ROOT, THEME.chart)
+
+
 def page_radar() -> None:
     """Preprints the measured rule points at, so the reading happens early."""
     _render_header(
@@ -2611,6 +2620,7 @@ def main() -> None:
         SEARCH_PAGE: page_search,
         marked("Insights"): page_insights,
         marked("Early signal"): page_radar,
+        marked("Research intelligence"): page_surfaces,
         marked("Evidence"): page_evidence,
         marked("Dataset lifecycle"): page_pipeline,
     }
