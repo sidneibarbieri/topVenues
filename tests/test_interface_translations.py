@@ -15,7 +15,7 @@ from src.reproduction_commands import SUPPORTED
 from src.tiers import tier_scope_options
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
-INTERFACE_MODULES = (WEB_DIR / "app.py", WEB_DIR / "i18n.py", WEB_DIR / "surfaces.py")
+INTERFACE_MODULES = tuple(sorted(WEB_DIR.rglob("*.py")))
 CATALOG = json.loads((WEB_DIR / "locales" / "pt.json").read_text(encoding="utf-8"))
 TRANSLATION_FUNCTIONS = {"t", "marked"}
 
@@ -24,7 +24,7 @@ EXTERNAL_KEYS = {*tier_scope_options(), *(item.platform for item in SUPPORTED)}
 
 # Calls whose text arguments a reader sees, and which keyword arguments carry text.
 DISPLAY_CALLS = {
-    "_render_header", "HeadlineCard", "PageMovement",
+    "render_header", "HeadlineCard", "PageMovement",
     "markdown", "caption", "subheader", "write", "text", "info", "warning", "error", "success",
     "button", "download_button", "link_button", "form_submit_button",
     "text_input", "text_area", "number_input", "selectbox", "multiselect", "radio",
@@ -92,7 +92,7 @@ def _visible_words(node: ast.expr) -> bool:
 def _displayed_arguments(call: ast.Call) -> list[ast.expr]:
     name = _call_name(call)
     positional = (
-        call.args if name in {"_render_header", "HeadlineCard", "PageMovement"} else call.args[:1]
+        call.args if name in {"render_header", "HeadlineCard", "PageMovement"} else call.args[:1]
     )
     keywords = [keyword.value for keyword in call.keywords if keyword.arg in DISPLAY_KEYWORDS]
     return [*positional, *keywords]

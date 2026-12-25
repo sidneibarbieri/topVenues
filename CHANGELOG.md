@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **The interface code is split by responsibility.** `web/app.py` held 2,643
+  lines, one function of them 614 lines long. It now only starts the page; each
+  page lives in `web/views/`, and shared cards, corpus reads, options and
+  navigation have their own modules. What the pages show does not change. A new
+  test clicks the buttons that lead from an author to the matching search.
+
 - **Research intelligence** compares published surface counts with two
   exploitation records. The bilingual interface and the `surfaces` command
   export those counts separately from local paper and preprint mentions.

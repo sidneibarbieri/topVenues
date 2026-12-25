@@ -55,9 +55,10 @@ def test_the_palette_is_declared_in_one_place():
     from pathlib import Path
 
     web = Path(charts.__file__).parent
-    for name in ("app.py", "charts.py", "styles.css"):
-        source = (web / name).read_text(encoding="utf-8")
-        assert not re.search(r"#[0-9A-Fa-f]{6}\b", source), f"web/{name} hardcodes a colour"
+    sources = [path for path in web.rglob("*.py") if path.name != "theme.py"]
+    for path in (*sources, web / "styles.css"):
+        source = path.read_text(encoding="utf-8")
+        assert not re.search(r"#[0-9A-Fa-f]{6}\b", source), f"{path.name} hardcodes a colour"
 
 
 def test_unselected_bars_read_as_clearly_dimmed():
@@ -71,7 +72,7 @@ def test_every_headline_card_is_computed_from_the_corpus():
     The fourth card used to read a literal "Offline", which also broke the row's
     reading: three measured values beside one status word.
     """
-    from web.app import _artifact_claims
+    from web.components import artifact_claims
 
     stats = {
         "total_papers": 100,
@@ -80,7 +81,7 @@ def test_every_headline_card_is_computed_from_the_corpus():
         "by_event": {"ACM CCS": 60, "NDSS": 40},
         "by_year": {2019: 50, 2026: 50},
     }
-    assert [card.value for card in _artifact_claims(stats)] == [
+    assert [card.value for card in artifact_claims(stats)] == [
         "100",
         "90.0%",
         "100.0%",
@@ -95,7 +96,7 @@ def test_both_headline_rows_use_the_same_card_type():
     error on a 94% and a 100% figure, and printed two decimals where the
     Overview row printed one.
     """
-    from web.app import HeadlineCard, _artifact_claims, _corpus_cards
+    from web.components import HeadlineCard, artifact_claims, corpus_cards
 
     stats = {
         "total_papers": 200,
@@ -104,12 +105,12 @@ def test_both_headline_rows_use_the_same_card_type():
         "by_event": {"ACM CCS": 200},
         "by_year": {2020: 200},
     }
-    rows = (_artifact_claims(stats), _corpus_cards(stats, filtered_count=50))
+    rows = (artifact_claims(stats), corpus_cards(stats, filtered_count=50))
 
     for row in rows:
         assert all(isinstance(card, HeadlineCard) for card in row)
-    assert _corpus_cards(stats)[1].note == "94.0% coverage"
-    assert _corpus_cards(stats, filtered_count=50)[3].note == "25.0% of the corpus"
+    assert corpus_cards(stats)[1].note == "94.0% coverage"
+    assert corpus_cards(stats, filtered_count=50)[3].note == "25.0% of the corpus"
 
 
 def test_a_line_prints_its_values_like_every_bar_does():

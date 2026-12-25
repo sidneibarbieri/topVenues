@@ -162,10 +162,13 @@ export default function (component) {
 """
 THEME_PROBE_NAME = "topvenues_theme_probe"
 THEME_PROBE_KEY = "theme-probe"
+THEME_MODE_KEY = "theme_mode"
 
 
-def active_theme() -> Theme:
-    """The theme the reader's browser is showing, as the probe reports it.
+def detect_theme() -> Theme:
+    """Mount the probe and remember the theme the reader's browser is showing.
+
+    The page calls this once per run, because the probe is an element with a key.
 
     The probe is registered on every run, not once at import: the registry
     belongs to the Streamlit runtime, and a new runtime (a server restart, a
@@ -175,4 +178,10 @@ def active_theme() -> Theme:
     probe = st.components.v2.component(THEME_PROBE_NAME, js=THEME_PROBE_JS)
     reported = probe(key=THEME_PROBE_KEY, on_mode_change=lambda: None)
     mode = getattr(reported, "mode", None) or st.context.theme.type
-    return DARK if mode == "dark" else LIGHT
+    st.session_state[THEME_MODE_KEY] = "dark" if mode == "dark" else "light"
+    return active_theme()
+
+
+def active_theme() -> Theme:
+    """The theme detected at the start of this run."""
+    return DARK if st.session_state[THEME_MODE_KEY] == "dark" else LIGHT
