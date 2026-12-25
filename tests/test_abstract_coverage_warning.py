@@ -4,7 +4,7 @@ import sqlite3
 
 import pytest
 
-from web.app import ABSTRACT_COVERAGE_FLOOR, _abstract_coverage_by_venue
+from web.corpus import ABSTRACT_COVERAGE_FLOOR, abstract_coverage_by_venue
 
 
 @pytest.fixture
@@ -24,14 +24,14 @@ def snapshot(tmp_path):
 
 
 def test_coverage_counts_blank_abstracts_as_missing(snapshot):
-    coverage = _abstract_coverage_by_venue.__wrapped__(snapshot)
+    coverage = abstract_coverage_by_venue.__wrapped__(snapshot)
     assert coverage["ACM CCS"] == (10, 10)
     assert coverage["ESORICS"] == (1, 10)
     assert coverage["RAID"] == (1, 2)
 
 
 def test_only_under_covered_venues_are_flagged(snapshot):
-    coverage = _abstract_coverage_by_venue.__wrapped__(snapshot)
+    coverage = abstract_coverage_by_venue.__wrapped__(snapshot)
     flagged = {
         venue for venue, (hit, total) in coverage.items() if hit / total < ABSTRACT_COVERAGE_FLOOR
     }

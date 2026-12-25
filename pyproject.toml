@@ -53,7 +53,7 @@ dev = [
 topvenues = "src.cli:main"
 
 [tool.setuptools]
-packages = ["src", "src.extractors", "web"]
+packages = ["src", "src.extractors", "web", "web.views"]
 
 [tool.setuptools.package-data]
 web = ["styles.css", "static/*", "locales/*.json"]

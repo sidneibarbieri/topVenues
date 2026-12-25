@@ -36,7 +36,7 @@ def test_the_active_profile_resolves_its_awards() -> None:
 
 
 def test_no_caller_derives_the_award_directory_from_the_database_file() -> None:
-    callers = [PROJECT_ROOT / "web" / "app.py", *(PROJECT_ROOT / "src").glob("*.py")]
+    callers = [*(PROJECT_ROOT / "web").rglob("*.py"), *(PROJECT_ROOT / "src").glob("*.py")]
     offenders = [
         path.relative_to(PROJECT_ROOT)
         for path in callers

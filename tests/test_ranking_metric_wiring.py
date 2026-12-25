@@ -12,7 +12,9 @@ from pathlib import Path
 
 from src.analytics import AUTHOR_RANKING_METRICS
 
-APP = Path(__file__).resolve().parent.parent / "web" / "app.py"
+WEB = Path(__file__).resolve().parent.parent / "web"
+OPTIONS = WEB / "options.py"
+RADAR = WEB / "views" / "researcher_radar.py"
 
 
 def _literal(node: ast.expr) -> str:
@@ -24,7 +26,7 @@ def _literal(node: ast.expr) -> str:
 
 
 def _ranking_metrics() -> dict[str, str]:
-    tree = ast.parse(APP.read_text(encoding="utf-8"))
+    tree = ast.parse(OPTIONS.read_text(encoding="utf-8"))
     for node in tree.body:
         if isinstance(node, ast.Assign) and any(
             isinstance(target, ast.Name) and target.id == "RANKING_METRICS"
@@ -35,7 +37,7 @@ def _ranking_metrics() -> dict[str, str]:
                 _literal(key): _literal(value)
                 for key, value in zip(node.value.keys, node.value.values, strict=True)
             }
-    raise AssertionError("RANKING_METRICS not found in web/app.py")
+    raise AssertionError("RANKING_METRICS not found in web/options.py")
 
 
 def test_every_offered_metric_is_one_the_analytics_accept():
@@ -48,4 +50,4 @@ def test_the_concentration_metric_reaches_the_interface():
 
 
 def test_the_selectbox_offers_exactly_the_wired_metrics():
-    assert "tuple(RANKING_METRICS)" in APP.read_text(encoding="utf-8")
+    assert "tuple(RANKING_METRICS)" in RADAR.read_text(encoding="utf-8")

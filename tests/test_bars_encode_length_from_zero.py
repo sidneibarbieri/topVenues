@@ -56,9 +56,9 @@ def test_the_label_can_carry_more_than_the_raw_value(counts):
 
 
 def test_the_class_chart_labels_pair_a_count_with_a_share():
-    from web.app import _count_with_share
+    from web.components import count_with_share
 
-    labels = _count_with_share(pd.Series([11609, 1692, 86]))
+    labels = count_with_share(pd.Series([11609, 1692, 86]))
 
     assert labels[0].startswith("11,609 (")
     assert labels[-1] == "86 (0.6%)"
