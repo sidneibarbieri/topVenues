@@ -1,6 +1,7 @@
 """Evidence page."""
 
 import json
+from pathlib import Path
 
 import pandas as pd
 import streamlit as st
@@ -21,12 +22,19 @@ PROFILE_REFRESH_GUIDE = (
 )
 
 
-def page_evidence() -> None:
-    """Keep released-profile claims separate from companion-study evidence."""
-    render_header(
-        t("Evidence and claim boundaries"),
-        t("What this snapshot verifies, and what requires a separate empirical protocol."),
-    )
+EVALUATION_ROOT = ARTIFACT_ROOT / "evaluation"
+AUDIT_SUMMARY = EVALUATION_ROOT / "security-20-v3" / "manual_abstract_audit_summary.json"
+AUDIT_TRANSFER = EVALUATION_ROOT / "security-20-v5" / "audit_transfer.json"
+AUDIT_ADDITIONS_SUMMARY = (
+    EVALUATION_ROOT / "security-20-v5" / "manual_abstract_audit_additions_summary.json"
+)
+
+
+def _read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _render_release() -> None:
     release = release_identity(load_collector().config.profile_id or "")
     st.subheader(t("Current release: {release}", release=reader_label(release)))
     st.caption(
@@ -44,20 +52,8 @@ def page_evidence() -> None:
         )
     )
 
-    audit_summary_path = (
-        ARTIFACT_ROOT / "evaluation" / "security-20-v3" / "manual_abstract_audit_summary.json"
-    )
-    audit_transfer_path = ARTIFACT_ROOT / "evaluation" / "security-20-v5" / "audit_transfer.json"
-    additions_summary_path = (
-        ARTIFACT_ROOT
-        / "evaluation"
-        / "security-20-v5"
-        / "manual_abstract_audit_additions_summary.json"
-    )
-    audit_summary = json.loads(audit_summary_path.read_text(encoding="utf-8"))
-    audit_transfer = json.loads(audit_transfer_path.read_text(encoding="utf-8"))
-    additions_summary = json.loads(additions_summary_path.read_text(encoding="utf-8"))
 
+def _render_audit_result(audit_summary: dict) -> None:
     st.subheader(t("Manual abstract audit"))
     metric_columns = st.columns(4)
     metric_columns[0].metric(t("Human-reviewed records"), audit_summary["labelled"])
@@ -76,53 +72,58 @@ def page_evidence() -> None:
             "provenance events."
         )
     )
-    if audit_transfer["transfer_valid"]:
-        additions_low, additions_high = additions_summary["wilson_95_ci"]
-        st.info(
-            t(
-                "The audit was executed on the v3 snapshot and holds for the {retained} records "
-                "this release keeps unchanged in every field. The {added} records it adds were "
-                "audited separately, also human-only: {usable} of {labelled} usable ({rate}; 95% "
-                "Wilson interval {low}–{high}). The one failure, an abstract whose collection had "
-                "failed, is now filled from the publisher record.",
-                retained=number(audit_transfer["retained_records"]),
-                added=number(audit_transfer["added_records"]),
-                usable=additions_summary["usable"],
-                labelled=additions_summary["labelled"],
-                rate=percent(additions_summary["usable_rate"]),
-                low=percent(additions_low),
-                high=percent(additions_high),
-            )
-        )
-    with st.expander(t("Inspect audit criteria and provenance")):
-        criteria = audit_summary["criteria"]
-        criterion_field, yes_field = t("Criterion"), t("Yes")
-        st.dataframe(
-            pd.DataFrame(
-                [
-                    {criterion_field: t("Complete"), yes_field: criteria["complete_yes"]},
-                    {
-                        criterion_field: t("Uncontaminated"),
-                        yes_field: criteria["uncontaminated_yes"],
-                    },
-                    {
-                        criterion_field: t("Matches sampled paper"),
-                        yes_field: criteria["matches_paper_yes"],
-                    },
-                ]
-            ),
-            hide_index=True,
-            width="stretch",
-        )
-        st.caption(
-            t(
-                "Primary evidence: evaluation/security-20-v3/manual_abstract_audit.csv and "
-                "manual_abstract_audit_decisions.jsonl. Transfer verification: "
-                "evaluation/security-20-v5/audit_transfer.json. Additions audit: "
-                "evaluation/security-20-v5/manual_abstract_audit_additions.csv."
-            )
-        )
 
+
+def _render_audit_transfer(audit_transfer: dict, additions_summary: dict) -> None:
+    additions_low, additions_high = additions_summary["wilson_95_ci"]
+    st.info(
+        t(
+            "The audit was executed on the v3 snapshot and holds for the {retained} records "
+            "this release keeps unchanged in every field. The {added} records it adds were "
+            "audited separately, also human-only: {usable} of {labelled} usable ({rate}; 95% "
+            "Wilson interval {low}–{high}). The one failure, an abstract whose collection had "
+            "failed, is now filled from the publisher record.",
+            retained=number(audit_transfer["retained_records"]),
+            added=number(audit_transfer["added_records"]),
+            usable=additions_summary["usable"],
+            labelled=additions_summary["labelled"],
+            rate=percent(additions_summary["usable_rate"]),
+            low=percent(additions_low),
+            high=percent(additions_high),
+        )
+    )
+
+
+def _render_audit_criteria(criteria: dict) -> None:
+    criterion_field, yes_field = t("Criterion"), t("Yes")
+    st.dataframe(
+        pd.DataFrame(
+            [
+                {criterion_field: t("Complete"), yes_field: criteria["complete_yes"]},
+                {
+                    criterion_field: t("Uncontaminated"),
+                    yes_field: criteria["uncontaminated_yes"],
+                },
+                {
+                    criterion_field: t("Matches sampled paper"),
+                    yes_field: criteria["matches_paper_yes"],
+                },
+            ]
+        ),
+        hide_index=True,
+        width="stretch",
+    )
+    st.caption(
+        t(
+            "Primary evidence: evaluation/security-20-v3/manual_abstract_audit.csv and "
+            "manual_abstract_audit_decisions.jsonl. Transfer verification: "
+            "evaluation/security-20-v5/audit_transfer.json. Additions audit: "
+            "evaluation/security-20-v5/manual_abstract_audit_additions.csv."
+        )
+    )
+
+
+def _render_companion_study() -> None:
     st.subheader(t("Companion full-paper evaluation"))
     st.markdown(
         t(
@@ -139,8 +140,9 @@ def page_evidence() -> None:
             "snapshot. They are not transferred to this release."
         )
     )
-    with st.expander(t("Repeat or extend the manual audit")):
-        render_audit_workbench()
+
+
+def _render_identity_policy() -> None:
     st.subheader(t("Identity policy"))
     st.markdown(
         t(
@@ -151,3 +153,25 @@ def page_evidence() -> None:
             "adjudication and repair logs shipped with the release."
         )
     )
+
+
+def page_evidence() -> None:
+    """Keep released-profile claims separate from companion-study evidence."""
+    render_header(
+        t("Evidence and claim boundaries"),
+        t("What this snapshot verifies, and what requires a separate empirical protocol."),
+    )
+    _render_release()
+
+    audit_summary = _read_json(AUDIT_SUMMARY)
+    audit_transfer = _read_json(AUDIT_TRANSFER)
+    _render_audit_result(audit_summary)
+    if audit_transfer["transfer_valid"]:
+        _render_audit_transfer(audit_transfer, _read_json(AUDIT_ADDITIONS_SUMMARY))
+    with st.expander(t("Inspect audit criteria and provenance")):
+        _render_audit_criteria(audit_summary["criteria"])
+
+    _render_companion_study()
+    with st.expander(t("Repeat or extend the manual audit")):
+        render_audit_workbench()
+    _render_identity_policy()
